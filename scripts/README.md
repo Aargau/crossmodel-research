@@ -1,0 +1,11 @@
+# Scripts
+
+Python 3 with `mpmath` (`pip install mpmath`). Run each with `python3 <name>`.
+
+| Script | Checks | Claims |
+| --- | --- | --- |
+| `check_t.py` | t-values at i/2 and ρ to 100 digits, j-relations, nomes after γ, 11-adic valuations | C004 |
+| `check_deriv.py` | D t = −t·θ, weight-2 law for θ, factorization (t+16)^3 − 1728t | C004, C008 |
+| `check_reversion.py` | Inverse series Q mod 11, first 60 coefficients | C006 (numerical only) |
+| `check_mod11_identity.py` | The mod 11 identity through s^200, counts to 240, E4/E6 in θ and t, orbit identities | C005, C006 |
+| `closure.py` | Import-closure tracer for Lean modules (used on the Mordell repository) | none |
