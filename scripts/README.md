@@ -8,4 +8,6 @@ Python 3 with `mpmath` (`pip install mpmath`). Run each with `python3 <name>`.
 | `check_deriv.py` | D t = −t·θ, weight-2 law for θ, factorization (t+16)^3 − 1728t | C004, C008 |
 | `check_reversion.py` | Inverse series Q mod 11, first 60 coefficients | C006 (numerical only) |
 | `check_mod11_identity.py` | The mod 11 identity through s^200, counts to 240, E4/E6 in θ and t, orbit identities | C005, C006 |
+| `check_deligne_referee.py` | Point counts of y^2 = x^3 - x over F_3 and F_9 | C010 (witness in R005) |
+| `check_deligne_sign.py` | Sign of the trace identity for U = A^1, by section type | C010 (R006) |
 | `closure.py` | Import-closure tracer for Lean modules (used on the Mordell repository) | none |
