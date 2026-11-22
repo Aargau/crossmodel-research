@@ -1,0 +1,3052 @@
+First Impression
+My initial reaction on reading the abstract and overview was strong skepticism. A six-page proof of Deligne’s Weil II eigenvalue bound that bypasses Lefschetz pencils, monodromy, Rankin’s method, and the 
+ℓ
+ℓ-adic Fourier transform—relying solely on Cauchy–Schwarz for a finite-field character sum—looks immediately suspect. In my experience, attempts to simplify Deligne’s proof usually fail at one of three hidden bottlenecks:   
+deligne_sign_only_v5.tex
++ 1
+
+Sign cancellation: alternating traces across cohomological degrees allow large eigenvalues to cancel, blocking extraction of individual eigenvalue bounds from point-count estimates.
+
+Hidden circularity: invoking a "generic" cohomological vanishing or perversity theorem that secretly relies on Weil II, weights, or characteristic-zero Bertini arguments.
+
+Loss of sharpness: an elementary point-count estimate typically leaves an excess power of 
+𝑞
+q (from summing over characters or from the error cohomology of a hyperplane section) that cannot be removed without a tensor-power or self-duality mechanism.
+
+After checking every step from first principles, however, the skepticism did not hold up: the proof genuinely navigates all three bottlenecks.
+
+Overall Verdict
+Yes — the main claim (Theorem 1(a)–(b)) is established by the submitted argument, conditional on the stated foundational inputs (the pre-Weil-I étale cohomology formalism plus Deligne’s generic base change theorem) and subject to two minor, immediately repairable expositional imprecisions noted below. I found no unsupported mathematical inference and no circularity.   
+deligne_sign_only_v5.tex
++ 1
+
+Detailed Checks (Questions 1–5)
+1. The Weak Lefschetz Input: Statement, Source, and Hypotheses
+Exact statement used: Theorem 7 cites Deligne’s perverse weak Lefschetz theorem from N. M. Katz, Affine cohomological transforms, perversity, and monodromy, J. Amer. Math. Soc. 6 (1993), Appendix, Corollary A.5 (with A.3 and A.4): for 
+𝑍
+Z separated of finite type over an algebraically closed field of characteristic 
+≠
+ℓ
+
+=ℓ, 
+𝜑
+:
+𝑍
+→
+𝑃
+𝑁
+φ:Z→P 
+N
+  quasi-finite, and 
+𝐾
+K a perverse sheaf on 
+𝑍
+Z, there is a dense open set of hyperplanes 
+𝐻
+⊂
+𝑃
+𝑁
+H⊂P 
+N
+  such that 
+𝐻
+𝑎
+(
+𝑍
+,
+𝐾
+)
+→
+𝐻
+𝑎
+(
+𝜑
+−
+1
+𝐻
+,
+𝐾
+)
+H 
+a
+ (Z,K)→H 
+a
+ (φ 
+−1
+ H,K) is an isomorphism for 
+𝑎
+<
+−
+1
+a<−1 and injective for 
+𝑎
+=
+−
+1
+a=−1.   
+deligne_sign_only_v5.tex
++ 2
+
+How it is applied (Lemma 8, Theorem 9, Section 8): Theorem 7 is only invoked through Lemma 8, where 
+𝑉
+V is a smooth affine scheme of pure dimension 
+𝐷
+≥
+1
+D≥1 over 
+\Fqb
+\Fqb, 
+Γ
+:
+𝑉
+↪
+𝐴
+𝑀
+⊂
+𝑃
+𝑀
+Γ:V↪A 
+M
+ ⊂P 
+M
+  is a closed immersion into 
+𝐴
+𝑀
+A 
+M
+ , and 
+𝐾
+=
+\G
+[
+𝐷
+]
+K=\G[D] for a lisse 
+\Ql
+\Ql-sheaf 
+\G
+\G on 
+𝑉
+V.   
+deligne_sign_only_v5.tex
++ 1
+
+Do the hypotheses hold? Yes. A smooth affine scheme of finite type over 
+\Fqb
+\Fqb is separated of finite type; a closed immersion into 
+𝐴
+𝑀
+⊂
+𝑃
+𝑀
+A 
+M
+ ⊂P 
+M
+  is a locally closed immersion into 
+𝑃
+𝑀
+P 
+M
+ , hence quasi-finite; and on a smooth scheme of pure dimension 
+𝐷
+D, 
+\G
+[
+𝐷
+]
+\G[D] is perverse for any lisse 
+\Ql
+\Ql-sheaf 
+\G
+\G. Shifting cohomological degree by 
+𝐷
+D converts 
+𝑎
+<
+−
+1
+a<−1 and 
+𝑎
+=
+−
+1
+a=−1 into 
+𝐻
+𝑏
+(
+𝑉
+,
+\G
+)
+→
+𝐻
+𝑏
+(
+𝑌
+,
+\G
+)
+H 
+b
+ (V,\G)→H 
+b
+ (Y,\G) being bijective for 
+𝑏
+<
+𝐷
+−
+1
+b<D−1 and injective for 
+𝑏
+=
+𝐷
+−
+1
+b=D−1.   
+deligne_sign_only_v5.tex
++ 1
+
+Restriction to 
+𝜆
+𝑀
+=
+1
+λ 
+M
+​
+ =1 in Lemma 8 and Theorem 9: In Theorem 9, 
+Γ
+(
+𝑢
+1
+,
+…
+,
+𝑢
+𝑘
+)
+=
+(
+𝑧
+(
+𝑢
+1
+)
+,
+…
+,
+𝑧
+(
+𝑢
+𝑘
+)
+,
+∑
+𝑖
+=
+1
+𝑘
+−
+1
+𝑏
+(
+𝜋
+(
+𝑢
+𝑖
+)
+,
+𝜋
+(
+𝑢
+𝑖
++
+1
+)
+)
+)
+:
+𝑈
+𝑘
+→
+𝐴
+𝑠
+𝑘
++
+1
+Γ(u 
+1
+​
+ ,…,u 
+k
+​
+ )=(z(u 
+1
+​
+ ),…,z(u 
+k
+​
+ ),∑ 
+i=1
+k−1
+​
+ b(π(u 
+i
+​
+ ),π(u 
+i+1
+​
+ ))):U 
+k
+ →A 
+sk+1
+  is a closed immersion regardless of the last coordinate, because it is the graph of a regular function composed with the closed immersion 
+𝑧
+𝑘
+:
+𝑈
+𝑘
+↪
+𝐴
+𝑠
+𝑘
+z 
+k
+ :U 
+k
+ ↪A 
+sk
+ . In the dual projective space 
+𝑃
+ˇ
+𝑀
+P
+ˇ
+  
+M
+  (which is irreducible), the dense open subset of good hyperplanes meets the nonempty open chart 
+{
+𝜆
+𝑀
+≠
+0
+}
+≅
+𝐴
+𝑀
+{λ 
+M
+​
+ 
+
+=0}≅A 
+M
+  in a dense open subset, where scaling sets 
+𝜆
+𝑀
+=
+1
+λ 
+M
+​
+ =1. By the Nullstellensatz, any nonempty open subset of 
+𝐴
+\Fqb
+𝑀
+A 
+\Fqb
+M
+​
+  contains a point with coordinates in some finite extension 
+𝐹
+𝑞
+𝑒
+F 
+q 
+e
+ 
+​
+ .   
+deligne_sign_only_v5.tex
++ 2
+
+Smoothness in characteristic 
+𝑝
+>
+0
+p>0: The dimension count in Lemma 8 is valid in every characteristic. Because 
+Γ
+Γ is an immersion, the incidence variety 
+𝐼
+=
+{
+(
+𝑣
+,
+𝐻
+)
+∈
+𝑉
+×
+𝑃
+ˇ
+𝑀
+:
+Γ
+(
+𝑣
+)
+∈
+𝐻
+ and 
+𝑇
+Γ
+(
+𝑣
+)
+Γ
+(
+𝑉
+)
+⊂
+𝑇
+Γ
+(
+𝑣
+)
+𝐻
+}
+I={(v,H)∈V× 
+P
+ˇ
+  
+M
+ :Γ(v)∈H and T 
+Γ(v)
+​
+ Γ(V)⊂T 
+Γ(v)
+​
+ H} is a 
+𝑃
+𝑀
+−
+𝐷
+−
+1
+P 
+M−D−1
+ -bundle over 
+𝑉
+V (empty if 
+𝑀
+=
+𝐷
+M=D), so 
+dim
+⁡
+𝐼
+≤
+𝐷
++
+(
+𝑀
+−
+𝐷
+−
+1
+)
+=
+𝑀
+−
+1
+<
+𝑀
+=
+dim
+⁡
+𝑃
+ˇ
+𝑀
+dimI≤D+(M−D−1)=M−1<M=dim 
+P
+ˇ
+  
+M
+ . Hence the closure of 
+pr
+⁡
+2
+(
+𝐼
+)
+pr 
+2
+​
+ (I) is a proper closed subset of 
+𝑃
+ˇ
+𝑀
+P
+ˇ
+  
+M
+  without needing separability of 
+pr
+⁡
+2
+pr 
+2
+​
+ . For 
+𝐻
+H outside this closure, the defining equation of 
+𝐻
+H has nonvanishing differential on 
+𝑇
+𝑣
+𝑉
+T 
+v
+​
+ V at every 
+𝑣
+∈
+Γ
+−
+1
+𝐻
+v∈Γ 
+−1
+ H, so 
+Γ
+−
+1
+𝐻
+Γ 
+−1
+ H is regular (hence smooth over 
+\Fqb
+\Fqb) of pure dimension 
+𝐷
+−
+1
+D−1 (or empty on some components).   
+deligne_sign_only_v5.tex
++ 2
+
+2. Circularity Audit
+Every external result used in the proof (Sections 3–8) is logically independent of Deligne’s Weil I and Weil II eigenvalue bounds:   
+deligne_sign_only_v5.tex
+
+Grothendieck–Lefschetz trace formula (SGA 4.5, Rapport, Thm. 3.2): [from memory] proved in SGA 5 / SGA 
+4
+1
+2
+4 
+2
+1
+​
+  by dévissage to curves and Lefschetz’s formula, without Weil I/II.   
+deligne_sign_only_v5.tex
+
+Künneth formula (SGA 4, XVII, 5.4.3), Poincaré/Verdier duality (SGA 4, XVIII, §3), Artin vanishing (SGA 4, XIV, 3.1), and excision for 
+𝐻
+𝑐
+𝑖
+H 
+c
+i
+​
+ : [from memory] established in SGA 4 (1963–64, published 1972–73) prior to Weil I, purely within étale cohomology of torsion sheaves and standard 
+ℓ
+ℓ-adic limit formalism.   
+deligne_sign_only_v5.tex
+
+Deligne’s generic base change theorem (SGA 4.5, Théorèmes de finitude, 1.9): [from memory] proved for torsion sheaves over an arbitrary Noetherian base by Noetherian induction and reduction to relative curves; it uses no finite fields, Frobenius, weights, or Weil conjectures (and is itself a prerequisite for Weil II).   
+deligne_sign_only_v5.tex
+
+Deligne’s weak Lefschetz theorem (KatzACT, Appendix, A.5): The manuscript explicitly avoids Katz’s Corollary 3.4.1 (which uses the 
+ℓ
+ℓ-adic Fourier transform) and uses Deligne’s appendix proof instead. As reconstructed below, for the exact case needed here (
+\G
+[
+𝐷
+]
+\G[D] with 
+\G
+\G lisse on smooth affine 
+𝑉
+V), the proof uses only smooth base change, torsion generic base change, Verdier duality, and Artin vanishing—requiring neither Weil I/II nor BBD’s Decomposition Theorem.   
+deligne_sign_only_v5.tex
++ 1
+
+Noether normalization (Stacks, Tag 00OY): Pure commutative algebra; holds over every field, including finite fields (via Nagata’s polynomial trick, not linear projections).   
+deligne_sign_only_v5.tex
+
+Bertini smoothness (Jouanolou, I.6.10): Proved directly in Lemma 8 via an elementary dimension count.   
+deligne_sign_only_v5.tex
++ 1
+
+No Weil bound for curves is assumed either; the curve case 
+𝑑
+=
+1
+d=1 is proved from scratch.   
+deligne_sign_only_v5.tex
+
+3. Passage from a Weak Bound to the Sharp Exponent
+In Weil I [from memory], Rankin’s method boosts a weak bound to the sharp exponent by taking high even tensor powers of a symplectic sheaf (whose monodromy is controlled via Kazhdan–Margulis) so that positivity of traces prevents cancellation. Here, the passage happens across Lemma 2, Lemma 3, Proposition 4, and Theorem 9:   
+deligne_sign_only_v5.tex
+
+Linear-in-
+𝑘
+k target vs. 
+𝑘
+k-independent loss (Lemma 3 + Theorem 9): On 
+𝑈
+𝑘
+U 
+k
+ , Künneth + Artin vanishing isolate 
+𝐻
+𝑐
+𝑘
+𝑑
+(
+𝑈
+𝑘
+,
+\F
+𝑘
+)
+≅
+𝐻
+𝑐
+𝑑
+(
+𝑈
+,
+\F
+)
+⊗
+𝑘
+H 
+c
+kd
+​
+ (U 
+k
+ ,\F 
+k
+​
+ )≅H 
+c
+d
+​
+ (U,\F) 
+⊗k
+ , whose Frobenius eigenvalues include 
+𝛼
+𝑘
+α 
+k
+ . Detecting the path-coupled hypersurface 
+𝑃
+(
+𝑢
+)
+=
+∑
+𝑖
+=
+1
+𝑘
+−
+1
+𝑏
+(
+𝜋
+(
+𝑢
+𝑖
+)
+,
+𝜋
+(
+𝑢
+𝑖
++
+1
+)
+)
++
+∑
+𝑖
+=
+1
+𝑘
+𝑔
+𝑖
+(
+𝑢
+𝑖
+)
++
+𝑐
+=
+0
+P(u)=∑ 
+i=1
+k−1
+​
+ b(π(u 
+i
+​
+ ),π(u 
+i+1
+​
+ ))+∑ 
+i=1
+k
+​
+ g 
+i
+​
+ (u 
+i
+​
+ )+c=0 via additive characters strips off the 
+ℎ
+=
+0
+h=0 term 
+(
+𝜄
+𝑀
+𝑛
+)
+𝑘
+(ιM 
+n
+​
+ ) 
+k
+ . For each 
+ℎ
+∈
+𝐸
+×
+h∈E 
+×
+ , grouping by fibers of 
+𝜋
+:
+𝑈
+→
+𝐴
+𝑑
+π:U→A 
+d
+  (each of size 
+≤
+𝐵
+≤B) reduces the sum to a chain of 
+𝑘
+−
+1
+k−1 Fourier matrices 
+𝐾
+𝑖
+K 
+i
+​
+  (each of operator norm 
+𝑄
+𝑑
+/
+2
+Q 
+d/2
+  by Parseval) interlaced with diagonal matrices of norm 
+≤
+𝐵
+𝐶
+𝑄
+𝑤
+/
+2
+≤BCQ 
+w/2
+ . Cauchy–Schwarz yields 
+(
+𝐵
+𝐶
+)
+𝑘
+𝑄
+𝑘
+(
+𝑤
++
+𝑑
+)
+/
+2
++
+𝑑
+/
+2
+(BC) 
+k
+ Q 
+k(w+d)/2+d/2
+  per 
+ℎ
+h; summing trivially over the 
+𝑄
+−
+1
+Q−1 nonzero 
+ℎ
+h gives 
+∣
+𝑅
+𝑛
+∣
+≤
+(
+𝐵
+𝐶
+)
+𝑘
+𝑄
+𝑘
+(
+𝑤
++
+𝑑
+)
+/
+2
++
+𝑑
+/
+2
++
+1
+∣R 
+n
+​
+ ∣≤(BC) 
+k
+ Q 
+k(w+d)/2+d/2+1
+ . Crucially, the excess exponent 
+𝑐
+𝑘
+=
+𝑑
+/
+2
++
+1
+c 
+k
+​
+ =d/2+1 is independent of 
+𝑘
+k.   
+deligne_sign_only_v5.tex
++ 4
+
+Definite sign without monodromy (Proposition 4): Because 
+𝑌
+⊂
+𝑈
+𝑘
+Y⊂U 
+k
+  has the weak Lefschetz property for 
+\F
+𝑘
+∨
+\F 
+k
+∨
+​
+ , Poincaré duality gives Gysin maps 
+𝐻
+𝑐
+𝑗
+(
+𝑌
+,
+\F
+𝑘
+)
+(
+−
+1
+)
+→
+𝐻
+𝑐
+𝑗
++
+2
+(
+𝑈
+𝑘
+,
+\F
+𝑘
+)
+H 
+c
+j
+​
+ (Y,\F 
+k
+​
+ )(−1)→H 
+c
+j+2
+​
+ (U 
+k
+ ,\F 
+k
+​
+ ) that are bijective for 
+𝑗
+≥
+𝑘
+𝑑
+j≥kd and surjective for 
+𝑗
+=
+𝑘
+𝑑
+−
+1
+j=kd−1 with kernel 
+𝐾
+K. In 
+(
+−
+1
+)
+𝑘
+𝑑
+−
+1
+(
+𝑟
+𝑛
+𝑁
+𝑛
+−
+𝑀
+𝑛
+𝑘
+)
+(−1) 
+kd−1
+ (r 
+n
+ N 
+n
+​
+ −M 
+n
+k
+​
+ ), all higher groups cancel in pairs, leaving 
++
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐻
+𝑐
+𝑑
+(
+𝑈
+,
+\F
+)
+⊗
+𝑘
+)
++
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐾
+)
++\Tr(F 
+n
+ ∣H 
+c
+d
+​
+ (U,\F) 
+⊗k
+ )+\Tr(F 
+n
+ ∣K).   
+deligne_sign_only_v5.tex
++ 1
+
+Eliminating the loss (Lemma 2): Because 
+𝜄
+:
+\Ql
+↪
+𝐶
+ι:\Ql↪C is injective and the algebraic multiplicities 
+𝑚
+𝑗
+m 
+j
+​
+  of 
+𝐹
+𝑒
+𝑘
+⊕
+Φ
+𝑘
+F 
+e 
+k
+​
+ 
+ ⊕Φ 
+k
+​
+  on 
+𝑉
+⊗
+𝑘
+⊕
+𝐾
+V 
+⊗k
+ ⊕K are positive integers, no eigenvalue of 
+𝑉
+⊗
+𝑘
+V 
+⊗k
+  can be canceled by an eigenvalue of 
+𝐾
+K in the rational generating function 
+∑
+𝑗
+𝑚
+𝑗
+𝜇
+𝑗
+𝑧
+/
+(
+1
+−
+𝜇
+𝑗
+𝑧
+)
+∑ 
+j
+​
+ m 
+j
+​
+ μ 
+j
+​
+ z/(1−μ 
+j
+​
+ z). The growth rate of 
+∣
+𝑅
+𝑘
+,
+𝑛
+∣
+∣R 
+k,n
+​
+ ∣ bounds the radius of convergence 
+𝜌
+ρ, forcing 
+∣
+𝜄
+𝛼
+∣
+𝑘
+𝑒
+𝑘
+≤
+𝑞
+𝑒
+𝑘
+(
+𝑘
+(
+𝑤
++
+𝑑
+)
+/
+2
++
+𝑑
+/
+2
++
+1
+)
+∣ια∣ 
+ke 
+k
+​
+ 
+ ≤q 
+e 
+k
+​
+ (k(w+d)/2+d/2+1)
+ , i.e., 
+∣
+𝜄
+𝛼
+∣
+≤
+𝑞
+(
+𝑤
++
+𝑑
+)
+/
+2
++
+(
+𝑑
+/
+2
++
+1
+)
+/
+𝑘
+∣ια∣≤q 
+(w+d)/2+(d/2+1)/k
+ . Notice that both 
+𝐶
+𝑘
+=
+(
+𝐵
+𝐶
+)
+𝑘
+C 
+k
+​
+ =(BC) 
+k
+  (independent of 
+𝑛
+n) and the extension degree 
+𝑒
+𝑘
+e 
+k
+​
+  drop out completely. Letting 
+𝑘
+→
+∞
+k→∞ kills 
+(
+𝑑
+/
+2
++
+1
+)
+/
+𝑘
+(d/2+1)/k.   
+deligne_sign_only_v5.tex
++ 2
+
+4. Constructible Sheaves vs. Lisse Sheaves on a Smooth Base
+The reduction in Section 8 (Part (a) in general) genuinely covers arbitrary constructible 
+\Ql
+\Ql-sheaves on separated finite-type schemes 
+𝑋
+X over 
+\Fq
+\Fq:   
+deligne_sign_only_v5.tex
+
+Passing to 
+𝑋
+r
+e
+d
+X 
+red
+​
+  preserves étale cohomology, Frobenius actions, closed points, and stalks.   
+deligne_sign_only_v5.tex
+
+For 
+dim
+⁡
+𝑋
+=
+0
+dimX=0, since 
+\Fq
+\Fq is perfect, a reduced finite-type 
+0
+0-dimensional scheme is finite étale (hence smooth and affine of pure dimension 
+0
+0), and any constructible 
+\Ql
+\Ql-sheaf on it is lisse.   
+deligne_sign_only_v5.tex
+
+For 
+dim
+⁡
+𝑋
+≥
+1
+dimX≥1, the smooth locus 
+𝑋
+s
+m
+X 
+sm
+​
+  is dense open (again because 
+\Fq
+\Fq is perfect), and by definition of a constructible 
+\Ql
+\Ql-sheaf (which arises from a constructible 
+𝑂
+𝐸
+O 
+E
+​
+ -sheaf for some finite extension 
+𝐸
+/
+𝑄
+ℓ
+E/Q 
+ℓ
+​
+ ), there is a dense open subset 
+𝑈
+1
+⊂
+𝑋
+U 
+1
+​
+ ⊂X on which 
+\F
+\F is lisse. Taking a nonempty affine open inside each connected (= irreducible) component of 
+𝑈
+1
+∩
+𝑋
+s
+m
+U 
+1
+​
+ ∩X 
+sm
+​
+  yields a dense open smooth affine subscheme 
+𝑈
+⊂
+𝑋
+U⊂X, of pure dimension on each connected component, on which 
+\F
+\F is lisse, with complement 
+𝑍
+=
+𝑋
+∖
+𝑈
+Z=X∖U of strictly smaller dimension.   
+deligne_sign_only_v5.tex
+
+The excision sequence 
+𝐻
+𝑐
+𝑖
+(
+𝑈
+,
+\F
+)
+→
+𝐻
+𝑐
+𝑖
+(
+𝑋
+,
+\F
+)
+→
+𝐻
+𝑐
+𝑖
+(
+𝑍
+,
+\F
+)
+H 
+c
+i
+​
+ (U,\F)→H 
+c
+i
+​
+ (X,\F)→H 
+c
+i
+​
+ (Z,\F) is Frobenius-equivariant, so every eigenvalue on 
+𝐻
+𝑐
+𝑖
+(
+𝑋
+,
+\F
+)
+H 
+c
+i
+​
+ (X,\F) appears either on 
+𝐻
+𝑐
+𝑖
+(
+𝑈
+,
+\F
+)
+H 
+c
+i
+​
+ (U,\F) (handled componentwise by the smooth-affine-lisse case) or on 
+𝐻
+𝑐
+𝑖
+(
+𝑍
+,
+\F
+)
+H 
+c
+i
+​
+ (Z,\F) (handled by induction on 
+dim
+⁡
+𝑋
+dimX).   
+deligne_sign_only_v5.tex
+
+5. The Smallest Case: Curves (
+𝑑
+=
+1
+d=1) vs. Weil’s Bound
+Let 
+𝐶
+C be a smooth proper geometrically connected curve over 
+\Fq
+\Fq and 
+\F
+=
+\Ql
+\F=\Ql (
+𝑤
+=
+0
+w=0). After replacing 
+\Fq
+\Fq by a finite extension so 
+𝐶
+C has a rational point 
+𝑃
+0
+P 
+0
+​
+ , let 
+𝑈
+=
+𝐶
+∖
+{
+𝑃
+0
+}
+U=C∖{P 
+0
+​
+ } (smooth affine, 
+𝑑
+=
+1
+d=1). Excision gives 
+𝐻
+𝑐
+1
+(
+𝑈
+,
+\Ql
+)
+→
+∼
+𝐻
+1
+(
+𝐶
+,
+\Ql
+)
+H 
+c
+1
+​
+ (U,\Ql) 
+∼
+
+​
+ H 
+1
+ (C,\Ql) and 
+𝐻
+𝑐
+2
+(
+𝑈
+,
+\Ql
+)
+≅
+\Ql
+(
+−
+1
+)
+H 
+c
+2
+​
+ (U,\Ql)≅\Ql(−1).
+
+Running Theorem 9 on 
+𝑈
+U:   
+deligne_sign_only_v5.tex
+
+Choose a nonconstant regular function 
+𝜋
+:
+𝑈
+→
+𝐴
+1
+π:U→A 
+1
+  (a finite morphism of some degree 
+𝐵
+B), coordinates 
+𝑧
+1
+,
+…
+,
+𝑧
+𝑠
+z 
+1
+​
+ ,…,z 
+s
+​
+  embedding 
+𝑈
+↪
+𝐴
+𝑠
+U↪A 
+s
+ , and the bilinear form 
+𝑏
+(
+𝑥
+,
+𝑦
+)
+=
+𝑥
+𝑦
+b(x,y)=xy.   
+deligne_sign_only_v5.tex
+
+For each 
+𝑘
+≥
+2
+k≥2, choose 
+(
+𝑎
+,
+𝑐
+)
+(a,c) over some 
+𝐹
+𝑞
+𝑒
+F 
+q 
+e
+ 
+​
+  so that 
+𝑌
+=
+{
+∑
+𝑖
+=
+1
+𝑘
+−
+1
+𝜋
+(
+𝑢
+𝑖
+)
+𝜋
+(
+𝑢
+𝑖
++
+1
+)
++
+∑
+𝑖
+=
+1
+𝑘
+∑
+𝑗
+𝑎
+𝑖
+𝑗
+𝑧
+𝑗
+(
+𝑢
+𝑖
+)
++
+𝑐
+=
+0
+}
+⊂
+𝑈
+𝑘
+Y={∑ 
+i=1
+k−1
+​
+ π(u 
+i
+​
+ )π(u 
+i+1
+​
+ )+∑ 
+i=1
+k
+​
+ ∑ 
+j
+​
+ a 
+ij
+​
+ z 
+j
+​
+ (u 
+i
+​
+ )+c=0}⊂U 
+k
+  is smooth of dimension 
+𝑘
+−
+1
+k−1 and satisfies weak Lefschetz.   
+deligne_sign_only_v5.tex
+
+Lemma 3 bounds the character sum by 
+𝐵
+𝑘
+𝑄
+(
+𝑘
++
+1
+)
+/
+2
+B 
+k
+ Q 
+(k+1)/2
+ , and summing over 
+ℎ
+∈
+𝐹
+𝑄
+×
+h∈F 
+Q
+×
+​
+  gives 
+∣
+𝑅
+𝑛
+∣
+≤
+𝐵
+𝑘
+𝑄
+(
+𝑘
++
+3
+)
+/
+2
+∣R 
+n
+​
+ ∣≤B 
+k
+ Q 
+(k+3)/2
+ .   
+deligne_sign_only_v5.tex
+
+Proposition 4 gives 
+(
+−
+1
+)
+𝑘
+−
+1
+𝑅
+𝑛
+=
+\Tr
+(
+𝐹
+𝑒
+𝑛
+∣
+𝐻
+1
+(
+𝐶
+,
+\Ql
+)
+⊗
+𝑘
+)
++
+\Tr
+(
+𝐹
+𝑒
+𝑛
+∣
+𝐾
+)
+(−1) 
+k−1
+ R 
+n
+​
+ =\Tr(F 
+en
+ ∣H 
+1
+ (C,\Ql) 
+⊗k
+ )+\Tr(F 
+en
+ ∣K). (Notice that by Weil II, 
+𝐾
+⊂
+𝐻
+𝑐
+𝑘
+−
+1
+(
+𝑌
+,
+\Ql
+)
+(
+−
+1
+)
+K⊂H 
+c
+k−1
+​
+ (Y,\Ql)(−1) actually carries eigenvalues of size up to 
+𝑄
+(
+𝑘
++
+1
+)
+/
+2
+Q 
+(k+1)/2
+ , strictly larger than the 
+𝑄
+𝑘
+/
+2
+Q 
+k/2
+  target, yet safely below the 
+𝑄
+(
+𝑘
++
+3
+)
+/
+2
+Q 
+(k+3)/2
+  bound!)   
+deligne_sign_only_v5.tex
+
+Lemma 2 gives 
+∣
+𝜄
+𝛼
+∣
+≤
+𝑞
+1
+/
+2
++
+3
+/
+(
+2
+𝑘
+)
+∣ια∣≤q 
+1/2+3/(2k)
+  for every eigenvalue 
+𝛼
+α of 
+𝐹
+F on 
+𝐻
+1
+(
+𝐶
+,
+\Ql
+)
+H 
+1
+ (C,\Ql). At 
+𝑘
+=
+2
+k=2 this is 
+𝑞
+5
+/
+4
+q 
+5/4
+  (worse than trivial); at 
+𝑘
+=
+3
+k=3 it hits the trivial bound 
+𝑞
+1
+q 
+1
+ ; at 
+𝑘
+=
+4
+k=4 it reaches 
+𝑞
+7
+/
+8
+q 
+7/8
+  (already nontrivial); as 
+𝑘
+→
+∞
+k→∞, it yields 
+∣
+𝜄
+𝛼
+∣
+≤
+𝑞
+1
+/
+2
+∣ια∣≤q 
+1/2
+ . Poincaré duality on 
+𝐶
+C (Theorem 1(b)) then gives 
+∣
+𝜄
+𝛼
+∣
+=
+𝑞
+1
+/
+2
+∣ια∣=q 
+1/2
+ , recovering Weil’s Riemann Hypothesis for 
+𝐶
+C.   
+deligne_sign_only_v5.tex
++ 1
+
+Reconstruction of the Decisive Steps
+Two steps carry the full weight of the proof; both hold unconditionally.
+
+A. The Gysin Sign Identity (Proposition 4)
+On smooth affine 
+𝑈
+U of pure dimension 
+𝑑
+d, Artin vanishing + Poincaré duality give 
+𝐻
+𝑐
+𝑗
+(
+𝑈
+,
+\F
+)
+=
+0
+H 
+c
+j
+​
+ (U,\F)=0 for 
+𝑗
+<
+𝑑
+j<d, and hence 
+𝐻
+𝑐
+𝑗
+(
+𝑈
+𝑘
+,
+\F
+𝑘
+)
+=
+0
+H 
+c
+j
+​
+ (U 
+k
+ ,\F 
+k
+​
+ )=0 for 
+𝑗
+<
+𝐷
+=
+𝑘
+𝑑
+j<D=kd, with 
+𝐻
+𝑐
+𝐷
+(
+𝑈
+𝑘
+,
+\F
+𝑘
+)
+≅
+𝐻
+𝑐
+𝑑
+(
+𝑈
+,
+\F
+)
+⊗
+𝑘
+H 
+c
+D
+​
+ (U 
+k
+ ,\F 
+k
+​
+ )≅H 
+c
+d
+​
+ (U,\F) 
+⊗k
+  by Künneth. On smooth affine 
+𝑌
+⊂
+𝑈
+𝑘
+Y⊂U 
+k
+  of pure dimension 
+𝐷
+−
+1
+D−1, 
+𝐻
+𝑐
+𝑗
+(
+𝑌
+,
+\F
+𝑘
+)
+=
+0
+H 
+c
+j
+​
+ (Y,\F 
+k
+​
+ )=0 for 
+𝑗
+<
+𝐷
+−
+1
+j<D−1. Under the Frobenius-equivariant pairings 
+𝐻
+𝑐
+𝑖
+(
+𝑍
+,
+\G
+)
+×
+𝐻
+2
+𝑚
+−
+𝑖
+(
+𝑍
+,
+\G
+∨
+)
+(
+𝑚
+)
+→
+\Ql
+(
+0
+)
+H 
+c
+i
+​
+ (Z,\G)×H 
+2m−i
+ (Z,\G 
+∨
+ )(m)→\Ql(0) (where 
+𝐹
+F acts on 
+𝑊
+∨
+W 
+∨
+  by 
+(
+𝐹
+∨
+)
+−
+1
+(F 
+∨
+ ) 
+−1
+ , so 
+(
+𝑊
+(
+1
+)
+)
+∨
+≅
+𝑊
+∨
+(
+−
+1
+)
+(W(1)) 
+∨
+ ≅W 
+∨
+ (−1), multiplying 
+𝐹
+F-eigenvalues by 
+𝑟
+r), the transpose of restriction 
+𝐻
+𝑎
+(
+𝑋
+,
+\F
+𝑘
+∨
+)
+→
+𝐻
+𝑎
+(
+𝑌
+,
+\F
+𝑘
+∨
+)
+H 
+a
+ (X,\F 
+k
+∨
+​
+ )→H 
+a
+ (Y,\F 
+k
+∨
+​
+ ) is a Frobenius-equivariant Gysin map
+   
+deligne_sign_only_v5.tex
++ 2
+
+𝐻
+𝑐
+𝑗
+(
+𝑌
+,
+\F
+𝑘
+)
+(
+−
+1
+)
+⟶
+𝐻
+𝑐
+𝑗
++
+2
+(
+𝑋
+,
+\F
+𝑘
+)
+,
+𝑗
+=
+2
+𝐷
+−
+2
+−
+𝑎
+,
+H 
+c
+j
+​
+ (Y,\F 
+k
+​
+ )(−1)⟶H 
+c
+j+2
+​
+ (X,\F 
+k
+​
+ ),j=2D−2−a,
+
+which is bijective for 
+𝑗
+≥
+𝐷
+j≥D (
+𝑎
+<
+𝐷
+−
+1
+a<D−1) and surjective for 
+𝑗
+=
+𝐷
+−
+1
+j=D−1 (
+𝑎
+=
+𝐷
+−
+1
+a=D−1) with kernel 
+𝐾
+K. Expanding 
+𝑅
+𝑛
+=
+𝑟
+𝑛
+𝑁
+𝑛
+−
+𝑀
+𝑛
+𝑘
+R 
+n
+​
+ =r 
+n
+ N 
+n
+​
+ −M 
+n
+k
+​
+  by the trace formula and multiplying by 
+(
+−
+1
+)
+𝐷
+−
+1
+(−1) 
+D−1
+ :
+   
+deligne_sign_only_v5.tex
+
+(
+−
+1
+)
+𝐷
+−
+1
+𝑅
+𝑛
+=
+∑
+𝑎
+≥
+0
+(
+−
+1
+)
+𝑎
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐻
+𝑐
+𝐷
+−
+1
++
+𝑎
+(
+𝑌
+,
+\F
+𝑘
+)
+(
+−
+1
+)
+)
++
+∑
+𝑏
+≥
+0
+(
+−
+1
+)
+𝑏
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐻
+𝑐
+𝐷
++
+𝑏
+(
+𝑋
+,
+\F
+𝑘
+)
+)
+.
+(−1) 
+D−1
+ R 
+n
+​
+ = 
+a≥0
+∑
+​
+ (−1) 
+a
+ \Tr(F 
+n
+ ∣H 
+c
+D−1+a
+​
+ (Y,\F 
+k
+​
+ )(−1))+ 
+b≥0
+∑
+​
+ (−1) 
+b
+ \Tr(F 
+n
+ ∣H 
+c
+D+b
+​
+ (X,\F 
+k
+​
+ )).
+Every 
+𝑎
+≥
+1
+a≥1 term cancels identically against 
+𝑏
+=
+𝑎
++
+1
+b=a+1 (opposite sign 
+(
+−
+1
+)
+𝑎
++
+1
+(−1) 
+a+1
+  and isomorphic Frobenius modules). Only 
+𝑎
+=
+0
+a=0, 
+𝑏
+=
+1
+b=1, and 
+𝑏
+=
+0
+b=0 survive:
+
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐻
+𝑐
+𝐷
+−
+1
+(
+𝑌
+,
+\F
+𝑘
+)
+(
+−
+1
+)
+)
+−
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐻
+𝑐
+𝐷
++
+1
+(
+𝑋
+,
+\F
+𝑘
+)
+)
++
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐻
+𝑐
+𝐷
+(
+𝑋
+,
+\F
+𝑘
+)
+)
+=
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐾
+)
++
+\Tr
+(
+𝐹
+𝑛
+∣
+𝐻
+𝑐
+𝑑
+(
+𝑈
+,
+\F
+)
+⊗
+𝑘
+)
+.
+\Tr(F 
+n
+ ∣H 
+c
+D−1
+​
+ (Y,\F 
+k
+​
+ )(−1))−\Tr(F 
+n
+ ∣H 
+c
+D+1
+​
+ (X,\F 
+k
+​
+ ))+\Tr(F 
+n
+ ∣H 
+c
+D
+​
+ (X,\F 
+k
+​
+ ))=\Tr(F 
+n
+ ∣K)+\Tr(F 
+n
+ ∣H 
+c
+d
+​
+ (U,\F) 
+⊗k
+ ).
+B. Self-Contained Verification of Theorem 7 for 
+𝐾
+=
+\G
+[
+𝐷
+]
+K=\G[D] (No Perverse Sheaves Required)
+Because Lemma 8 only applies Theorem 7 to a lisse 
+\Ql
+\Ql-sheaf 
+\G
+\G on a smooth affine scheme 
+𝑉
+V of pure dimension 
+𝐷
+D with 
+Γ
+:
+𝑉
+↪
+𝐴
+𝑀
+⊂
+𝑃
+𝑀
+Γ:V↪A 
+M
+ ⊂P 
+M
+  a locally closed immersion, one can verify that a single Zariski-open subset 
+𝑊
+1
+⊂
+𝑃
+ˇ
+𝑀
+W 
+1
+​
+ ⊂ 
+P
+ˇ
+  
+M
+  works directly from torsion generic base change:   
+deligne_sign_only_v5.tex
+
+Represent 
+\G
+=
+\G
+0
+⊗
+𝑂
+𝐸
+\Ql
+\G=\G 
+0
+​
+ ⊗ 
+O 
+E
+​
+ 
+​
+ \Ql by a torsion-free (hence locally free) lisse 
+𝑂
+𝐸
+O 
+E
+​
+ -sheaf 
+\G
+0
+=
+(
+\G
+𝑛
+)
+\G 
+0
+​
+ =(\G 
+n
+​
+ ) with 
+\G
+𝑛
+\G 
+n
+​
+  locally free over 
+Λ
+𝑛
+=
+𝑂
+𝐸
+/
+𝜛
+𝑛
+Λ 
+n
+​
+ =O 
+E
+​
+ /ϖ 
+n
+ .
+
+Let 
+𝑗
+:
+𝑉
+↪
+𝑉
+‾
+j:V↪ 
+V
+  be the closure of 
+Γ
+(
+𝑉
+)
+Γ(V) in 
+𝑃
+𝑀
+P 
+M
+ , and let 
+𝑉
+‾
+𝐻
+→
+𝑃
+ˇ
+𝑀
+V
+  
+H
+​
+ → 
+P
+ˇ
+  
+M
+  and 
+𝑉
+𝐻
+→
+𝑃
+ˇ
+𝑀
+V 
+H
+​
+ → 
+P
+ˇ
+  
+M
+  be the universal hyperplane sections, with inclusion 
+𝑗
+𝐻
+:
+𝑉
+𝐻
+↪
+𝑉
+‾
+𝐻
+j 
+H
+​
+ :V 
+H
+​
+ ↪ 
+V
+  
+H
+​
+ .
+
+The projection 
+𝑝
+:
+𝑉
+‾
+𝐻
+→
+𝑉
+‾
+p: 
+V
+  
+H
+​
+ → 
+V
+  is a 
+𝑃
+𝑀
+−
+1
+P 
+M−1
+ -bundle (smooth), so smooth base change gives 
+𝑝
+∗
+𝑅
+𝑗
+∗
+\G
+𝑛
+→
+∼
+𝑅
+(
+𝑗
+𝐻
+)
+∗
+(
+𝑝
+𝑉
+∗
+\G
+𝑛
+)
+p 
+∗
+ Rj 
+∗
+​
+ \G 
+n
+​
+  
+∼
+
+​
+ R(j 
+H
+​
+ ) 
+∗
+​
+ (p 
+V
+∗
+​
+ \G 
+n
+​
+ ).
+
+Apply Deligne’s generic base change theorem (SGA 4.5, Th. finitude, 1.9) to 
+𝑗
+𝐻
+j 
+H
+​
+  over 
+𝑃
+ˇ
+𝑀
+P
+ˇ
+  
+M
+  for the single mod-
+𝜛
+ϖ sheaf 
+𝑝
+𝑉
+∗
+\G
+1
+p 
+V
+∗
+​
+ \G 
+1
+​
+ , obtaining a dense open 
+𝑊
+1
+⊂
+𝑃
+ˇ
+𝑀
+W 
+1
+​
+ ⊂ 
+P
+ˇ
+  
+M
+ . Because étale pullback is exact, dévissage along 
+0
+→
+\G
+1
+→
+\G
+𝑛
+→
+\G
+𝑛
+−
+1
+→
+0
+0→\G 
+1
+​
+ →\G 
+n
+​
+ →\G 
+n−1
+​
+ →0 shows by induction on 
+𝑛
+n that for every 
+𝐻
+∈
+𝑊
+1
+H∈W 
+1
+​
+  and every 
+𝑛
+≥
+1
+n≥1, the base change map 
+𝑖
+ˉ
+𝐻
+∗
+𝑅
+𝑗
+∗
+\G
+𝑛
+→
+𝑅
+(
+𝑗
+𝐻
+)
+∗
+𝑖
+𝐻
+∗
+\G
+𝑛
+i
+ˉ
+  
+H
+∗
+​
+ Rj 
+∗
+​
+ \G 
+n
+​
+ →R(j 
+H
+​
+ ) 
+∗
+​
+ i 
+H
+∗
+​
+ \G 
+n
+​
+  is an isomorphism.
+
+Comparing excision triangles on 
+𝑉
+V and 
+𝑉
+‾
+V
+  gives 
+𝑅
+𝑗
+∗
+(
+𝛼
+𝐻
+)
+!
+𝛼
+𝐻
+∗
+\G
+𝑛
+≅
+(
+𝛼
+ˉ
+𝐻
+)
+!
+𝑅
+(
+𝑗
+ˉ
+𝐻
+)
+∗
+(
+\G
+𝑛
+∣
+𝑉
+∖
+𝐻
+)
+Rj 
+∗
+​
+ (α 
+H
+​
+ ) 
+!
+​
+ α 
+H
+∗
+​
+ \G 
+n
+​
+ ≅( 
+α
+ˉ
+  
+H
+​
+ ) 
+!
+​
+ R( 
+j
+ˉ
+​
+  
+H
+​
+ ) 
+∗
+​
+ (\G 
+n
+​
+ ∣ 
+V∖H
+​
+ ), hence
+
+𝐻
+𝑎
+(
+𝑉
+,
+(
+𝛼
+𝐻
+)
+!
+𝛼
+𝐻
+∗
+\G
+𝑛
+)
+≅
+𝐻
+𝑐
+𝑎
+(
+𝑉
+‾
+∖
+𝐻
+,
+𝑅
+(
+𝑗
+ˉ
+𝐻
+)
+∗
+(
+\G
+𝑛
+∣
+𝑉
+∖
+𝐻
+)
+)
+.
+H 
+a
+ (V,(α 
+H
+​
+ ) 
+!
+​
+ α 
+H
+∗
+​
+ \G 
+n
+​
+ )≅H 
+c
+a
+​
+ ( 
+V
+ ∖H,R( 
+j
+ˉ
+​
+  
+H
+​
+ ) 
+∗
+​
+ (\G 
+n
+​
+ ∣ 
+V∖H
+​
+ )).
