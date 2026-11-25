@@ -21,3 +21,9 @@ Both need a self-contained statement of the clean ring, the specialization S, C1
 
 Every packet so far comes from the pilot. Claude and Astra sessions that took part have seen all of
 them. A blind replay needs fresh sessions with chat search and memory turned off.
+
+## Fidelity set v1
+
+Twenty-four statement packets drawn from the Lean Stacks library on 24 November 2026. Index,
+manifest, plant bases and build notes are in `packets/fidelity-v1/`. Pre-registration:
+`protocol/fidelity-v1-prereg.md`. Not yet reviewed; three plants await Astra.

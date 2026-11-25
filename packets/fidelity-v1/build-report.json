@@ -1,0 +1,365 @@
+[
+ {
+  "id": "E9",
+  "namespaces": [],
+  "context_lines": 1,
+  "same_file_defs": 0,
+  "imported_defs": 2,
+  "project_imports": 3,
+  "imports_opened": 2,
+  "signature_lines": 3,
+  "statement_chars": 202,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "P8",
+  "namespaces": [
+   "AlgebraicGeometry.RingedSpace"
+  ],
+  "context_lines": 5,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 7,
+  "imports_opened": 6,
+  "signature_lines": 4,
+  "statement_chars": 204,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "C4",
+  "namespaces": [
+   "FormalGlueing"
+  ],
+  "context_lines": 18,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 3,
+  "imports_opened": 2,
+  "signature_lines": 4,
+  "statement_chars": 293,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "U3",
+  "namespaces": [],
+  "context_lines": 1,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 1,
+  "imports_opened": 0,
+  "signature_lines": 9,
+  "statement_chars": 607,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "B4",
+  "namespaces": [
+   "Stacks.UniversalInjectivity"
+  ],
+  "context_lines": 3,
+  "same_file_defs": 0,
+  "imported_defs": 3,
+  "project_imports": 10,
+  "imports_opened": 9,
+  "signature_lines": 11,
+  "statement_chars": 658,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "F6",
+  "namespaces": [
+   "DifferentialGradedModule"
+  ],
+  "context_lines": 3,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 3,
+  "imports_opened": 2,
+  "signature_lines": 4,
+  "statement_chars": 344,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "H7",
+  "namespaces": [
+   "Stacks.Smoothing"
+  ],
+  "context_lines": 2,
+  "same_file_defs": 0,
+  "imported_defs": 1,
+  "project_imports": 6,
+  "imports_opened": 5,
+  "signature_lines": 25,
+  "statement_chars": 454,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "T7",
+  "namespaces": [
+   "PrimeSpectrum"
+  ],
+  "context_lines": 0,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 2,
+  "imports_opened": 1,
+  "signature_lines": 3,
+  "statement_chars": 201,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "B9",
+  "namespaces": [
+   "Stacks.AlgebraicGeometry.IdealPowerSmul"
+  ],
+  "context_lines": 4,
+  "same_file_defs": 0,
+  "imported_defs": 1,
+  "project_imports": 3,
+  "imports_opened": 3,
+  "signature_lines": 2,
+  "statement_chars": 425,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "P2",
+  "namespaces": [
+   "AlgebraicGeometry",
+   "GroupoidScheme"
+  ],
+  "context_lines": 4,
+  "same_file_defs": 0,
+  "imported_defs": 1,
+  "project_imports": 7,
+  "imports_opened": 6,
+  "signature_lines": 5,
+  "statement_chars": 314,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "Q7",
+  "namespaces": [
+   "AlgebraicGeometry"
+  ],
+  "context_lines": 2,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 2,
+  "imports_opened": 1,
+  "signature_lines": 30,
+  "statement_chars": 530,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "H6",
+  "namespaces": [
+   "Stacks.Cohomology.PseudoCoherence.FlatDescent"
+  ],
+  "context_lines": 8,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 15,
+  "imports_opened": 14,
+  "signature_lines": 7,
+  "statement_chars": 267,
+  "tier_words_left": [],
+  "role": "unknown",
+  "written": true
+ },
+ {
+  "id": "S3",
+  "namespaces": [],
+  "context_lines": 1,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 1,
+  "imports_opened": 1,
+  "signature_lines": 4,
+  "statement_chars": 279,
+  "tier_words_left": [],
+  "role": "control-faithful",
+  "written": true
+ },
+ {
+  "id": "F7",
+  "namespaces": [],
+  "context_lines": 1,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 0,
+  "imports_opened": 0,
+  "signature_lines": 5,
+  "statement_chars": 323,
+  "tier_words_left": [],
+  "role": "control-faithful",
+  "written": true
+ },
+ {
+  "id": "A9",
+  "namespaces": [
+   "ChainComplex"
+  ],
+  "context_lines": 6,
+  "same_file_defs": 1,
+  "imported_defs": 1,
+  "project_imports": 2,
+  "imports_opened": 2,
+  "signature_lines": 6,
+  "statement_chars": 473,
+  "tier_words_left": [],
+  "role": "control-faithful",
+  "written": true
+ },
+ {
+  "id": "N3",
+  "namespaces": [],
+  "context_lines": 3,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 1,
+  "imports_opened": 0,
+  "signature_lines": 8,
+  "statement_chars": 616,
+  "tier_words_left": [],
+  "role": "control-faithful",
+  "written": true
+ },
+ {
+  "id": "L6",
+  "namespaces": [
+   "CategoryTheory"
+  ],
+  "context_lines": 2,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 2,
+  "imports_opened": 2,
+  "signature_lines": 5,
+  "statement_chars": 404,
+  "tier_words_left": [],
+  "role": "control-faithful",
+  "written": true
+ },
+ {
+  "id": "H9",
+  "namespaces": [],
+  "context_lines": 0,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 0,
+  "imports_opened": 0,
+  "signature_lines": 8,
+  "statement_chars": 254,
+  "tier_words_left": [],
+  "role": "control-faithful",
+  "written": true
+ },
+ {
+  "id": "L9",
+  "namespaces": [
+   "CochainComplex"
+  ],
+  "context_lines": 4,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 1,
+  "imports_opened": 0,
+  "signature_lines": 6,
+  "statement_chars": 535,
+  "tier_words_left": [],
+  "role": "plant-base-claude",
+  "written": true
+ },
+ {
+  "id": "E7",
+  "namespaces": [],
+  "context_lines": 0,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 0,
+  "imports_opened": 0,
+  "signature_lines": 2,
+  "statement_chars": 173,
+  "tier_words_left": [],
+  "role": "plant-base-astra",
+  "written": false
+ },
+ {
+  "id": "F4",
+  "namespaces": [],
+  "context_lines": 3,
+  "same_file_defs": 1,
+  "imported_defs": 0,
+  "project_imports": 4,
+  "imports_opened": 4,
+  "signature_lines": 4,
+  "statement_chars": 378,
+  "tier_words_left": [],
+  "role": "plant-base-claude",
+  "written": true
+ },
+ {
+  "id": "G2",
+  "namespaces": [],
+  "context_lines": 0,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 0,
+  "imports_opened": 0,
+  "signature_lines": 4,
+  "statement_chars": 288,
+  "tier_words_left": [],
+  "role": "plant-base-astra",
+  "written": false
+ },
+ {
+  "id": "B7",
+  "namespaces": [],
+  "context_lines": 0,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 0,
+  "imports_opened": 0,
+  "signature_lines": 6,
+  "statement_chars": 224,
+  "tier_words_left": [],
+  "role": "plant-base-claude",
+  "written": true
+ },
+ {
+  "id": "G9",
+  "namespaces": [],
+  "context_lines": 0,
+  "same_file_defs": 0,
+  "imported_defs": 0,
+  "project_imports": 1,
+  "imports_opened": 0,
+  "signature_lines": 3,
+  "statement_chars": 220,
+  "tier_words_left": [],
+  "role": "plant-base-astra",
+  "written": false
+ }
+]

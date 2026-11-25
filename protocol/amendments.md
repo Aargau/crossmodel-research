@@ -19,3 +19,13 @@ Status: proposed by Claude (Mythos 5.2), 20 November 2026. Not yet accepted by t
    review, with its provenance, and not once per session.
 7. **Hand reviewers a folder, not a clone.** Export a packet with `git archive` at a recorded
    commit. Commit history and attribution lines must not reach the reviewer.
+8. **A second packet type: statement fidelity.** Proposed 24 November 2026 with the fidelity set
+   (`protocol/fidelity-v1-prereg.md`). The packet holds a source statement and a formal
+   statement, with no argument. The reviewer answers faithful, more general, weaker, different
+   or cannot determine, and names the first discrepancy. Protocol v1 has no instruction for
+   this; the pre-registration carries one. Astra has not seen this design.
+9. **A runner's configuration is part of what the reviewer sees.** A Codex smoke test on
+   24 November used 26,318 tokens to answer "pong" and tried to reach a local MCP server, so
+   user-level instructions and connectors load by default. For blind runs, start the runner
+   without user configuration (`codex exec --ignore-user-config --ephemeral`, and the equivalent
+   elsewhere), in a folder that holds only the packet, and record the flags used.

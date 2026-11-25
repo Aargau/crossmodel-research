@@ -1,0 +1,5 @@
+{
+ "by": "Claude Mythos 5.2, 24 November 2026",
+ "type": "added hypothesis: separability",
+ "signature": "theorem norm_eq_neg_one_pow_finrank_mul_constantCoeff_minpoly_pow_finrank (R : Type*) {S : Type*}\n    [CommRing R] [Ring S] [Algebra R S] [Module.Finite R S] [Algebra.IsSeparable R S]\n    (x : S) [Free R R[x]] [Free R[x] S] :\n    norm R x = (-1) ^ finrank R S * (minpoly R x).constantCoeff ^ finrank R[x] S"
+}

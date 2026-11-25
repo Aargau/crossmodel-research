@@ -9,9 +9,11 @@ stacks/stacks-project at TEXT_COMMIT.
 from __future__ import annotations
 
 import json
+import os
 import sys
 
-import fidelity_lib as fl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so `python -I` finds the lib
+import fidelity_lib as fl  # noqa: E402
 
 SMOKE_FILES = {
     "StacksCore/Examples/Stacks09I8.lean",
