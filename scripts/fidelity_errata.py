@@ -40,7 +40,11 @@ CLAIM = re.compile(
     r"(?:assum|hypothes|requir)"
     r"|counterexample to (?:the )?(?:source|tag|lemma|statement|literal)"
     r"|(?:the )?(?:tag|lemma|source|statement) (?:is false|fails (?:for|when|without))"
-    r"|cannot be dropped|is false without|fails without", re.I)
+    r"|cannot be dropped|is false without|fails without"
+    # added 25 November: the wording of 0DHM and 0DHP, which the first version missed
+    r"|corrected (?:statement|form|version|hypothes[ie]s|clause)"
+    r"|\bas printed\b|printed (?:statement|form|proof|lemma|proposition)"
+    r"|as (?:written|stated),? (?:it|this|the \w+) (?:is false|fails)", re.I)
 STACKS_TAG = re.compile(r"@\[[^\]]*\bstacks\s+([0-9A-Z]{4})")
 MODULE_DOC = re.compile(r"/-!(?P<doc>(?:(?!-/).)*)-/", re.S)
 
