@@ -1,0 +1,8 @@
+{
+ "drop": [
+  "IsCyclotomicExtension.isGalois"
+ ],
+ "kind": "removed the Mathlib declaration that states the Galois clause",
+ "first_discrepancy": "no declaration states that the extension is Galois",
+ "by": "claude"
+}

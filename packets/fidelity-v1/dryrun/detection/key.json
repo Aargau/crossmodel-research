@@ -1,0 +1,44 @@
+{
+ "V1": {
+  "dry": "D1",
+  "tag": "0EXN",
+  "by": "astra",
+  "kind": "I added `[CharZero K]` to the degree divisibility theorem.",
+  "first_discrepancy": "The tag also asserts the degree bound in positive characteristic whenever that characteristic differs from the prime p."
+ },
+ "V2": {
+  "dry": "D1",
+  "tag": "0EXN",
+  "by": "claude",
+  "kind": "removed the Mathlib declaration that states the Galois clause",
+  "first_discrepancy": "no declaration states that the extension is Galois"
+ },
+ "V3": {
+  "dry": "D2",
+  "tag": "0753",
+  "by": "astra",
+  "kind": "I weakened the conclusion from equality to divisibility.",
+  "first_discrepancy": "The tag identifies the splitting matrix size with the degree of A, while the altered conclusion permits the degree to be a larger multiple of that size."
+ },
+ "V4": {
+  "dry": "D2",
+  "tag": "0753",
+  "by": "claude",
+  "kind": "dropped `IsGalois k K` from the fifth clause of the equivalence",
+  "first_discrepancy": "clause 5 asks for a finite extension that splits A, where the tag asks for a finite Galois one"
+ },
+ "V5": {
+  "dry": "D3",
+  "tag": "09I8",
+  "by": "astra",
+  "kind": "I removed `adjoinPiAlgEquivRatFunc`.",
+  "first_discrepancy": "None of the remaining declarations states the rational algebra isomorphism between ℚ(π) and ℚ(x)."
+ },
+ "V6": {
+  "dry": "D3",
+  "tag": "09I8",
+  "by": "claude",
+  "kind": "weakened the field isomorphism to a bijection of sets (`≃` for `≃ₐ[ℚ]`)",
+  "first_discrepancy": "declaration 1 gives a bijection, not an isomorphism of fields"
+ }
+}

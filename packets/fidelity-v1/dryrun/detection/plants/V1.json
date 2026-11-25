@@ -1,0 +1,8 @@
+{
+ "alter": {
+  "IsCyclotomicExtension.finrank_dvd_totient": "theorem IsCyclotomicExtension.finrank_dvd_totient\n    (K L : Type*) (n : ℕ) [Field K] [Field L] [CharZero K] [Algebra K L] [IsCyclotomicExtension {n} K L] :\n    Module.finrank K L ∣ φ n"
+ },
+ "kind": "I added `[CharZero K]` to the degree divisibility theorem.",
+ "first_discrepancy": "The tag also asserts the degree bound in positive characteristic whenever that characteristic differs from the prime p.",
+ "by": "astra"
+}

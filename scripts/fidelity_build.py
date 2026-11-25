@@ -335,14 +335,26 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
     refs, refs_missing = references(text_repo, label, tex)
     rows = sorted(lib.tags.get(tag, []), key=lambda r: (r["path"], r["name"]))
     blocks, seeds, skip, altered = [], [], set(), False
+    # A plant may also name declarations directly: `alter` maps a full name to replacement
+    # text, `drop` lists full names to leave out (a clause then stated by no declaration).
+    alter = dict((plant or {}).get("alter") or {})
+    drop = set((plant or {}).get("drop") or [])
+    names_shown, applied = [], []
     for r in rows[:MAX_CARRIERS]:
         f = lib.file(r["path"])
         d = next((x for x in f["decls"] if x["full"] == r["name"]
                   and any(t == tag for t, _ in fl.stacks_tags(x["attrs"]))), None)
         if d is None:
             continue
+        if r["name"] in drop:
+            applied.append("drop " + r["name"])
+            continue
         ns, ctx = scope_at(f["src"], d["attr_start"])
         body = shown(f["src"], d)
+        if r["name"] in alter:
+            body = alter[r["name"]]
+            applied.append("alter " + r["name"])
+        names_shown.append(r["name"])
         if plant and plant.get("signature") and drawn and r["path"] == drawn[0] \
                 and d["name"] == drawn[1]:
             body, altered = plant["signature"], True
@@ -357,6 +369,9 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
     # Tags registered on declarations that live outside the tagged files, usually in Mathlib.
     reg_unresolved = []
     for r in lib.added.get(tag, []):
+        if r["name"] in drop:
+            applied.append("drop " + r["name"])
+            continue
         hit = find_external(lib.mathlib, MATHLIB_COMMIT, r["name"]) if lib.mathlib else None
         where = "Mathlib"
         if hit is None:
@@ -366,6 +381,10 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
             reg_unresolved.append(r)
             continue
         body, ns, ctx, where_path = hit
+        if r["name"] in alter:
+            body = alter[r["name"]]
+            applied.append("alter " + r["name"])
+        names_shown.append(r["name"])
         attr = 'add_to_stacks %s %s%s' % (shown_tag, r["name"],
                                           ' "%s"' % r["part"] if r["part"] else "")
         context = "\n".join(["namespace " + n for n in ns] + ctx)
@@ -435,6 +454,9 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
                                                              if r["how"] == "certain"),
         "defs_possible": sum(1 for r in defs if r["how"] != "certain"),
         "defs_dropped": defs_dropped, "plant_applied": bool(plant),
+        "declarations_shown": names_shown, "plant_actions": applied,
+        "plant_actions_not_applied": sorted((set(alter) | drop)
+                                            - {a.split(" ", 1)[1] for a in applied}),
         "plant_signature_placed": altered if plant and plant.get("signature") else None,
         "lines": packet.count("\n") + 1,
         "tier_words_left": sorted(set(TIER_WORDS.findall(packet))),

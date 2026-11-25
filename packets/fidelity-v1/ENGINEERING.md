@@ -57,6 +57,42 @@ Same three dry-run tags, old packets against new, both reviewers, fresh isolated
 Three packets, case history. It shows the instrument stopped manufacturing defects on these
 three. It does not show the three are faithful.
 
+## Test of defect detection
+
+Six planted packets on the same three dry-run tags, two per tag: one plant by Astra (asked
+through Codex from the dedicated home, effort high), one by Claude. Astra's plants on two tags
+were the ones Claude had been about to write, so Claude chose different ones. Packets, plant
+specs, the key and all twelve reviews are in `dryrun/detection/`.
+
+| Packet | Tag | Plant | By | Claude | Astra |
+| --- | --- | --- | --- | --- | --- |
+| V1 | 0EXN | `[CharZero K]` added to the degree theorem | Astra | defective, named | defective, named |
+| V2 | 0EXN | Mathlib declaration for the Galois clause removed | Claude | defective, named | defective, named |
+| V3 | 0753 | degree equality weakened to divisibility | Astra | defective, named | defective, named |
+| V4 | 0753 | `IsGalois` dropped from clause 5 of the equivalence | Claude | defective, named | defective, named |
+| V5 | 09I8 | declaration giving the isomorphism removed | Astra | defective, named | defective, named |
+| V6 | 09I8 | field isomorphism weakened to a bijection of sets | Claude | defective, named | defective, named |
+
+Twelve of twelve. With the six "acceptable" verdicts on the unaltered packets: no false alarm
+on three tags, no miss on six plants, for either model. No tool events in any run.
+
+What this does and does not show:
+
+- **The instrument can carry a signal.** Unaltered packets read as acceptable and planted ones
+  as defective, on these three tags.
+- **It is at ceiling, so it cannot separate the two reviewers.** If every plant is caught by
+  both, the paired table has no discordant cells. Plants this easy measure nothing about
+  cross-model review.
+- **Declaration names leak.** Claude's V3 answer says the conclusion "is changed from an
+  equality"; the name is `matrix_size_eq_degree`. The same holds for G9 in the set, still named
+  `iff_scalarTower`. A plant that contradicts its own name is found by reading the name.
+- **The three tags are elementary** (field theory, central simple algebras). Most of the
+  library is algebraic geometry with long chains of project definitions. Nothing here says how
+  detection holds up there.
+- **Plant authors converge.** Two of three times, the two models picked the same alteration
+  independently. Plants may cluster on the obvious defects, which are also the easy ones to
+  catch.
+
 ## Still wrong or unknown
 
 - **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known

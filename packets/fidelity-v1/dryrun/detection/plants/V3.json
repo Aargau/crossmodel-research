@@ -1,0 +1,8 @@
+{
+ "alter": {
+  "Algebra.IsSplit.matrix_size_eq_degree": "theorem Algebra.IsSplit.matrix_size_eq_degree (L : Type w) [Field L] [Algebra k L]\n    {n : ℕ} (e : L ⊗[k] A ≃ₐ[L] Matrix (Fin n) (Fin n) L) :\n    n ∣ Algebra.IsCentralSimple.degree k A"
+ },
+ "kind": "I weakened the conclusion from equality to divisibility.",
+ "first_discrepancy": "The tag identifies the splitting matrix size with the degree of A, while the altered conclusion permits the degree to be a larger multiple of that size.",
+ "by": "astra"
+}

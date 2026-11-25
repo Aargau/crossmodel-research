@@ -1,0 +1,8 @@
+{
+ "alter": {
+  "adjoinPiAlgEquivRatFunc": "noncomputable def adjoinPiAlgEquivRatFunc : ℚ⟮π⟯ ≃ RatFunc ℚ :=\n  (RatFunc.algEquivOfTranscendental _ transcendental_pi |>.symm).toEquiv"
+ },
+ "kind": "weakened the field isomorphism to a bijection of sets (`≃` for `≃ₐ[ℚ]`)",
+ "first_discrepancy": "declaration 1 gives a bijection, not an isomorphism of fields",
+ "by": "claude"
+}

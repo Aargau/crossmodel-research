@@ -1,0 +1,8 @@
+{
+ "alter": {
+  "Algebra.isCentralSimple_tfae": "theorem Algebra.isCentralSimple_tfae (k_bar : Type w) [Field k_bar] [Algebra k k_bar]\n    [IsAlgClosed k_bar] [Algebra.IsAlgebraic k k_bar] :\n    [ Module.Finite k A ∧ Algebra.IsCentral k A ∧ IsSimpleRing A,\n      Module.Finite k A ∧ Subalgebra.center k A = ⊥ ∧ IsSimpleOrder (TwoSidedIdeal A),\n      Algebra.IsSplit k A k_bar,\n      Algebra.IsSplit k A (separableClosure k k_bar),\n      ∃ K : IntermediateField k k_bar, Module.Finite k K ∧ Algebra.IsSplit k A K,\n      ∃ (n : ℕ) (_ : NeZero n) (D : Type v) (_ : DivisionRing D) (_ : Algebra k D)\n        (_ : Module.Finite k D) (_ : Algebra.IsCentral k D),\n        Nonempty (A ≃ₐ[k] Matrix (Fin n) (Fin n) D) ].TFAE"
+ },
+ "kind": "dropped `IsGalois k K` from the fifth clause of the equivalence",
+ "first_discrepancy": "clause 5 asks for a finite extension that splits A, where the tag asks for a finite Galois one",
+ "by": "claude"
+}

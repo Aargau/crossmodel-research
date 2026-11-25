@@ -1,0 +1,3 @@
+**Defective.** Declaration 2, item 5, gives a finite intermediate field `K` of `k_bar` over which `A` splits. Tag 0753 requires a **finite Galois** splitting field. Containment in an algebraic closure guarantees neither separability nor normality over `k`.
+
+This is a discrepancy in the stated witness. It does not rule out the existence of a different Galois splitting field. Adding `IsGalois k K` to item 5 would resolve the discrepancy.

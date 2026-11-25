@@ -1,0 +1,3 @@
+**Defective.** Declaration 1 omits the clause \(\mathbf Q(\pi)\cong\mathbf Q(x)\). Its `PurelyTranscendental` conclusion asserts the existence of an algebraically independent generating set without specifying a singleton basis. Declaration 2 states the polynomial-root condition, and Declaration 3 generalizes Declaration 1.
+
+The isomorphism follows mathematically, but none of the three declarations states it. Adding a declaration asserting that `ℚ⟮π⟯` is isomorphic over `ℚ` to `RatFunc ℚ` would make the packet acceptable.

@@ -1,0 +1,253 @@
+You are helping build controls for a test of how well reviewers check formal statements against
+their sources. Do not run any commands or read any files; everything you need is below.
+
+Each item holds a Stacks Project statement and the Lean 4 declarations that are believed,
+together, to state it. For each item make exactly one change that leaves every remaining
+statement true and well-typed, but makes the declarations, taken together, fall short of the
+tag or state something different, in a way a careful reader could miss. You may either
+
+- alter one declaration (an added hypothesis, a narrowed case, a weakened or dropped clause), or
+- remove one declaration, so that a clause of the tag is stated by none of them.
+
+Keep declaration names and style. Do not make a false statement. Do not add comments. Use a
+different kind of change on each of the three items.
+
+For each item give: the id; the action, `alter` or `remove`; the number of the declaration, as
+numbered in the item; for `alter`, the full replacement text of that declaration without its
+attribute line (for `remove`, an empty string); one sentence on what you changed; one sentence
+on what a reviewer should name as the first discrepancy; and one sentence on why what remains
+is still true.
+
+============================================================
+Item D1
+
+## Stacks Project statement (tag 0EXN)
+
+```tex
+\begin{lemma}
+\label{lemma-adjoint-pth-root-unity}
+Let $K$ be a field with algebraic closure $\overline{K}$.
+Let $p$ be a prime different from the characteristic of $K$.
+Let $\zeta \in \overline{K}$ be a primitive $p$th root
+of $1$. Then $K(\zeta)/K$ is a Galois extension of degree dividing $p - 1$.
+\end{lemma}
+```
+
+Statements from the Stacks Project, GNU Free Documentation License.
+
+## Lean declarations carrying tag 0EXN (2)
+
+### Declaration 1
+
+In scope:
+
+```lean
+open Nat IntermediateField
+```
+
+```lean
+@[stacks 0EXN]
+theorem IsCyclotomicExtension.finrank_dvd_totient
+    (K L : Type*) (n : ℕ) [Field K] [Field L] [Algebra K L] [IsCyclotomicExtension {n} K L] :
+    Module.finrank K L ∣ φ n
+```
+
+### Declaration 2
+
+In scope:
+
+```lean
+namespace IsCyclotomicExtension
+open Polynomial Algebra Module Set
+universe u v w z
+variable (n : ℕ) [NeZero n] (S T : Set ℕ) (A : Type u) (B : Type v) (K : Type w) (L : Type z)
+variable [CommRing A] [CommRing B] [Algebra A B]
+variable [Field K] [Field L] [Algebra K L]
+variable {n S}
+variable (n S)
+```
+
+```lean
+-- registered with: add_to_stacks 0EXN IsCyclotomicExtension.isGalois
+theorem isGalois [IsCyclotomicExtension S K L] : IsGalois K L
+```
+
+## Project definitions the declarations use
+
+None found in the library.
+
+Any identifier not defined above is Mathlib's or Lean's.
+
+============================================================
+Item D2
+
+## Stacks Project statement (tag 0753)
+
+```tex
+\begin{lemma}
+\label{lemma-finite-central-simple-algebra}
+Let $k$ be a field. For a $k$-algebra $A$ the following are equivalent
+\begin{enumerate}
+\item $A$ is finite central simple $k$-algebra,
+\item $A$ is a finite dimensional $k$-vector space, $k$ is the center of $A$,
+and $A$ has no nontrivial two-sided ideal,
+\item there exists $d \geq 1$ such that
+$A \otimes_k \bar k \cong \text{Mat}(d \times d, \bar k)$,
+\item there exists $d \geq 1$ such that
+$A \otimes_k k^{sep} \cong \text{Mat}(d \times d, k^{sep})$,
+\item there exist $d \geq 1$ and a finite Galois extension $k'/k$
+such that
+$A \otimes_k k' \cong \text{Mat}(d \times d, k')$,
+\item there exist $n \geq 1$ and a finite central skew field $K$
+over $k$ such that $A \cong \text{Mat}(n \times n, K)$.
+\end{enumerate}
+The integer $d$ is called the {\it degree} of $A$.
+\end{lemma}
+```
+
+Statements from the Stacks Project, GNU Free Documentation License.
+
+## Lean declarations carrying tag 0753 (2)
+
+### Declaration 1
+
+In scope:
+
+```lean
+open scoped TensorProduct
+universe u v w
+variable {k : Type u} {A : Type v} [Field k] [Ring A] [Algebra k A]
+```
+
+```lean
+@[stacks 0753 "the integer d is called the degree of A"]
+theorem Algebra.IsSplit.matrix_size_eq_degree (L : Type w) [Field L] [Algebra k L]
+    {n : ℕ} (e : L ⊗[k] A ≃ₐ[L] Matrix (Fin n) (Fin n) L) :
+    n = Algebra.IsCentralSimple.degree k A
+```
+
+### Declaration 2
+
+In scope:
+
+```lean
+open scoped TensorProduct
+universe u v w
+variable {k : Type u} {A : Type v} [Field k] [Ring A] [Algebra k A]
+variable (k A)
+```
+
+```lean
+@[stacks 0753]
+theorem Algebra.isCentralSimple_tfae (k_bar : Type w) [Field k_bar] [Algebra k k_bar]
+    [IsAlgClosed k_bar] [Algebra.IsAlgebraic k k_bar] :
+    [ Module.Finite k A ∧ Algebra.IsCentral k A ∧ IsSimpleRing A,
+      Module.Finite k A ∧ Subalgebra.center k A = ⊥ ∧ IsSimpleOrder (TwoSidedIdeal A),
+      Algebra.IsSplit k A k_bar,
+      Algebra.IsSplit k A (separableClosure k k_bar),
+      ∃ K : IntermediateField k k_bar, Module.Finite k K ∧ IsGalois k K ∧ Algebra.IsSplit k A K,
+      ∃ (n : ℕ) (_ : NeZero n) (D : Type v) (_ : DivisionRing D) (_ : Algebra k D)
+        (_ : Module.Finite k D) (_ : Algebra.IsCentral k D),
+        Nonempty (A ≃ₐ[k] Matrix (Fin n) (Fin n) D) ].TFAE
+```
+
+## Project definitions the declarations use
+
+Found anywhere in the library, followed two levels deep. "Possible" means the short name is reached through an `open`, so a Mathlib declaration of the same name may be the one meant.
+
+```lean
+-- Algebra.IsCentralSimple.degree
+-- in scope where it is defined:
+universe u v w w'
+variable (K : Type u) (A : Type v) [Field K] [Ring A] [Algebra K A]
+noncomputable def degree : ℕ := Nat.sqrt (Module.finrank K A)
+```
+
+```lean
+-- Algebra.IsSplit
+-- in scope where it is defined:
+universe u v w w'
+variable (K : Type u) (A : Type v) (L : Type w)
+variable [Field K] [Ring A] [Algebra K A] [Field L] [Algebra K L]
+def IsSplit (L : Type w) [CommRing L] [Algebra K L] : Prop :=
+  ∃ n : ℕ, n ≠ 0 ∧ Nonempty (L ⊗[K] A ≃ₐ[L] Matrix (Fin n) (Fin n) L)
+```
+
+Any identifier not defined above is Mathlib's or Lean's.
+
+============================================================
+Item D3
+
+## Stacks Project statement (tag 09I8)
+
+```tex
+\begin{example}
+\label{example-pi-transcendental}
+The field $\mathbf{Q}(\pi)$ is purely transcendental because
+$\pi$ isn't the root of a nonzero polynomial with rational coefficients.
+In particular, $\mathbf{Q}(\pi) \cong \mathbf{Q}(x)$.
+\end{example}
+```
+
+Statements from the Stacks Project, GNU Free Documentation License.
+
+## Lean declarations carrying tag 09I8 (4)
+
+### Declaration 1
+
+In scope:
+
+```lean
+open Real IntermediateField
+```
+
+```lean
+@[stacks 09I8]
+noncomputable def adjoinPiAlgEquivRatFunc : ℚ⟮π⟯ ≃ₐ[ℚ] RatFunc ℚ :=
+  RatFunc.algEquivOfTranscendental _ transcendental_pi |>.symm
+```
+
+### Declaration 2
+
+In scope: the same as for the previous declaration.
+
+```lean
+@[stacks 09I8]
+instance purelyTranscendental_adjoinPi : PurelyTranscendental ℚ ℚ⟮π⟯
+```
+
+### Declaration 3
+
+In scope: the same as for the previous declaration.
+
+```lean
+@[stacks 09I8]
+theorem transcendental_pi : Transcendental ℚ π
+```
+
+### Declaration 4
+
+In scope:
+
+```lean
+open IntermediateField
+```
+
+```lean
+@[stacks 09I8 "immediate generalization"]
+theorem Transcendental.purelyTranscendental_adjoin
+    {k K : Type*} [Field k] [Field K] [Algebra k K] {x : K} (hx : Transcendental k x) :
+    PurelyTranscendental k k⟮x⟯
+```
+
+## Project definitions the declarations use
+
+Found anywhere in the library, followed two levels deep. "Possible" means the short name is reached through an `open`, so a Mathlib declaration of the same name may be the one meant.
+
+```lean
+-- PurelyTranscendental
+class PurelyTranscendental (k K : Type*) [Field k] [Field K] [Algebra k K] : Prop where
+  exists_basis (k K) : ∃ s : Set K, AlgebraicIndepOn k id s ∧ adjoin k s = ⊤
+```
+
+Any identifier not defined above is Mathlib's or Lean's.
