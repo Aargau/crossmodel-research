@@ -224,6 +224,43 @@ Thirteen of fourteen survived a reader instructed to break them, several on a co
 Astra built itself. The fourteenth was undecided only for want of material the supervisor did
 not paste. No claim failed.
 
+### 0DHL to 0DHN, checked again on 25 November
+
+Justin supplied a further argument for 0DHL, written by another model: for the Čech nerve of
+the blowup, the map on degree-two cohomology with `ℚ` coefficients is `0 → ℚ`, computed through
+the spectral sequence `E₁^{p,q} = H^q(U_p, ℚ) ⇒ H^{p+q}(U_•, ℚ)`, where the class
+`pr₁^*α − pr₂^*α` in `H¹(U₁, ℚ)` survives to `E₂^{1,1}`. The supervisor went through it and
+through the library's own version, which the first paste to Astra had not included.
+
+- The library's example (docstring of the 0DHL declaration, in
+  `Spaces/SimplicialSpaces/ProperHypercoveringDerivedDescent.lean`): `k` algebraically closed
+  of characteristic not 2, `f = y²z − x³ − x²z + z⁴`, `X` the strict henselization of
+  `k[x, y, z]/(f)` at the origin, `Y → X` the blowup of the closed point, `U` its Čech nerve.
+- Checked by hand: in all three charts the blowup is regular (the strict transform in the
+  chart `z = 1` is `y² − x³ − x² + z`), and the exceptional curve is the nodal cubic.
+  `H¹` of the nodal cubic with `ℚ` coefficients is `ℚ`, from the normalization sequence.
+  `H²(X, ℚ) = 0` needs nothing about normality here: `X` is strictly henselian local, so
+  global sections are exact.
+- The pasted argument holds. Two steps it leaves implicit were filled in: `H¹(E × E, ℚ) = ℚ²`
+  (computed from the normalization `ℙ¹ × ℙ¹`, since no Künneth formula or proper base change
+  is available for `ℚ`), and that nothing can kill `E₂^{1,1}`, because every `U_p` is
+  connected and so the row `q = 0` is exact in positive degrees.
+- The library and Astra get the same group without the product: the part of the nerve over
+  the closed point is the Čech nerve of a map with a section, so it contributes only `ℚ` in
+  degree zero, and `H¹(E, ℚ)` injects into `H²(U_•, ℚ)`.
+
+So three derivations agree that 0DHL, 0DHM and 0DHN are false as printed for `ℚ`. All three
+are arguments on paper. No Lean theorem in the library refutes the printed statement (searched
+by name for `not_…` theorems about hypercoverings or descent; none found), unlike most of the
+other claimed errata. Taken from general knowledge and not from a Stacks tag: `H¹(Y, ℚ) = 0`
+for a normal connected scheme.
+
+A labelling slip found on the way, of the section A kind: the declaration for 0DHM,
+`AlgebraicGeometry.Space.derivedGlobalSectionsIsoOfIsProperHypercovering`, carries a bare
+`@[stacks 0DHM]`, though its statement has the torsion hypothesis the printed tag lacks and its
+docstring says "corrected statement". Its neighbours for 0DHL and 0DHN say so in the attribute
+comment.
+
 Is the Stacks Project aware? Two checks on 24 November:
 
 - The public tag pages for 0DHL, 0DHN, 0EZK and 09RK were fetched. All four still show the
