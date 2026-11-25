@@ -23,6 +23,7 @@ LABEL_RE = re.compile(
     r"^(.*?)-(lemma|proposition|theorem|definition|remark|remarks|example|exercise|situation|"
     r"equation|section|subsection|item|table|figure)-(.*)$"
 )
+LET_RE = re.compile(r"(?:letI?|haveI?)(?![\w'.])")
 OPEN = "([{⟨"
 CLOSE = ")]}⟩"
 
@@ -79,9 +80,12 @@ def strip_comments(src: str) -> str:
 
 
 def signature_end(text: str, start: int) -> int | None:
-    """Index just before the first top-level `:=` at or after `start`, else None."""
+    """Index just before the `:=` that starts the body, at or after `start`, else None.
+    A statement may itself contain `let x := v` or `have h : T := v`; each such keyword at the
+    top level claims the next top-level `:=`, so the statement is not cut off there."""
     depth, i, n = 0, start, len(text)
     in_str = False
+    pending = 0
     while i < n:
         c = text[i]
         if in_str:
@@ -97,7 +101,17 @@ def signature_end(text: str, start: int) -> int | None:
         elif c in CLOSE:
             depth = max(0, depth - 1)
         elif depth == 0 and text.startswith(":=", i):
+            if pending:
+                pending -= 1
+                i += 2
+                continue
             return i
+        elif depth == 0 and c in "lh" and not (text[i - 1].isalnum() or text[i - 1] in "_.'"):
+            m = LET_RE.match(text, i)
+            if m:
+                pending += 1
+                i = m.end()
+                continue
         i += 1
     return None
 

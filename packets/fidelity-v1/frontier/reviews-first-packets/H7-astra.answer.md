@@ -1,0 +1,3 @@
+**Cannot determine from this packet.** Declaration 1 gives the required factorization and an \(s\in S\). For its image \(a\in B\), `IsElementaryStandard` supplies a finite presentation \(P\) and a \(c\leq\min(P.n,P.m)\), but the packet omits the definition of `P.IsElementaryStandardFor`.
+
+The verdict would be **acceptable** if that predicate implies both required conditions in \(P\): \(a\) is a multiple of the specified single Jacobian determinant, and \(a f_j\in(f_1,\ldots,f_c)+(f_1,\ldots,f_m)^2\) for every \(j>c\). If the predicate yields only a weaker conclusion than elementary standardness, Declaration 1 is **defective**.

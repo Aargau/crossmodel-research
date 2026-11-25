@@ -1,0 +1,3 @@
+**acceptable.** Declaration 1 states exactly tag 0314. The definition of `symbolicPower' p n` extends \(p^n\) to \(R_p\) and contracts it to \(R\), giving \(p^{(n)}\). Since `Ideal.torsionOf R M m` is the annihilator of \(m\), `assPrimes` is the set of associated primes of the quotient \(M=R/p^{(n)}\).
+
+Under the same Noetherian, primality, and positivity hypotheses, the declaration asserts equality with \(\{p\}\). Weakening that equality to \(\operatorname{Ass}(R/p^{(n)})\subseteq\{p\}\) would make it defective by omitting that \(p\) itself occurs.

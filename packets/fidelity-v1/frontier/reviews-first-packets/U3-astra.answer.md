@@ -1,0 +1,3 @@
+**Acceptable** in a common ambient universe. `List.TFAE` asserts the equivalence of all four clauses. In clause (2), `TensorProduct.piRightHom` has components \(1_M\otimes\mathrm{pr}_\alpha\), so it is the stated canonical map. Clause (3) uses the constant family \(Q\), and clause (4) uses \(M\otimes_R R\cong M\) to obtain the target \(M^A\).
+
+The universe parameter `v` is arbitrary, but fixing `M : Type v` also fixes the universe used for `A` and each `Q α`. If the tag requires independently larger test universes for that fixed `M`, Declaration 1 first falls short in clause (2), at `A : Type v` and `Q : A → Type v`.

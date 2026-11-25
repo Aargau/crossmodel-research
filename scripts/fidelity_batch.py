@@ -20,7 +20,7 @@ def one(job):
     arm, packet, out_dir, label, effort = job
     res = subprocess.run(
         [sys.executable, "-I", "-X", "utf8", os.path.join(HERE, "fidelity_review.py"), arm,
-         packet, out_dir, label, "--effort=" + effort, "--timeout=600"],
+         packet, out_dir, label, "--effort=" + effort, "--timeout=1500"],
         capture_output=True)
     return (res.stdout.decode("utf-8", "replace").strip()
             or "%s %s FAILED: %s" % (label, arm, res.stderr.decode("utf-8", "replace")[-300:]))

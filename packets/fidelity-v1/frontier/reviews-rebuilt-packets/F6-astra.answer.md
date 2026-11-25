@@ -1,0 +1,3 @@
+**Cannot determine from this packet.** Declaration 1 gives a DG module morphism \(M \to I\) and states that its underlying cochain map is a quasi-isomorphism, which covers clause (1).
+
+For clause (2), `Nonempty (PropertyIFiltration I)` supplies a separated, degreewise complete descending filtration with graded-split inclusions and successive quotients isomorphic to `productDualShifts`. The missing reference is the Stacks definition of **property (I)**. If such a filtration implies property (I), the declaration is acceptable. If the filtration can exist on a module lacking property (I), declaration 1 is defective in clause (2).

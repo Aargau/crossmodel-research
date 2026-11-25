@@ -8,7 +8,7 @@ declaration with `add_to_stacks` shows that declaration's statement too.
 
 A packet shows a Stacks tag, the statements that tag refers to, EVERY declaration in the library
 that carries the tag (not only the one that was drawn), the context each is stated in, and the
-project definitions they use, searched across the whole library and followed two levels deep.
+project definitions they use, searched across the whole library and followed three levels deep.
 Proofs, docstrings, comments, paths and imports are left out.
 
 What changed from the first version, and why:
@@ -45,7 +45,7 @@ REF_RE = re.compile(r"\\ref\{([^}]+)\}")
 DEF_KINDS = ("def", "abbrev", "structure", "class", "inductive")
 FULL_TEXT_KINDS = DEF_KINDS  # a tagged definition's body is its content
 MAX_BODY_LINES = 40
-MAX_DEFS = 16
+MAX_DEFS = 24
 MAX_REFS = 6
 MAX_CARRIERS = 12
 REF_KINDS = ("lemma", "proposition", "theorem", "definition", "situation", "remark", "example")
@@ -260,8 +260,21 @@ def bound_names(text: str) -> set[str]:
     return out
 
 
+AFTER_CLOSE = re.compile(r"[)\]}⟩]\.([A-Za-z_][\w'.]*)")
+
+
+def field_suffixes(text: str, local: set[str]) -> set[str]:
+    """Names used through field notation: after a closing bracket, or after a local variable."""
+    out = {m.group(1).strip(".") for m in AFTER_CLOSE.finditer(text)}
+    for t in tokens(text):
+        head, _, rest = t.partition(".")
+        if rest and head in local:
+            out.add(rest)
+    return {s for s in out if s}
+
+
 def definition_closure(seeds: list[tuple[str, list[str], list[str], str]], skip: set[str],
-                       lib: Library, depth: int = 2):
+                       lib: Library, depth: int = 3):
     """Definitions used by the seed texts, followed `depth` levels. Each seed is
     (text, namespaces, opened namespaces, path of the file it is in)."""
     found: dict[str, dict] = {}
@@ -271,8 +284,21 @@ def definition_closure(seeds: list[tuple[str, list[str], list[str], str]], skip:
         for text, ns, ops, here in frontier:
             local = bound_names(text)
             can_see = lib.visible(here) if here else set()
-            for tok in sorted(tokens(text) - local):
-                for full, kind, path, how in resolve(tok, ns, ops, lib):
+            hits = [h for tok in sorted(tokens(text) - local)
+                    for h in resolve(tok, ns, ops, lib)]
+            # Field notation: `(algebraMap R S).EssentiallyOfFinitePresentation` and
+            # `P.IsElementaryStandardFor`, with P a local variable, name a definition in the
+            # namespace of the value's type, which cannot be known without Lean. Take every
+            # visible definition ending in that name and say how it was matched.
+            for suf in sorted(field_suffixes(text, local)):
+                cands = [(full, kind, path, "field")
+                         for full, kind, path in lib.defs.get(suf.split(".")[-1], [])
+                         if (full == suf or full.endswith("." + suf)) and path in can_see]
+                # `.obj`, `.map` and the like match many unrelated definitions and are almost
+                # always Mathlib's structure fields; a name with one or two matches is a lead.
+                if len(cands) <= 2:
+                    hits += cands
+            for full, kind, path, how in hits:
                     if full in skip or full in found or path not in can_see:
                         continue
                     f = lib.file(path)
@@ -290,7 +316,8 @@ def definition_closure(seeds: list[tuple[str, list[str], list[str], str]], skip:
                     # the variables a definition is stated under are bound names for it
                     nxt.append((body + "\n" + "\n".join(binders), dns, opened(dctx), path))
         frontier = nxt
-    order = sorted(found.values(), key=lambda r: (r["how"] != "certain", r["level"], r["full"]))
+    rank = {"certain": 0, "field": 1, "possible": 2}
+    order = sorted(found.values(), key=lambda r: (r["level"], rank[r["how"]], r["full"]))
     return order[:MAX_DEFS], max(0, len(order) - MAX_DEFS)
 
 
@@ -323,6 +350,53 @@ def references(text_repo: str, label: str, tex: str, depth: int = 2):
         frontier = nxt
     items = list(got.items())
     return items[:MAX_REFS], missing + [k for k, _ in items[MAX_REFS:]]
+
+
+ITALIC_RE = re.compile(r"\{\\it\s+([^{}]+)\}")
+LEAD_WORDS = ("has", "have", "is", "are", "be", "a", "an", "the", "of", "called", "said", "to")
+MAX_TERMS = 4
+MAX_SECTIONS_BACK = 3
+
+
+def _norm(s: str) -> str:
+    return " ".join(re.sub(r"[$\\{}]", " ", s).lower().split())
+
+
+def glossary(text_repo: str, label: str, tex: str, shown: str):
+    """The Stacks Project defines many terms in running text, in italics, with no label to
+    refer to: "We say I {\\it has property (I)} if ...". When the tag uses such a term (two
+    words or more, so that everyday words are left out), return the paragraph that defines it,
+    taking the nearest definition before the tag in its chapter. `shown` is text already in the
+    packet; a paragraph already there is not repeated."""
+    m = fl.LABEL_RE.match(label)
+    chapter, kind, name = m.groups()
+    full = fl._TEX_CACHE.get(chapter) or fl.git_show(text_repo, fl.TEXT_COMMIT, chapter + ".tex")
+    here = full.find("\\label{%s-%s}" % (kind, name))
+    statement = _norm(tex)
+    best: dict[str, int] = {}
+    for it in ITALIC_RE.finditer(full, 0, here if here > 0 else len(full)):
+        words = _norm(it.group(1)).split()
+        while words and words[0] in LEAD_WORDS:
+            words = words[1:]
+        term = " ".join(words)
+        if len(words) >= 2 and len(term) >= 8 and term in statement:
+            best[term] = it.start()  # later occurrences overwrite: nearest before the tag
+    out = []
+    for term, pos in sorted(best.items(), key=lambda kv: -kv[1])[:MAX_TERMS]:
+        # A term defined many sections earlier is background ("prime ideal", "R-module"); one
+        # defined close by is the chapter's own working vocabulary and is what a reader lacks.
+        if here > 0 and full.count("\\section{", pos, here) > MAX_SECTIONS_BACK:
+            continue
+        a = full.rfind("\n\n", 0, pos)
+        b = full.find("\n\n", pos)
+        para = full[a + 2:b if b > 0 else len(full)].strip()
+        para = re.sub(r"^\\medskip\\noindent\s*", "", para)
+        lines = para.split("\n")
+        if len(lines) > 40:
+            para = "\n".join(lines[:40]) + "\n% (truncated)"
+        if para and para not in shown and all(para != p for _, p in out):
+            out.append((term, para))
+    return out
 
 
 def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[str, str],
@@ -403,6 +477,11 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
     if refs_missing:
         parts += ["Referred to but not shown: " + ", ".join("`%s`" % m for m in refs_missing)
                   + ".", ""]
+    terms = glossary(text_repo, label, tex, tex + "".join(b for _, b in refs))
+    if terms:
+        parts += ["### Terms it uses, as the same chapter defines them", ""]
+        for term, para in terms:
+            parts += ["\"%s\":" % term, "", "```tex", para, "```", ""]
     parts += ["Statements from the Stacks Project, GNU Free Documentation License.", "",
               "## Lean declarations carrying tag %s (%d)" % (shown_tag, len(blocks)), ""]
     last_ctx = None
@@ -426,11 +505,15 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
                   for r in reg_unresolved] + [""]
     parts += ["## Project definitions the declarations use", ""]
     if defs:
-        parts += ["Found anywhere in the library, followed two levels deep. \"Possible\" means "
+        parts += ["Found anywhere in the library, followed three levels deep. \"Possible\" means "
                   "the short name is reached through an `open`, so a Mathlib declaration of the "
-                  "same name may be the one meant.", ""]
+                  "same name may be the one meant. \"Matched by name after a dot\" means the "
+                  "name is used as `x.name`, and this is a project definition with that name; "
+                  "which one Lean picks depends on the type of `x`.", ""]
         for r in defs:
-            head = "-- %s%s\n" % (r["full"], "  (possible match)" if r["how"] != "certain" else "")
+            note = {"certain": "", "possible": "  (possible match)",
+                    "field": "  (matched by name after a dot)"}[r["how"]]
+            head = "-- %s%s\n" % (r["full"], note)
             if r["binders"]:
                 head += "-- in scope where it is defined:\n" + "\n".join(r["binders"]) + "\n"
             parts += ["```lean", head + r["text"], "```", ""]
@@ -449,7 +532,7 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
         "parts_declared": sum(1 for r in rows if r["part"]),
         "mathlib_registrations": len(reg),
         "registrations_not_found": [r["name"] for r in reg_unresolved],
-        "refs_shown": len(refs),
+        "refs_shown": len(refs), "terms_defined": [t for t, _ in terms],
         "refs_not_shown": refs_missing, "defs_certain": sum(1 for r in defs
                                                              if r["how"] == "certain"),
         "defs_possible": sum(1 for r in defs if r["how"] != "certain"),

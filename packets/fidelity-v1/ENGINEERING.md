@@ -123,6 +123,15 @@ instead of "high". Records in `dryrun/ladder-low/`; batch runner in `scripts/fid
 - **The rungs that might separate reviewers are above this material, not above this effort.**
   Harder items, not more effort on easy ones.
 
+## Change of aim: find defects, not measure reviewers
+
+The user's direction: the job is to solve research problems, not to study behaviour on easy
+items. The effort ladder and the low-effort work stop here; the nine easy packets stay only as a
+smoke test. What followed, and what it found, is in `FINDINGS.md`: three confirmed cases of a
+conditional theorem that still claims a whole tag, found by mechanical screens over the whole
+library (`scripts/fidelity_screen.py`, `fidelity_superseded.py`, `fidelity_twins.py`), and no
+defect in twelve randomly drawn Frontier tags reviewed blind at top effort.
+
 ## Still wrong or unknown
 
 - **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known
