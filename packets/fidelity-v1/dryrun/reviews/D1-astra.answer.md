@@ -1,0 +1,3 @@
+**Different statement.** The missing clause is that \(K(\zeta)/K\) is Galois. Lean concludes only that \([L:K]\mid\varphi(n)\), and it allows arbitrary natural \(n\).
+
+At \(n=p\), \(\varphi(p)=p-1\), so the degree conclusion matches once `IsCyclotomicExtension {p} K K(ζ)` is established from the Stacks hypotheses. With that specialization and `IsGalois K L` added to the conclusion, the statement would be faithful.

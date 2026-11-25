@@ -71,6 +71,10 @@ contaminated for those packets.
 
 ## Running a review
 
+**Superseded by the dry run.** Use `scripts/fidelity_review.py`, and read `DRYRUN.md` first:
+the Astra arm still loads the user's global `AGENTS.md`, so it is not blind-ready. The paragraph
+below is the plan as it stood before the dry run.
+
 One fresh session per packet per model, started in a folder that holds only that packet's
 `packet.md`, with user configuration, memory, chat search and network off. For Codex that is
 `codex exec -m gpt-6.2-astra --ignore-user-config --ephemeral -s read-only -C <folder>`, which
