@@ -13,7 +13,8 @@ What is checked:
      the exceptional divisor.
   C. The exceptional divisor is the plane cubic y^2 z = x^3 + x^2 z; its only singular point is
      [0:0:1]; the tangent cone there is two distinct lines; t -> (t^2 - 1, t (t^2 - 1))
-     parametrizes it, with exactly t = 1 and t = -1 over the singular point.
+     parametrizes it, with exactly t = 1 and t = -1 over the singular point; the same map on
+     the projective line has no base point and sends only [1:0] to the point at infinity.
   D. Bookkeeping for the spectral sequence: with H^1(E^(p+1)) modelled as Q^(p+1) and the face
      maps as "insert a zero", the class (1, -1) is killed by d_1. This checks the arithmetic of
      the review's step 8, nothing more.
@@ -100,6 +101,18 @@ par = {x: t ** 2 - 1, y: t * (t ** 2 - 1)}
 report("C. t -> (t^2 - 1, t(t^2 - 1)) lies on the cubic", expand(h.subs(par)) == 0)
 report("C. exactly t = 1 and t = -1 map to the singular point",
        set(groebner([t ** 2 - 1, t * (t ** 2 - 1)], t).exprs) == {t ** 2 - 1})
+# the same map on the whole projective line (asked for by Astra's referee report): with
+# t = u/v it is [u : v] -> [X : Y : Z] = [v(u^2 - v^2) : u(u^2 - v^2) : v^3]
+PX, PY, PZ = v * (u ** 2 - v ** 2), u * (u ** 2 - v ** 2), v ** 3
+report("C. projective map lands on the cubic",
+       expand(c.subs({x: PX, y: PY, z: PZ}, simultaneous=True)) == 0)
+nu, nv = nilpotent_mod([PX, PY, PZ], (u, v), u), nilpotent_mod([PX, PY, PZ], (u, v), v)
+report("C. projective map has no base point", nu and nv,
+       "u^%s, v^%s lie in (X, Y, Z)" % (nu, nv))
+report("C. only [1 : 0] maps to the point at infinity [0 : 1 : 0]",
+       nilpotent_mod([PX, PZ], (u, v), v) is not None and PY.subs({u: 1, v: 0}) != 0)
+report("C. over the node [0 : 0 : 1]: X = v (u^2 - v^2), Y = u (u^2 - v^2), so u = v or u = -v",
+       expand(PX - v * (u - v) * (u + v)) == 0 and expand(PY - u * (u - v) * (u + v)) == 0)
 
 # D. spectral-sequence bookkeeping: insert-a-zero face maps on Q^(p+1)
 def face(p, i):

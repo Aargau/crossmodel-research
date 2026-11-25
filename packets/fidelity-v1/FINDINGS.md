@@ -265,10 +265,24 @@ hypothesis in the statement, "corrected form" in the docstring, bare attribute.
 
 **The full review.** At Justin's request this example was then gone through line by line:
 `frontier/REVIEW-0DHL.md`. Ten steps, each marked with what it rests on; the geometry checked
-by computer algebra (`scripts/check_0DHL_example.py`, 22 checks, all pass); 24 Stacks
+by computer algebra (`scripts/check_0DHL_example.py`, 26 checks, all pass); 25 Stacks
 statements printed from the pinned text and compared with the use made of them. It reaches the
-nonzero class in `H²(U, ℚ)` without computing `H¹(E × E, ℚ)`. Astra's referee report on that
-write-up is in `frontier/review-astra/review-0DHL.*`.
+nonzero class in `H²(U, ℚ)` without computing `H¹(E × E, ℚ)`.
+
+Astra then refereed the write-up line by line (`frontier/review-astra/review-0DHL.*`). Its
+verdict: the counterexample is sound, and no reading of the definitions rescues the printed
+statement. It found three places where the draft asserted more than it had shown (the
+finiteness of the normalization map, the identification of a cokernel, and the claim about
+0DHP) and one overstatement. Each was checked, each was a real gap, and each is now filled;
+the table is in section 7 of the review. The 0DHP gap was closed by reading its printed proof,
+which is "Immediate consequence of Lemmas [0DHM] and [09WJ]". So four printed statements fall
+together: 0DHL, 0DHM, 0DHN, 0DHP.
+
+What the exercise says about the earlier results: on the one example taken apart, the quick
+verdict was right and the reasons given for it were right. The quick pass had also asserted
+`H²(U, ℚ) = ℚ` on the strength of the docstring; the full review shows that the refutation
+needs only `≠ 0`, and that the equality rests on a further fact (`H²(Y, ℚ) = 0`) that nobody
+had written down.
 
 Is the Stacks Project aware? Two checks on 24 November:
 
