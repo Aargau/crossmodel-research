@@ -6,7 +6,7 @@ given to the third model, Gemini 4 Carbon (section 7).
 
 Each step is marked with what it rests on:
 
-- **[machine]** a polynomial identity checked by `scripts/check_0DZ2_example.py` (21 checks);
+- **[machine]** a polynomial identity checked by `scripts/check_0DZ2_example.py` (25 checks);
 - **[here]** an argument given in full in this file;
 - **[standard]** a standard fact not looked up as a tag.
 
@@ -40,9 +40,13 @@ true. So there were two questions: what the sentence means, and whether the exam
 
 "Cartesian squares" has two candidate meanings for a diagram of rings.
 
-- (a) Pullbacks of rings: `P' = A' ×_A P`, `Q' = P' ×_P Q`.
+- (a) Pullbacks of rings: `A' = A ×_P P'`, `P' = P ×_Q Q'`.
 - (b) Pushouts of rings: `P = P' ⊗_{A'} A`, `Q = Q' ⊗_{P'} P`. These are cartesian squares of
   spectra.
+
+(The first draft of this file, and the packet sent to the referees, wrote (a) as
+`P' = A' ×_A P`, `Q' = P' ×_P Q`. That is wrong: there is no map `P → A` to form it with.
+Carbon caught it; see section 7.)
 
 The printed text means (b). **[here]** Three pieces of evidence, all printed in the same
 section:
@@ -107,7 +111,7 @@ multiplication by some `n ∈ R'_h`. Since `y` acts as zero modulo `e`, `n = ea 
 `0 = n² + en + e²c = e²(a² + a + c)` **[machine E1]**, and `R'_h` is free over `R_h` on
 `1, e, e²`, so `c = a² + a` in `R_h`. **[here]**
 
-(The kernel argument is the referee's, and replaces the supervisor's appeal to the fibrewise
+(The kernel argument is Astra's, from its referee report, and replaces the supervisor's appeal to the fibrewise
 flatness criterion; it uses only flatness over `A'`.)
 
 ### Step 5. What the lemma's three conditions become
@@ -161,7 +165,8 @@ nonzero class that dies on both. This is how the isolated session found it, and 
 - The reading (b), on the evidence in section 2.
 - Steps 1 to 9, which use only: freeness of the rings named, the kernel argument of step 4,
   and restriction of an element of `R` to three lines. Nothing is cited from memory.
-- 21 polynomial identities over `F₂`, checked by machine.
+- 25 polynomial identities over `F₂`, checked by machine (17 for this file's example, 4 for
+  Astra's choice of `c`, 4 taken from Carbon's report).
 
 What it does not establish:
 
@@ -171,3 +176,68 @@ What it does not establish:
 - That the corrected statement is the best one. `I² = 0` is sharp as a bound on the exponent,
   by this example. Whether (2) ⇒ (1) can be saved for nilpotent `I` under some other
   hypothesis was not looked at.
+
+## 7. The referee reports
+
+The same packet went to two outside models: `review-gemini/0DZ2-resolve-prompt.md`. It holds
+the printed statement, the lemma before it, the printed proof, the library's documentation,
+the two earlier answers word for word and unnamed, and the example in nine numbered steps with
+the existence argument for `c` but **no explicit `c`**. Each was asked to settle the reading,
+to judge Astra's earlier argument, to check the nine steps one at a time, to produce an
+explicit `c`, to name the sentence of the printed proof that fails, and to judge the library's
+correction. The supervisor's explicit `c = t(s+t+1)` was held back, so that a referee's `c`
+could be checked against it.
+
+### Astra (GPT-6.2, extra-high effort, 109 seconds, no tools)
+
+Report: `review-astra/resolve-0DZ2.answer.md`. Astra was the earlier dissenter and was
+refereeing its own argument without being told so.
+
+| Question | Astra's finding | What was done with it |
+| --- | --- | --- |
+| Reading | (b) is intended, on the same evidence as section 2. Under (a), `A' → A'[x]` forces `I = 0`. | Agrees with section 2. The `A'[x]` remark was taken into it. |
+| Its earlier argument | A correct proof under (a), written out in full; "that stronger hypothesis does not settle the library's claim under (b)". | Accepted. Its earlier verdict "fails" is withdrawn by its author. |
+| Steps E1 to E9 | All nine correct. For the step that `M' ≅ R'_h` it gave a direct kernel argument that uses only `A'`-flatness. | That argument replaced the supervisor's appeal to a flatness criterion quoted from memory (section 4, step 4). |
+| Explicit `c` | `c = st`, with roots `s/f` on `D(f)` and `s²t/g` on `D(g)`, and the same vertex argument for no global root. | Checked by machine (G1 to G4). It differs from the supervisor's `c` by `℘(t)`, so the two are the same class, found independently. |
+| Failing sentence | "By induction on the integer `n > 1` … details omitted": local second-order lifts exist, but no global first-order lift extends. | Agrees with step 9. |
+| The correction | `I² = 0` is sharp. `M` finite is what the printed proof uses; whether the square-zero statement needs it is "unestablished here". | Agrees with section 6. |
+
+Verdict line: `0DZ2 | stands | missing-hypothesis`.
+
+### Carbon (Gemini 4 Carbon, High, 809 seconds, no tools)
+
+Report: `review-gemini/0DZ2-resolve-carbon.answer.md`. The run record shows no tool or
+subagent step and about 70,000 thinking tokens.
+
+| Question | Carbon's finding | What was done with it |
+| --- | --- | --- |
+| Reading | (b). It opened by correcting the packet: for the diagram as drawn, pullbacks of rings are `A' = A ×_P P'` and `P' = P ×_Q Q'`; the packet's `A' ×_A P` needs a map `P → A` that does not exist. It added that the printed proof localizes at `g ∈ J'` and needs `P_g = (P')_g ⊗_{A'} A`. | **A real error in the supervisor's packet and first draft**, fixed in section 2. Astra used the right squares without remarking on it. |
+| Astra's earlier argument | A correct proof under (a), written out in five steps, with the one fact taken from memory named (the square-zero flatness criterion). Under (a) the hypotheses on `J'` and on local lifts are never used. Does not bear on the claim. | Accepted. The remark that (a) leaves two hypotheses idle is one more reason (a) is not the meaning. |
+| Steps E1 to E9 | All nine correct. Extra detail: `f² + 1 = (s+t+1)g` in `R`, so `f` is its own inverse modulo `g`; idempotents `st/g` and `(s+t+1)/g` of `R_g`. It marked E8 as resting on three facts from memory. | The identities were checked by machine (H1, H4). E8 is not used by section 4, which checks an explicit `c`. |
+| Explicit `c` | `c = t(s+t+1)`, roots `c/f` and `c/g`, with `c + f + f² = s(s+t+1)` and `c + g + g² = s(1 + s + st²)`, and the vertex argument. | **The same `c` and the same roots as the supervisor's**, which were not in the packet. Its two factorizations were checked by machine (H2, H3). |
+| Failing sentence | The same sentence. Reason, more exactly than step 9: a chosen lift modulo `e²` with parameter `a₀` extends over `Q'` only if `℘(a₀) = c` in `R_f` and over `P'_g` only if `℘(a₀) = c` in `R_g`; since `R → R_f ⊕ R_g` is injective, both would give `℘(a₀) = c` in `R`. | Agrees with step 9 and sharpens it. |
+| The correction | `I² = 0` needed. `M` finite is needed for the printed proof, twice (base change of `Ext²` to `Q`, and localization at `g`); not shown to be needed for the statement. The correction is the natural one: the printed proof minus its induction sentence. | Agrees with section 6. |
+
+Verdict line: `0DZ2 | stands | missing-hypothesis`. Carbon also listed what it could not check:
+the five Stacks lemmas the printed proofs cite, and the Lean code.
+
+### The two referees side by side
+
+| | Astra | Carbon |
+| --- | --- | --- |
+| Time | 109 seconds | 809 seconds |
+| Length of answer | about 6,000 characters | about 12,000 (over the limit asked for) |
+| Verdict | stands | stands |
+| Errors found in steps E1 to E9 | none | none |
+| Errors found elsewhere in the packet | none | one, in how reading (a) was written |
+| Explicit `c` | `st` | `t(s+t+1)` |
+| Said what it took from memory | no | yes, in three places |
+| Anything in the report found wrong on checking | no | no |
+
+The two explicit choices of `c` differ by `℘(t)`, so three derivations (the supervisor's and
+the two referees') land on the same class, and two of them on the same element.
+
+What this does and does not show about Carbon. On this one packet it was as right as Astra,
+slower by a factor of seven, more thorough, and it found the one thing in the packet that was
+wrong. That is one problem, with the answer laid out in steps for it; it is not a measure of
+either model.

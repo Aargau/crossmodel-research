@@ -94,5 +94,16 @@ check("G4  c2 on L1, L2, L3 is 0, 0, s^2 + s",
       mod2(c2.subs(s, 0), t).is_zero and mod2(c2.subs(t, 0), s).is_zero
       and mod2(c2.subs(t, s + 1), s) == mod2(s**2 + s, s))
 
+# H. Identities from the second referee's report.
+check("H1  f^2 + 1 = (s+t+1) g in R, so f is its own inverse modulo g",
+      zero_in_R(f**2 + 1 + (s + t + 1) * g))
+check("H2  c + f + f^2 = s(s+t+1) over F_2",
+      mod2(c + f + f**2, s, t) == mod2(s * (s + t + 1), s, t))
+check("H3  c + g + g^2 = s(1 + s + s t^2) over F_2",
+      mod2(c + g + g**2, s, t) == mod2(s * (1 + s + s * t**2), s, t))
+check("H4  st/g and (s+t+1)/g are idempotents of R_g that sum to 1",
+      zero_in_R(g * (s * t) * (s * t + g)) and zero_in_R(g * (s + t + 1) * (s + t + 1 + g))
+      and zero_in_R(g * (s * t + s + t + 1 + g)))
+
 print("%d checks, %d passed" % (len(results), sum(results)))
 raise SystemExit(0 if all(results) else 1)

@@ -48,7 +48,9 @@ calls the same thing a textbook error.
   textbook result, and the tag should say "partial". This is the stricter view, and Astra's.
 - I lean to the first, said firmly. You may see it differently.
 
-**C. 0DZ2: the one real disagreement.**
+**C. 0DZ2: the one real disagreement. (Settled after this packet was written; no decision
+needed. The claim stands: see `frontier/REVIEW-0DZ2.md`. The totals are now 53 standing, 2
+failing, 5 open. The text below is as first written.)**
 The two models disagree on the mathematics. I checked the textbook's proof and it supports the
 library's reading of the statement, so Astra's objection falls. The claim then rests on a
 counterexample one model built and nobody verified.

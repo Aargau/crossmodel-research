@@ -388,7 +388,8 @@ failed.
 | One stands, one says the claim is not made about this tag | 1 | 0DS4 |
 
 So 46 of the 66 are claims, and 38 of those survived both attackers. With the fourteen done
-earlier: 60 claims examined, 52 standing under two models, 2 failing, 6 open.
+earlier: 60 claims examined, 52 standing under two models, 2 failing, 6 open. (After the 0DZ2
+resolution below: 53 standing, 2 failing, 5 open.)
 
 The supervisor read the answers for the eight that needed a reader:
 
@@ -412,6 +413,19 @@ The supervisor read the answers for the eight that needed a reader:
   built a counterexample for `I³ = 0`; the printed proof's "by induction ... details omitted"
   is the step in question. The supervisor has not verified the counterexample. This is the
   best candidate for a full review or for a third model.
+
+  **Resolved later the same day: the claim stands.** Full review in
+  `frontier/REVIEW-0DZ2.md`. The supervisor worked the example through with an explicit
+  parameter (`c = t(s+t+1)` over `F₂[s,t]/(st(s+t+1))`, `I³ = 0`, `M` cyclic) and 25 machine
+  checks. The resolution packet (printed proof, both earlier answers unnamed, the example in
+  nine steps without the explicit parameter) went to Astra and to the new third model, Gemini
+  4 Carbon. Both found all nine steps correct, both produced an explicit parameter of their
+  own (Astra's differs from the supervisor's by `℘(t)`; Carbon's is the same element), and
+  both named the same failing sentence of the printed proof. Astra withdrew its earlier
+  verdict: its argument proves a true statement under a reading the source does not intend.
+  Carbon also caught an error in the packet (the supervisor had written the pullback squares
+  the wrong way round). So 0DZ2 moves from open to standing, and it is now the fourth claim
+  with a full review.
 - **0DS4.** Both models agree the example defeats the printed statement (a missing
   quasi-compactness hypothesis). They differ only on whether the excerpts say so.
 - **053V, 0G8C, 0GVN, 0E30.** One model could not decide because a statement it needed was not
