@@ -259,7 +259,16 @@ A labelling slip found on the way, of the section A kind: the declaration for 0D
 `AlgebraicGeometry.Space.derivedGlobalSectionsIsoOfIsProperHypercovering`, carries a bare
 `@[stacks 0DHM]`, though its statement has the torsion hypothesis the printed tag lacks and its
 docstring says "corrected statement". Its neighbours for 0DHL and 0DHN say so in the attribute
-comment.
+comment. The same holds for 0DHP
+(`AlgebraicGeometry.BigPHSpaceSite.phHypercoveringEtaleSpectralSequenceOfTorsion`): torsion
+hypothesis in the statement, "corrected form" in the docstring, bare attribute.
+
+**The full review.** At Justin's request this example was then gone through line by line:
+`frontier/REVIEW-0DHL.md`. Ten steps, each marked with what it rests on; the geometry checked
+by computer algebra (`scripts/check_0DHL_example.py`, 22 checks, all pass); 24 Stacks
+statements printed from the pinned text and compared with the use made of them. It reaches the
+nonzero class in `H²(U, ℚ)` without computing `H¹(E × E, ℚ)`. Astra's referee report on that
+write-up is in `frontier/review-astra/review-0DHL.*`.
 
 Is the Stacks Project aware? Two checks on 24 November:
 

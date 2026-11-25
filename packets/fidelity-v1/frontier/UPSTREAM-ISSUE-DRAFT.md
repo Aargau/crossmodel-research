@@ -65,9 +65,10 @@ file in the repository at this commit. Could it be added, or the citations point
 something public? For what it is worth, fourteen of those corrections were checked here
 against the Stacks text, by hand and by a second model told to break them, and all fourteen
 hold up. The notes are available if they are useful. One small thing seen there: the
-declaration for 0DHM (`derivedGlobalSectionsIsoOfIsProperHypercovering`) carries a bare
-`@[stacks 0DHM]`, while its statement has the torsion hypothesis and its neighbours for 0DHL
-and 0DHN record the correction in the attribute comment.
+declarations for 0DHM (`derivedGlobalSectionsIsoOfIsProperHypercovering`) and 0DHP
+(`phHypercoveringEtaleSpectralSequenceOfTorsion`) carry bare `@[stacks …]` attributes, while
+their statements have the torsion hypothesis and their neighbours for 0DHL and 0DHN record the
+correction in the attribute comment.
 
 How these were found: a script paired theorems that carry the same whole tag, have the same
 conclusion and differ in explicit hypotheses (33 pairs on 32 tags). The five in the table were
