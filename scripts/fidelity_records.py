@@ -75,7 +75,8 @@ def main() -> None:
     with open(os.path.join(base, "INDEX.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(
             "# Fidelity set v1: packet index (coordinator only)\n\n"
-            "Drawn by `scripts/fidelity_sample.py` under `protocol/fidelity-v1-prereg.md`. "
+            "Drawn by `scripts/fidelity_sample.py` under "
+            "`protocol/retired/fidelity-v1-prereg.md`. "
             "Paths, strata and roles must not reach a reviewer.\n\n"
             "| Packet | Claim | Stratum | Role | Tag | Declaration | Expected adjudication |\n"
             "| --- | --- | --- | --- | --- | --- | --- |\n" + "\n".join(rows) + "\n\n"

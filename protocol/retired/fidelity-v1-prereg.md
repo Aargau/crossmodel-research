@@ -1,5 +1,10 @@
 # Fidelity packet set v1: pre-registration
 
+Retired 25 November 2026. This pre-registration was written before the work began and was not
+followed: the project changed aim (`packets/fidelity-v1/ENGINEERING.md`, "Change of aim"). It is
+kept as a record. Its sections "Sources, pinned" and "Known limits" stay in force and are copied
+into `protocol/protocol.md`.
+
 Status: drafted by Claude (Mythos 5.2), 24 November 2026, at the user's request. Not reviewed by
 Astra or by a human. Committed before the draw: at the time of this commit no file in the sampling
 frames had been opened. The sampling script in `scripts/fidelity_sample.py` is committed with it.

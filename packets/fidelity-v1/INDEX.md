@@ -1,6 +1,6 @@
 # Fidelity set v1: packet index (coordinator only)
 
-Drawn by `scripts/fidelity_sample.py` under `protocol/fidelity-v1-prereg.md`. Paths, strata and roles must not reach a reviewer.
+Drawn by `scripts/fidelity_sample.py` under `protocol/retired/fidelity-v1-prereg.md`. Paths, strata and roles must not reach a reviewer.
 
 | Packet | Claim | Stratum | Role | Tag | Declaration | Expected adjudication |
 | --- | --- | --- | --- | --- | --- | --- |

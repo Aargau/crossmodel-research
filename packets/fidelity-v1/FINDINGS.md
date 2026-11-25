@@ -559,7 +559,9 @@ Astra's review of the approach, and what was changed because of it, is in
   only on the public tag pages and the public text repository.
 - The packets in `frontier/` were built before the builder fixes that followed Astra's review
   (footer wording, the "machine-checked" sentence, carriers that could not be located). They
-  were not rebuilt and the nine-packet smoke test was not rerun.
+  were not rebuilt.
+- Dropped: the nine-packet smoke test belongs to the old packet builder, which is no longer
+  used.
 - 009F, 059J, the stale docstrings in section D and the 219-file count were not checked by
   anyone but the supervisor.
 - Nothing has been reported to the maintainers.

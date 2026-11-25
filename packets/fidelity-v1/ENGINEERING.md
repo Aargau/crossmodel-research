@@ -2,8 +2,8 @@
 
 24 November 2026. The user's direction: no ceremony yet; find the flaws, fix them, commit to a
 plan only when the instrument works; expectations are not evidence. This file is the current
-state. `protocol/fidelity-v1-prereg.md`, `NOTES.md` and `DRYRUN.md` are earlier drafts and are
-not in force where they disagree with it.
+state. `protocol/retired/fidelity-v1-prereg.md`, `NOTES.md` and `DRYRUN.md` are earlier drafts
+and are not in force where they disagree with it.
 
 ## What was wrong, found by checking instead of assuming
 
@@ -117,8 +117,6 @@ instead of "high". Records in `dryrun/ladder-low/`; batch runner in `scripts/fid
   These items are solved at the bottom of the ladder.
 - **"High" did not mean much thought here either.** The models spent little even when allowed
   more, which is itself a sign the items are easy.
-- **These nine packets are now the regression set.** Rerun them at low effort when the builder
-  or the runner changes. If a verdict flips, the instrument broke. They are not results.
 - **The rungs below "low" are untested:** a small model as a floor reviewer has not been run.
 - **The rungs that might separate reviewers are above this material, not above this effort.**
   Harder items, not more effort on easy ones.
@@ -126,8 +124,9 @@ instead of "high". Records in `dryrun/ladder-low/`; batch runner in `scripts/fid
 ## Change of aim: find defects, not measure reviewers
 
 The user's direction: the job is to solve research problems, not to study behaviour on easy
-items. The effort ladder and the low-effort work stop here; the nine easy packets stay only as a
-smoke test. What followed, and what it found, is in `FINDINGS.md`: mechanical screens over the
+items. The effort ladder and the low-effort work stop here. (The nine easy packets were kept
+for a while as a smoke test of the old packet builder; that was dropped in the deletion round
+of 25 November.) What followed, and what it found, is in `FINDINGS.md`: mechanical screens over the
 whole library (`scripts/fidelity_screen.py`, `fidelity_superseded.py`, `fidelity_twins.py`,
 `fidelity_sole.py`), each lead read in the source, and the twin leads put to both models blind.
 

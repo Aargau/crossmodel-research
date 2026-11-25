@@ -112,8 +112,9 @@ Three things the overnight pass adds. Each would be a short paragraph of the iss
 
 ## Before posting (coordinator notes, not part of the issue)
 
-- The "I" in the text is Justin. He has not read these himself yet. The text says the reading
-  was done by models; if he reads one or two before posting, it can say so.
+- The "I" in the text is Justin. He has read a sample of the mathematics, on the Stacks site
+  and in the results, not all of it (from Justin, 25 November 2026). The text says the
+  reading was done by models; it can add that he read a sample.
 - The 0827/086V questions were read in the source by the supervisor, and Astra checked their
   wording against the pasted source and corrected it. 08CK was read by the supervisor and then
   attacked by Astra with the whole of `Defs.lean` pasted; all four points stood.

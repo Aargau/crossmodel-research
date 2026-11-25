@@ -90,6 +90,17 @@ LEVELS = {
     "C": "two model readings agree; nothing worked by hand",
     "D": "one outside model only",
 }
+# How each letter reads in the status words of packets/fidelity-v1/CONVENTIONS.md, section 1.
+# Moved here from that file on 25 November 2026.
+READING = {
+    "A": "`on paper` by the supervisor, `refereed` by an outside model. True of all four: each "
+         "has a written step-by-step check.",
+    "B": "`on paper` by the supervisor, and an outside model reached the same proposition. "
+         "`agreed` only where that model argued it separately.",
+    "C": "Two model readings of the same packet. `agreed` only where each gave positive "
+         "reasoning; both could share an error in the packet.",
+    "D": "One outside model. `on paper` only where it supplied an argument.",
+}
 
 
 def main() -> None:
@@ -140,6 +151,9 @@ def main() -> None:
            "mathematician has read it. The letter in brackets says how each item was checked:",
            ""]
     out += ["- [%s] %s" % (k, v) for k, v in LEVELS.items()]
+    out += ["", "The letters map onto the status words of ../CONVENTIONS.md (section 1) only under",
+            "conditions:", ""]
+    out += ["- [%s] %s" % (k, v) for k, v in READING.items()]
     out += ["", "Each line: tag(s), check level, (kind of result, chapter file), what is wrong.",
             "A tag XXXX is at https://stacks.math.columbia.edu/tag/XXXX",
             "On [C] lines the sentence is quoted from one model's answer; \"I\" there is that",

@@ -1,4 +1,4 @@
-"""Draw the fidelity packet set v1. Implements protocol/fidelity-v1-prereg.md.
+"""Draw the fidelity packet set v1. Implements protocol/retired/fidelity-v1-prereg.md.
 
 Usage: python fidelity_sample.py <lean-repo> <text-repo> <manifest-out.json>
 

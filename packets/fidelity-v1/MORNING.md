@@ -18,6 +18,10 @@ Written after sections 1 to 4, which are left as they were.
 - 0G8C (a missing sign): Astra and, on a second attempt, Carbon both trace the sign to the
   same sentence of the printed proof. I read the sign rule they rely on and it says what they
   say. I did not redo the chase.
+- Section 3 F below says you have read none of the mathematics. That was wrong when written:
+  you have been reading a sample, on the Stacks site and in the results (from Justin). You
+  delegated adjudication to the supervisor or another top-level model the same day
+  (`protocol/protocol.md`, Adjudication).
 - New working rules, adopted the same morning: `CONVENTIONS.md` (a status on every claim, a
   miss decides nothing, controls before a run we act on, separate verdicts for the error and
   the correction).
