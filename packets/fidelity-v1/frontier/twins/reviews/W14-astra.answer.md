@@ -1,0 +1,9 @@
+1. **Declaration 1 falls short.** It states that the projections induce the topology on \(|X|\). It does not say that every compatible family of points comes from a unique point of \(|X|\). It also requires `hSize` and `hHomSize`. For a directed set viewed as a category, each hom-set has at most one element, so `hHomSize` is automatic. The bound on \(\#I\) is extra.
+
+2. **Declaration 2 falls short.** It states the same topology equality and likewise omits bijectivity. Its `IsSiteSmall` hypothesis requires either both cardinal bounds or that every transition map be a monomorphism. Tag 086V allows arbitrarily large directed sets and affine transition maps that need not be monomorphisms. Omitting decency broadens the topology assertion in declarations 1 and 2.
+
+3. **Declaration 3 falls short in scope.** Its conclusion is the full one. `pointsLimitComparison` sends a point to its family of projections, and `IsHomeomorph` identifies \(|X|\) with the space of compatible families equipped with the subspace topology from the product. The decency hypothesis matches the tag. The extra bound on \(\#I\) still restricts the statement for a fixed site \(B\).
+
+**Taken together, the declarations state the full homeomorphism under the cardinal bounds and leave the unrestricted tag uncovered.**
+
+Removing the index-size restriction from declaration 3 for directed sets would close the gap. A site-enlargement theorem could also establish full coverage if it showed that every Stacks diagram can meet the bounds while preserving the limit and its comparison on topological spaces. The packet supplies no such result.

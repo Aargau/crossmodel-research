@@ -68,6 +68,24 @@ reference whose meaning you need. State the narrowest conclusion your evidence s
 what would change your verdict."""
 
 
+# A second question, for hunting one kind of defect: a declaration that is offered as the whole
+# tag but, read alone, needs more than the tag gives or says less than it says.
+INSTRUCTION_EACH = """The Lean declarations below all carry one Stacks Project tag. A comment inside an attribute says
+which part of the tag that declaration covers; with no comment the declaration is offered as
+stating the whole tag.
+
+Judge each declaration separately. For each one, say whether its statement, read alone, states
+what it is offered for:
+- states it: the tag (or the named part), or something more general;
+- falls short: it needs a hypothesis the tag does not have, or leaves out a clause, or concludes
+  something weaker or different;
+- cannot determine from this packet.
+
+For falls short, name the hypothesis, the clause or the conclusion. Then say in one line whether
+the declarations taken together state the tag. State the narrowest conclusion your evidence
+supports and what would change your verdict."""
+
+
 class Library:
     """Cached access to files of the Lean library and to the whole-library index."""
 
@@ -400,12 +418,16 @@ def glossary(text_repo: str, label: str, tex: str, shown: str):
 
 
 def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[str, str],
-                 plant: dict | None = None, drawn: tuple[str, str] | None = None):
+                 plant: dict | None = None, drawn: tuple[str, str] | None = None,
+                 instruction: str | None = None):
     """Returns (packet text, report). `drawn` is (path, short name) of the declaration a plant
     alters."""
     shown_tag = (plant or {}).get("statement_tag") or tag
     label = tags[shown_tag]
-    kind, tex = fl.tag_statement(text_repo, label)
+    stmt = fl.tag_statement(text_repo, label)
+    if stmt is None:
+        raise ValueError("no statement could be extracted for tag %s (%s)" % (shown_tag, label))
+    kind, tex = stmt
     refs, refs_missing = references(text_repo, label, tex)
     rows = sorted(lib.tags.get(tag, []), key=lambda r: (r["path"], r["name"]))
     blocks, seeds, skip, altered = [], [], set(), False
@@ -466,7 +488,7 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
         if where == "library":
             seeds.append((body, ns, opened(ctx), where_path))
     defs, defs_dropped = definition_closure(seeds, skip, lib)
-    parts = ["# Packet %s" % pid, "", "## Question", "", INSTRUCTION, "",
+    parts = ["# Packet %s" % pid, "", "## Question", "", instruction or INSTRUCTION, "",
              "The proofs are machine-checked and are not in question. Proofs, comments and "
              "docstrings have been removed.", "",
              "## Stacks Project statement (tag %s)" % shown_tag, "", "```tex", tex, "```", ""]
@@ -561,10 +583,16 @@ def main() -> None:
         if os.path.exists(pf):
             with open(pf, encoding="utf-8") as f:
                 plant = json.load(f)
-        drawn = (p["path"], p["decl"])
-        packet, report = build_packet(p["id"], p["tag"], lib, text_repo, tags, plant, drawn)
-        report["role"] = p["role"]
-        if p["role"].startswith("plant-base"):
+        drawn = (p.get("path"), p.get("decl"))
+        instruction = INSTRUCTION_EACH if manifest.get("question") == "each" else None
+        try:
+            packet, report = build_packet(p["id"], p["tag"], lib, text_repo, tags, plant, drawn,
+                                          instruction)
+        except ValueError as e:
+            print(p["id"], "SKIPPED:", e)
+            continue
+        report["role"] = p.get("role", "")
+        if report["role"].startswith("plant-base"):
             os.makedirs(os.path.join(base, "bases"), exist_ok=True)
             plain, _ = build_packet(p["id"], p["tag"], lib, text_repo, tags)
             with open(os.path.join(base, "bases", p["id"] + ".md"), "w", encoding="utf-8",

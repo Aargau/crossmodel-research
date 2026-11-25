@@ -1,0 +1,7 @@
+1. **Declaration 1 — cannot determine from this packet.** It asserts bijectivity of the comparison map for every `p : ℕ` in the chosen site `B`. Its \(n\)-th projection uses `idealQuotientπ φ F (I ^ n)`, so the power in the comparison is \(I^n\).
+2. **Declaration 2 — cannot determine from this packet.** It explicitly assumes properness, coherence, Noetherianity and \(I\)-adic completeness, and asserts bijectivity of the same map.
+3. **Declaration 3 — cannot determine from this packet.** Inside the `C1573` namespace, the unqualified name denotes the same comparison map as in declarations 1 and 2.
+
+Bijectivity of this linear map gives the required isomorphism if its tower computes \(\varprojlim_n H^p(X,\mathcal F/I^n\mathcal F)\). The packet shows how the projections form the map, but omits the definitions identifying the quotient terms. It also leaves open whether every input allowed by 08B0 admits a presentation on a suitable `B` that preserves this cohomology. Those identifications would justify **states it** for all three. An example of an excluded input or a different quotient would justify **falls short**.
+
+**Taken together — cannot determine.** All three assert the full comparison for the represented data, and none supplies the missing identifications.

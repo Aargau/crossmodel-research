@@ -1,0 +1,7 @@
+1. **States it for essential surjectivity.** For every \(X\in\mathcal C_S\), Declaration 1 produces an index \(i\), a model \(X_i\in\mathcal C_{S_i}\), and an isomorphism \(X\cong X_i\times_{S_i}S\) over \(S\). The stages \(S_i\) may be arbitrary schemes. For an ordinary small directed index, the identity functor witnesses `FinallySmall.{u} I`. At fixed `u`, the extension to larger indices requires the displayed `FinallySmall` hypothesis.
+
+2. **Cannot determine from this packet.** The target is exactly \(\mathcal C_S\), and `toLimit` pulls each stored model back to \(S\). The source is the colimit of `Stage D j`, whose objects store models from indices \(i\le j\). Pulling each model back to \(S_j\) gives a candidate identification with \(\mathcal C_{S_j}\). The packet leaves open whether this gives an equivalence on morphisms compatible with the transition and limit base-change functors.
+
+3. **Cannot determine from this packet.** Declaration 3 specializes to `I : Type u`, where the size hypothesis is automatic. It asserts equivalence of the same `baseChangeComparison`, so the same identification is needed.
+
+**Together**, the declarations establish essential surjectivity. Whether they state the whole tag remains undetermined. An equivalence identifying the `Stage` colimit with \(\operatorname{colim}_i\mathcal C_{S_i}\) and intertwining the two comparison functors would establish full coverage.
