@@ -284,6 +284,47 @@ verdict was right and the reasons given for it were right. The quick pass had al
 needs only `≠ 0`, and that the equality rests on a further fact (`H²(Y, ℚ) = 0`) that nobody
 had written down.
 
+### Two more full reviews: 0B9A and 0EFI
+
+Done at Justin's go-ahead on 25 November, and chosen from the least certain of the fourteen
+quick verdicts: for both, only Astra had done the mathematics. Each was written out step by
+step by the supervisor and then refereed by Astra, which was told to treat the write-up as a
+stranger's.
+
+| Tag | Review | What the quick verdict was | After the full review and the referee report |
+| --- | --- | --- | --- |
+| 0DHL | `frontier/REVIEW-0DHL.md` | Stands, substantive; supervisor had not worked it line by line | Stands. Referee found three gaps in the write-up, all filled. Four printed statements fall together |
+| 0B9A | `frontier/REVIEW-0B9A.md` | Supervisor: "plausible, not fully checked". Astra: stands | Stands. False exactly at `d = 1`. Referee marked every step "holds"; wording fixes only |
+| 0EFI | `frontier/REVIEW-0EFI.md` | Supervisor: not checked. Astra: stands | Stands. False for negative `d`. Referee found one unargued claim (the repair), three overstatements, and a further slip in the printed proof |
+
+What each review established beyond the verdict:
+
+- **0B9A.** The degree-one Hilbert functor of the line with doubled origin has an element over
+  every thickened point and none over the formal disc, so no scheme represents it. The
+  printed proof fails in a footnote that asks for an affine open around up to `d + 1` points.
+  For `d ≥ 2` the hypothesis itself forces `X → S` to be separated, so only `d = 1` is
+  affected, and "separated if `d = 1`" is the right correction. The argument is different
+  from the library's and uses only that a scheme has affine opens.
+- **0EFI.** On the ring of functions near two points of a line, with `s = 1` and `d = −1`, the
+  four hypotheses hold and the first local cohomology has zero annihilator. The printed proof
+  turns "`> d + s`" into "`> s`", which needs `d ≥ 0`. The printed arrow is also reversed.
+  The case `s ≤ 0` holds with no hypotheses, by an argument Astra supplied and the supervisor
+  checked. Astra also found a second, repairable slip in the printed proof (its "Claim I"
+  needs a dense subfamily, not merely an infinite one), which neither the library's excerpt
+  nor the review had mentioned.
+
+Across the three: no quick verdict was overturned. Every referee report found something
+wrong with the write-up, and none found anything wrong with the conclusion. The kinds of
+error differ: a missing hypothesis that changes a theorem (0DHL), an edge case in one
+parameter value (0B9A at `d = 1`), and a parameter range stated too widely (0EFI). The
+library's corrections of 0DHL, 0DHN, 0EFI and 0B9A are recorded in their attribute comments
+(read in the source for the last two); 0DHM and 0DHP are not. For 0B9A the library also has
+a generalisation asking for the affine-open condition at `max d 2` points, which matches what
+the review found about `d ≥ 2`.
+
+Still true of all three: nothing is compiled in Lean by us, no human mathematician has read
+them, and both models read the same pasted text.
+
 Is the Stacks Project aware? Two checks on 24 November:
 
 - The public tag pages for 0DHL, 0DHN, 0EZK and 09RK were fetched. All four still show the

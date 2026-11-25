@@ -83,8 +83,9 @@ So `T = {𝔪₀}`, and the only prime outside `V(I)` is `(0)`. **[here]**
 
 ### Step 3. The hypotheses hold
 
-1. `A` has a dualizing complex: fields do, and so does any ring essentially of finite type
-   over a ring that does **[Stacks 0BFR (1), (5)]**. `A` is a localization of `k[x]`.
+1. `A` has a dualizing complex: fields are on the list of **[Stacks 0BFR (1)]**, and so is any
+   algebra essentially of finite type over a ring on the list **[Stacks 0BFR (5)]**. `A` is a
+   localization of `k[x]`, so it is essentially of finite type over the field `k`.
 2. No condition.
 3. This concerns primes outside `V(I)` and inside `T`. The only prime outside `V(I)` is `(0)`,
    and `(0) ∉ T`. So there is nothing to check.
@@ -144,6 +145,11 @@ So no power of `J₀I` annihilates `H¹_{J₀}(A)`. This holds for every allowed
 has the properties the lemma asserts. (The lemma lets `J'` range over ideals inside `J₀`;
 `J' = J₀` is allowed, and that case is the one used.)
 
+Other readings do not rescue the sentence. If `J'` had to be strictly smaller, take
+`J' = (x^{m+1})`: its first local cohomology is the same module `A[1/x]/A`. If the exponent
+were allowed to depend on the degree or on `J'`, it would still have to work for this one
+module.
+
 Hence **0EFI is false as printed.** **[here]**
 
 ### Step 8. Where the printed proof goes wrong
@@ -170,9 +176,24 @@ supported on the smaller set to sections supported on the larger:
 proof's Claim II writes `H^i_{J₀}(M) → H^i_J(M)`. This is a misprint and does not affect the
 argument above, which uses only the annihilation clause. **[here]**
 
-(b) The correction. With `d ≥ 0` the step in Step 8 is valid. With `s ≤ 0` only `H⁰` is at
-issue, which is a submodule of the finite module `M`. So "`0 ≤ d` or `s ≤ 0`" is a natural
-repair, and it is the library's. I did not re-verify the printed proof under that hypothesis.
+(b) The correction. The library's corrected statement,
+`Stacks.Algebraization.exists_isStabilizingData_of_nonneg_or_nonpos`, assumes `0 ≤ d` or
+`s ≤ 0`.
+
+- With `d ≥ 0` the step in Step 8 is valid. I did not re-verify the rest of the printed proof
+  under that hypothesis.
+- With `s ≤ 0` the conclusion holds with none of (1) to (4). For `s < 0` every module in
+  question is zero. For `s = 0` only `H⁰_K(M)`, the submodule of `M` of elements killed by a
+  power of `K`, is at issue. Call an ideal `K` admissible if `K ⊂ J` and
+  `V(K) ∩ V(I) = V(J) ∩ V(I)`. A product of two admissible ideals is admissible, and
+  `H⁰_{K₁K₂}(M)` contains both `H⁰_{K₁}(M)` and `H⁰_{K₂}(M)`, so these submodules form a
+  directed family; `M` is Noetherian, so the family has a largest member `H⁰_{J₀}(M)`. For
+  admissible `J' ⊂ J₀`, `H⁰_{J'}(M)` contains `H⁰_{J₀}(M)` and is no larger, so they are
+  equal; and the finitely generated module `H⁰_{J₀}(M)` is killed by a power of `J₀`.
+  **[here; the argument is Astra's, from its referee report, and I checked it]**
+
+So "`0 ≤ d` or `s ≤ 0`" is a sound repair of the parameters. The arrow of (a) should be
+corrected with it.
 
 ## 4. What the conclusion rests on
 
@@ -189,8 +210,9 @@ The thinnest places, in my judgment:
 2. Step 3 (4): the convention for depth of a module over a field. With depth `0` the first
    alternative fails and the second is what makes the hypothesis hold.
 3. Whether negative `d` is meant to be allowed. The statement says "Let `s` and `d` be
-   integers." In the section's uses `d` bounds a cohomological dimension and is not negative.
-   So this is an error in the statement's stated generality, not in how it is used.
+   integers." In the lemma printed just before it, `d` bounds a cohomological dimension; that
+   is a hypothesis of that lemma and not of 0EFI. I did not read the later uses of 0EFI, so I
+   cannot say whether any of them takes `d` negative.
 
 ## 5. How this compares with the other derivations
 
@@ -210,10 +232,45 @@ Same example in all three; two different ways of seeing that the conclusion fail
 
 - The earlier verdict, which the supervisor had not checked at all, survives being written
   out.
-- This is an error of a different kind from 0DHL. The mathematics the section needs is not in
-  doubt. The statement was written for all integers `d`, and its proof silently uses `d ≥ 0`.
-  It would matter only to someone who applied the lemma with a negative `d`.
+- In my judgment this is an error of a different kind from 0DHL. The statement was written for
+  all integers `d`, and its proof silently uses `d ≥ 0`. It matters to someone who applies the
+  lemma with a negative `d`; whether anyone does, I did not check.
 - That makes it a useful calibration point for the list of claimed errata: "false as printed"
   covers both a missing hypothesis that changes a theorem (0DHL) and a parameter range stated
-  too generously (0EFI). The library's documentation does not distinguish the two, and a
-  report to the Stacks Project should.
+  too generously (0EFI). A report to the Stacks Project should say which kind each one is.
+
+## 7. The referee report
+
+The first draft of sections 1 to 6 was given to Astra with the full text of every cited Stacks
+statement, the whole Stacks section up to the end of the printed proof of 0EFI, and the
+library's formal statement of the hypotheses and conclusion with its own refutation. It was
+told to treat the write-up as a stranger's and find what is wrong. Prompt, answer and run
+record: `review-astra/REVIEW-0EFI-ATTACK-BRIEF.md` and `review-astra/review-0EFI.*`.
+
+Its verdict: "The counterexample is sound." Steps 1 to 8 and Step 9 (a) were marked "holds".
+It reports having checked the ring, the hypotheses, the local cohomology and the annihilator
+itself. It confirmed that negative `d` is expressly allowed, that the Stacks convention gives
+the field `k(x)` depth zero, and that no fair reading of "these modules" rescues the sentence.
+
+What it found, and what was done:
+
+| Finding | Checked | Change |
+| --- | --- | --- |
+| Step 9 (b): calling "`0 ≤ d` or `s ≤ 0`" a natural repair is not a justification. For `s < 0` the groups vanish; for `s = 0` stabilization has to be argued, and it gave the argument | Its argument is correct: admissible ideals are closed under products, the `H⁰` form a directed family in a Noetherian module | Step 9 (b) now contains it |
+| Step 3 (1): 0BFR (5) is about algebras over the rings listed above it, not over any ring with a dualizing complex | Right | Reworded |
+| Step 7: even a strict-containment reading, or an exponent depending on `i` or `J'`, fails | Right | Added |
+| Sections 4 to 6 went beyond the evidence: "the section's uses" of `d`, the library's documentation as a whole, and the correction as a disjunction were not in what was supplied | Right about the first two. The disjunction is in the library's corrected declaration, seen on 24 November | Section 4 and section 6 reworded; the declaration is now named |
+| The reversed arrow is a separate error that survives the parameter fix | Right | Said in Step 9 (b) |
+
+It also found something that is not about this review: a second, repairable slip in the
+printed proof of 0EFI, in "Claim I". The proof picks an infinite subfamily of primes on which
+a dimension function is constant and then uses semicontinuity at the generic point of
+`V(𝔭)`. That needs the subfamily to be dense in `V(𝔭)`, and an infinite subfamily need not
+be. A dense one exists, because the family is dense, `V(𝔭)` is irreducible, and the function
+takes finitely many values. I checked the logic of this remark and agree. It does not arise in
+the example, where the set `B` of the proof is empty. I did not check the rest of Claim I.
+
+So the referee found one real gap in my write-up (the unargued repair), three overstatements,
+and one further slip in the textbook's proof that neither the library's excerpt nor my review
+had mentioned.
+
