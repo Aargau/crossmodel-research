@@ -179,3 +179,56 @@ maps, instrument-identity manifests, per-citation verification records.
 Not done: nothing from this repository has been written into the workspace. The smallest
 link would be one keyed entry per finding, holding the repository commit and the status
 string as written, marked as self-report. That is Justin's to decide.
+
+## 7. Mathematical claims
+
+Agreed with Justin on 25 November 2026. Sections 1 to 6 say where a sentence came from. A
+mathematical claim also has a shape, and the shape decides what can settle it. The two are
+kept apart: provenance words are not used as mathematical verdicts, and mathematical words
+are not used for provenance.
+
+For each claim record three more things.
+
+**Its shape.**
+
+| Shape | The claim is that |
+| --- | --- |
+| `false` | a printed statement is false as it stands |
+| `true` | a statement holds, for example a corrected one |
+| `step` | a step of a printed proof does not follow; the statement may still be true |
+| `reading` | a printed sentence means a particular thing |
+
+**What settles a claim of that shape.**
+
+| Shape | Settled by |
+| --- | --- |
+| `false` | a counterexample: an object, a check of every printed hypothesis, and a check that the conclusion fails |
+| `true` | a proof. It is `on paper` until `refereed`; only `compiled` settles it without a reader |
+| `step` | the sentence named, and a case where its justification fails |
+| `reading` | the printed text around it: the proof, the neighbouring statements, the section's conventions |
+
+One example refutes a statement about all cases; no number of examples proves one. An
+exhaustive search over a finite domain settles either, inside that domain (section 2).
+
+**Whether the settling object exists, piece by piece.** A counterexample is split into its
+pieces and each piece gets its own status from section 1. Aim for `computed`, then `rerun`: a
+piece a script can check is worth more than another reader agreeing. Agreement does not turn
+an argument into a proof.
+
+**Words.** "Proved", "refuted" and "counterexample" are used only with the settling object
+named. "Stands" and "fails" stay as the verdict words for the library's claim and mean
+nothing more than that verdict.
+
+**Obligations.** For anything formal, the three the workspace already has: proof checking,
+statement correspondence, argument correspondence. This project adds two:
+
+- **Reading.** What the printed sentence asserts. (0DMY turned on one adverb; 0DZ2 on the
+  word "cartesian".)
+- **Convention match.** Signs, sizes and definitions agree between the sources being
+  compared. (0G8C is a sign convention; 08K6 a size convention.)
+
+A claim of shape `false` is not complete on our record until its reading and its conventions
+each have a status of their own.
+
+**Export.** If a finding goes into the cognitive workspace, the status string travels as
+written, the basis is marked as self-report, and nothing is mapped to "verified".
