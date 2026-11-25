@@ -6,7 +6,7 @@ given to the third model, Gemini 4 Carbon (section 7).
 
 Each step is marked with what it rests on:
 
-- **[machine]** a polynomial identity checked by `scripts/check_0DZ2_example.py` (25 checks);
+- **[machine]** a polynomial identity checked by `scripts/check_0DZ2_example.py` (29 checks);
 - **[here]** an argument given in full in this file;
 - **[standard]** a standard fact not looked up as a tag.
 
@@ -165,8 +165,8 @@ nonzero class that dies on both. This is how the isolated session found it, and 
 - The reading (b), on the evidence in section 2.
 - Steps 1 to 9, which use only: freeness of the rings named, the kernel argument of step 4,
   and restriction of an element of `R` to three lines. Nothing is cited from memory.
-- 25 polynomial identities over `F₂`, checked by machine (17 for this file's example, 4 for
-  Astra's choice of `c`, 4 taken from Carbon's report).
+- 29 polynomial identities over `F₂`, checked by machine (17 for this file's example, 4 for
+  Astra's choice of `c`, 4 taken from Carbon's referee report, 4 for Carbon's own example).
 
 What it does not establish:
 
@@ -241,3 +241,46 @@ What this does and does not show about Carbon. On this one packet it was as righ
 slower by a factor of seven, more thorough, and it found the one thing in the packet that was
 wrong. That is one problem, with the answer laid out in steps for it; it is not a measure of
 either model.
+
+### Carbon as a blind third reader (1,001 seconds, no tools)
+
+A separate run, started at the same moment, with no memory shared between the two. Prompt:
+`review-gemini/0DZ2-blind-prompt.md`: the printed statement, the section's opening and the
+library's documentation, exactly as the first two readers had them, and nothing else. No
+printed proof, no earlier answers, no example. Report:
+`review-gemini/0DZ2-blind-carbon.answer.md`.
+
+Verdict line: `0DZ2 | stands | false-statement`. In about 600 words it did three things.
+
+1. **It settled the reading without the printed proof.** It took "cartesian" to mean cartesian
+   squares of spectra, from the section's subject. Then it tested the literal reading, proved
+   the lemma under it by the same patching argument Astra had given, and said why that does
+   not rescue the statement: completion squares are pushouts of rings, and under the literal
+   reading `J'`, the Noetherian hypothesis and the local lifts are never used. That is both
+   earlier positions, and the reason one of them is beside the point, from one reader.
+2. **It built its own counterexample, different from the one in sections 3 and 4.** Inside
+   `F₂[t]` put `j = t² + t`, `w = tj`, `S = F₂[j, w]` (a nodal cubic: the line with `t = 0` and
+   `t = 1` glued). `P' = (S ⊗ A')[u]/(u² + eu + e²j)` with the same `A' = F₂[e]/(e³)`,
+   `J' = jP'`, `M = P/(u)`, and `Q' = (P'[y]/(y² + y + j))_{y+1}`, an étale neighbourhood of
+   `V(j)` and not a localization. `M` lifts where `x² + x = j` has a root: `t = w/j` on `S_j`,
+   and `y` on `Q'`. It has no root in `S`, because the only roots are `t` and `t + 1` and every
+   element of `S` takes the same value at `0` and at `1`.
+3. **It said what it could not check:** the printed proof, the cited tag, the errata file.
+
+The supervisor checked the example by hand; it is correct. `Q'/J'Q' = P'/J'` because modulo
+`j` the cover is `y(y+1)` and inverting `y + 1` leaves the factor `y = 0`; the squares are
+pushouts; `P' → Q'` is a free extension of rank 2 followed by a localization; the "only if"
+step is the kernel argument of section 4, step 4. Four identities were checked by machine (I1
+to I4). So the claim now rests on two unrelated examples, one in which `Q'` is a Zariski
+localization and one in which it is not.
+
+Two things in the blind answer go past what it had. It lists the missing finiteness of `M`
+among the faults of the printed statement, which it could know only from the library's
+documentation, since it had not seen the proof. And one sentence about why the induction
+fails is loose. Neither affects the example.
+
+A caution on comparing the three blind answers. The first two readers met 0DZ2 as one tag
+among fourteen in a packet, with seventy words allowed per tag. Carbon had the one tag and six
+hundred words. The isolated Claude session's seventy words already held the right example;
+Astra's held a correct proof of the wrong reading. Carbon's result shows what a single-tag
+packet with room to work gets from this model, not that it reads better than the others.

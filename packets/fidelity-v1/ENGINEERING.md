@@ -233,6 +233,37 @@ Added on 25 November, when Justin installed Google's Antigravity CLI. The runner
   tokens of system prompt say; whether "High" is the strongest setting worth using (Neon and
   Hydrogen offer an extra-high level, Carbon does not).
 
+First real use, on the one disputed claim (0DZ2; `frontier/REVIEW-0DZ2.md`, section 7). Two
+runs of `gemini-4-carbon-high`, started together, neither showing a tool step:
+
+| Run | Given | Seconds | Thinking tokens | Result |
+| --- | --- | --- | --- | --- |
+| Blind | what the first two readers had | 1,001 | about 79,000 | "stands"; settled the reading; its own counterexample, checked and correct |
+| Resolution | printed proof, both earlier answers unnamed, the example in nine steps | 809 | about 70,000 | "stands"; nine steps correct; an explicit parameter equal to the supervisor's held-back one; one error found in the packet |
+
+Astra on the same resolution packet: 109 seconds, same verdict, its own explicit parameter,
+and it withdrew its earlier objection.
+
+What this says about the instrument:
+
+- **A resolution round works.** Showing a dissenter both positions unnamed, with the printed
+  proof that neither had seen, ended the disagreement in one call. The dissent had been
+  about the meaning of one word, and the first packet did not carry the text that fixes it.
+  This is the starved-packet problem again, in a new place.
+- **Holding back a known answer is a cheap check on a referee.** The supervisor had an
+  explicit parameter and did not paste it. Both referees were asked for one; both produced a
+  valid one. A referee that only agreed with the steps would not have.
+- **The packet had an error and only one referee said so.** The supervisor wrote the pullback
+  squares the wrong way round. Astra silently used the right ones; Carbon flagged it. A
+  referee that corrects quietly leaves the record wrong.
+- **One tag with room to work is a different task from fourteen tags at seventy words.** The
+  blind Carbon run is not comparable with the first two blind readings for that reason. If
+  the three models are to be compared, they need the same packet shape.
+- **Cost.** Carbon took 13 to 17 minutes per call here against under 2 for Astra. For a pass
+  over many tags that matters; for settling one disputed claim it does not.
+- **Not shown:** anything about Carbon on a claim that is false, on a packet with a planted
+  error in the mathematics, or on more than this one tag.
+
 ## Still wrong or unknown
 
 - **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known

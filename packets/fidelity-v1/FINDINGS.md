@@ -416,7 +416,7 @@ The supervisor read the answers for the eight that needed a reader:
 
   **Resolved later the same day: the claim stands.** Full review in
   `frontier/REVIEW-0DZ2.md`. The supervisor worked the example through with an explicit
-  parameter (`c = t(s+t+1)` over `F₂[s,t]/(st(s+t+1))`, `I³ = 0`, `M` cyclic) and 25 machine
+  parameter (`c = t(s+t+1)` over `F₂[s,t]/(st(s+t+1))`, `I³ = 0`, `M` cyclic) and machine
   checks. The resolution packet (printed proof, both earlier answers unnamed, the example in
   nine steps without the explicit parameter) went to Astra and to the new third model, Gemini
   4 Carbon. Both found all nine steps correct, both produced an explicit parameter of their
@@ -424,8 +424,12 @@ The supervisor read the answers for the eight that needed a reader:
   both named the same failing sentence of the printed proof. Astra withdrew its earlier
   verdict: its argument proves a true statement under a reading the source does not intend.
   Carbon also caught an error in the packet (the supervisor had written the pullback squares
-  the wrong way round). So 0DZ2 moves from open to standing, and it is now the fourth claim
-  with a full review.
+  the wrong way round). In a separate blind run, given only what the first two readers had,
+  Carbon reached "stands" on its own, proved the lemma under the literal reading and set that
+  reading aside, and built a second counterexample unrelated to the first (a nodal cubic with
+  an étale neighbourhood in place of a localization); the supervisor checked it. So 0DZ2 moves
+  from open to standing, on two examples, and it is now the fourth claim with a full review.
+  29 machine checks in all.
 - **0DS4.** Both models agree the example defeats the printed statement (a missing
   quasi-compactness hypothesis). They differ only on whether the excerpts say so.
 - **053V, 0G8C, 0GVN, 0E30.** One model could not decide because a statement it needed was not

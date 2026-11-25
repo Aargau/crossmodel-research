@@ -105,5 +105,18 @@ check("H4  st/g and (s+t+1)/g are idempotents of R_g that sum to 1",
       zero_in_R(g * (s * t) * (s * t + g)) and zero_in_R(g * (s + t + 1) * (s + t + 1 + g))
       and zero_in_R(g * (s * t + s + t + 1 + g)))
 
+# I. The blind reader's own example: S = F_2[j, w] inside F_2[t], j = t^2 + t, w = t j
+#    (a nodal cubic), relation u^2 + e u + e^2 j, J' = (j), Q' an Artin-Schreier cover
+#    y^2 + y = j localized at y + 1.
+j = t**2 + t
+w = t * j
+check("I1  j and w take equal values at t = 0 and t = 1, so every element of S does",
+      all(int(p.subs(t, 0)) % 2 == int(p.subs(t, 1)) % 2 for p in (j, w)))
+check("I2  t = w/j in S_j solves x^2 + x = j", mod2(t**2 + t + j, t).is_zero)
+check("I3  t and t + 1 take different values at 0 and 1, so neither is in S",
+      all((int(p.subs(t, 0)) + int(p.subs(t, 1))) % 2 == 1 for p in (t, t + 1)))
+check("I4  modulo j the cover is y(y + 1), so inverting y + 1 leaves the factor y = 0",
+      mod2((x**2 + x + j).subs(t, 0), x) == mod2(x * (x + 1), x))
+
 print("%d checks, %d passed" % (len(results), sum(results)))
 raise SystemExit(0 if all(results) else 1)
