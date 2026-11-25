@@ -1,7 +1,10 @@
 """Run one blind review: one prompt, one model, one fresh isolated session.
 
 Usage: python fidelity_review.py <arm> <prompt-file> <out-dir> <label> [--raw-prompt]
-           [--effort=low|medium|high|...] [--timeout=<seconds>]
+           [--effort=low|medium|high|...] [--timeout=<seconds>] [--model=<model-id>]
+
+--model replaces the default model of the chosen arm for this run (added 25 November 2026 for
+the second errata pass, whose Claude arm ran on claude-opus-5-5; the default stays as it was).
 
 <arm> is `claude` or `astra`. The prompt file is normally a packet.md; a one-line frame is put
 in front of it. With --raw-prompt the file is sent as it is (used for the isolation probe).
@@ -167,6 +170,8 @@ def main() -> None:
     for a in sys.argv[5:]:
         if a.startswith("--effort="):  # a rung of the effort ladder; the default is high
             EFFORT = a.split("=", 1)[1]
+        if a.startswith("--model="):  # another model on the same arm; recorded in the meta file
+            MODELS[arm] = a.split("=", 1)[1]
     text = open(prompt_file, encoding="utf-8").read()
     prompt = text if raw_prompt else FRAME + text
     out_dir = os.path.abspath(out_dir)  # the runner's working folder is elsewhere
