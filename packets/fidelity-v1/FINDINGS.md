@@ -56,7 +56,12 @@ builder fixes:
 | --- | --- |
 | acceptable / acceptable | 02IG, 0314, 01YD, 04MQ, 0EVP, 059J (with the universe note), 05DG, 05EN |
 | Astra acceptable, Claude cannot determine | 09UF (needs definitions four levels down) |
-| both cannot determine | 07F4 (same reason), 09J5 (same reason); 09KU (Astra lacked the Stacks definition of "property (I)", since added to the packet; Claude needed one project definition, which the supervisor read and found to be the graded Q/Z-dual it should be) |
+| Claude acceptable, Astra cannot determine | 09J5 (Claude: acceptable on the definitions shown; Astra wanted one more), 09KU (Claude: acceptable if two unseen project definitions are what their names say; Astra's copy of the packet lacked the Stacks definition of "property (I)", since added) |
+| both cannot determine | 07F4 (definitions four levels down) |
+
+The two Claude verdicts in the third row arrived after the first version of this file, which
+listed both tags under "both cannot determine". For 09KU the supervisor also read the project's
+`dual` and found the graded Q/Z-dual the tag needs.
 
 Neither model called any of the twelve defective. Twelve is a small sample of 15,522 tags, and
 random sampling is a slow way to find defects that are rare; the screens above found three in
