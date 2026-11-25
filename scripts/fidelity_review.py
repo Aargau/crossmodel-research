@@ -174,6 +174,11 @@ def main() -> None:
     stem = os.path.join(out_dir, "%s-%s" % (label, arm))
     iso = tempfile.mkdtemp(prefix="fr-")
     last = stem + ".last.txt"
+    # A rerun under the same label must not pick up the previous run's answer if this one
+    # produces none (found in Astra's review of 24 November 2026).
+    for stale in (last, stem + ".answer.md", stem + ".meta.json"):
+        if os.path.exists(stale):
+            os.remove(stale)
     cmd = command(arm, iso, last)
     # A session launched from inside another Claude session inherits variables that tie it to
     # the parent (session ids, a messaging socket, the user's email). Drop them all.
@@ -240,6 +245,10 @@ def main() -> None:
     print(label, arm, "exit", proc.returncode, "seconds", meta["seconds"],
           "model", meta["model_reported"], "tool_events", meta["tool_events"],
           "answer_chars", meta["answer_chars"], "left", left)
+    # A run that timed out, failed or gave no answer is not a review. Everything above is
+    # still written, so the failure can be read, but the caller must see it as a failure.
+    if timed_out or proc.returncode != 0 or not (answer or "").strip():
+        sys.exit(3)
 
 
 if __name__ == "__main__":

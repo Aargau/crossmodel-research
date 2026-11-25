@@ -1,12 +1,19 @@
-"""Find "twins": two theorems that claim the same whole tag and reach the same conclusion,
-where one needs more explicit hypotheses than the other.
+"""Find "twins": two theorems that claim the same whole tag and have the same conclusion text,
+where one has more explicit binder groups than the other.
 
 Usage: python fidelity_twins.py <lean-repo> <index-dir> <out.jsonl>
 
 This is the structural form of the first verified finding (tag 0D01), with no reliance on what
 docstrings say: a conditional version of a result kept its `@[stacks TAG]` after an
-unconditional version was added. The one with extra hypotheses does not state the tag.
-A pair is a lead to read. Extra hypotheses can also be harmless restatements.
+unconditional version was added. A pair is a lead to read and nothing more.
+
+What the script does not know (from Astra's review of 24 November 2026, each seen in the data):
+- It counts parenthesized binder groups, so data such as `(k K : Type u)` counts like a
+  hypothesis, and instance arguments and section variables are not counted at all.
+- "more" and "fewer" are counts, not logic. It never tests whether one set of hypotheses
+  implies the other. For 06FP the theorem with fewer groups is the one with the stronger
+  hypothesis. `only_in_fewer` is there for that: when it is not empty the pair is a variant.
+- Pairs with equal counts, a reworded conclusion, or an untagged twin (08CK) are not found.
 """
 from __future__ import annotations
 
@@ -71,23 +78,27 @@ def main() -> None:
             for b in range(a + 1, len(items)):
                 (ra, (ha, ca)), (rb, (hb, cb)) = items[a], items[b]
                 if ca == cb and len(ha) != len(hb) and len(ca) > 20:
-                    more, fewer = (ra, ha, rb, hb) if len(ha) > len(hb) else (rb, hb, ra, ha), None
-                    rm, hm, rf, hf = more
-                    extra = [h for h in hm if h not in hf]
-                    leads.append({"tag": tag, "conditional": rm["name"], "path": rm["path"],
-                                  "unconditional": rf["name"], "path_unconditional": rf["path"],
-                                  "extra_hypotheses": extra, "n_more": len(hm),
-                                  "n_fewer": len(hf), "conclusion": ca[:300]})
+                    rm, hm, rf, hf = (ra, ha, rb, hb) if len(ha) > len(hb) else (rb, hb, ra, ha)
+                    leads.append({"tag": tag, "more": rm["name"], "path_more": rm["path"],
+                                  "fewer": rf["name"], "path_fewer": rf["path"],
+                                  "only_in_more": [h for h in hm if h not in hf],
+                                  "only_in_fewer": [h for h in hf if h not in hm],
+                                  "n_more": len(hm), "n_fewer": len(hf),
+                                  "conclusion": ca[:300]})
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         for r in leads:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print("tags with two or more whole-tag theorems:", len(multi))
-    print("twin pairs with the same conclusion and different hypothesis counts:", len(leads))
+    print("twin pairs with the same conclusion and different binder-group counts:", len(leads))
+    print("of those, variants (each side has a group the other lacks):",
+          sum(1 for r in leads if r["only_in_fewer"]))
     for r in leads:
-        print("--", r["tag"], r["conditional"].split(".")[-1], "(%d)" % r["n_more"], "vs",
-              r["unconditional"].split(".")[-1], "(%d)" % r["n_fewer"])
-        for h in r["extra_hypotheses"][:6]:
-            print("      +", h[:150])
+        print("--", r["tag"], r["more"].split(".")[-1], "(%d)" % r["n_more"], "vs",
+              r["fewer"].split(".")[-1], "(%d)" % r["n_fewer"])
+        for h in r["only_in_more"][:6]:
+            print("      + only in more: ", h[:150])
+        for h in r["only_in_fewer"][:6]:
+            print("      - only in fewer:", h[:150])
 
 
 if __name__ == "__main__":

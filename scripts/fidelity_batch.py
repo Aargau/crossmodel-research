@@ -22,8 +22,12 @@ def one(job):
         [sys.executable, "-I", "-X", "utf8", os.path.join(HERE, "fidelity_review.py"), arm,
          packet, out_dir, label, "--effort=" + effort, "--timeout=1500"],
         capture_output=True)
-    return (res.stdout.decode("utf-8", "replace").strip()
-            or "%s %s FAILED: %s" % (label, arm, res.stderr.decode("utf-8", "replace")[-300:]))
+    line = res.stdout.decode("utf-8", "replace").strip()
+    if res.returncode != 0:  # timed out, runner error or empty answer: not a review
+        return "%s %s FAILED (exit %d): %s" % (
+            label, arm, res.returncode,
+            line or res.stderr.decode("utf-8", "replace")[-300:])
+    return line
 
 
 def main() -> None:

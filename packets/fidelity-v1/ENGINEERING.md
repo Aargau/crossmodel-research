@@ -127,10 +127,54 @@ instead of "high". Records in `dryrun/ladder-low/`; batch runner in `scripts/fid
 
 The user's direction: the job is to solve research problems, not to study behaviour on easy
 items. The effort ladder and the low-effort work stop here; the nine easy packets stay only as a
-smoke test. What followed, and what it found, is in `FINDINGS.md`: three confirmed cases of a
-conditional theorem that still claims a whole tag, found by mechanical screens over the whole
-library (`scripts/fidelity_screen.py`, `fidelity_superseded.py`, `fidelity_twins.py`), and no
-defect in twelve randomly drawn Frontier tags reviewed blind at top effort.
+smoke test. What followed, and what it found, is in `FINDINGS.md`: mechanical screens over the
+whole library (`scripts/fidelity_screen.py`, `fidelity_superseded.py`, `fidelity_twins.py`,
+`fidelity_sole.py`), each lead read in the source, and the twin leads put to both models blind.
+
+## Astra's open review of the approach
+
+Asked on 24 November, at the user's direction: is the high-level approach working, and what is
+wrong with it. Engineering findings, no predictions. Brief, exact prompt, answer and run record
+are in `frontier/review-astra/`. Not blind: Astra was told who was asking and what was known.
+
+How it ran. The plan was to give Astra a shell in a read-only sandbox so it could check claims
+against the Lean source itself. Codex rejected every command in that mode ("blocked by
+policy"). The sandbox was not loosened. Instead the record, six scripts, the Lean source for
+ten tags and five packets with both blind answers were pasted into one prompt (233,000
+characters). So Astra could check only what was pasted. `scripts/consult_astra.py` is the
+runner.
+
+What it found, and what the supervisor did about each after checking it:
+
+| Astra's finding | Checked | Action |
+| --- | --- | --- |
+| The headline "nothing in twelve, five in thirty-two" compares two different questions (declarations together, against each declaration) and two different draws | True | Removed from `FINDINGS.md`; replaced by a plain statement of what the pass amounts to |
+| Section B misstated 0827 and 086V: `IsSiteSmall` is a disjunction (below the bound, or all transitions monomorphisms), and 086V's full homeomorphism is in a third file the issue draft left out. Both blind reviewers had read this correctly | True, against the source | Section B rewritten; issue draft corrected. This was the supervisor misreporting the reviewers |
+| "The mathematics is covered" is more than the evidence supports: the twins have the same conclusion text, and nobody verified they state the tag | True | Reworded in both files |
+| Twins screen: counts binder groups, not hypotheses; ignores instance and section binders; never tests implication; its labels "conditional" and "unconditional" are wrong for 06FP | True | Labels are now `more` / `fewer`, with a new `only_in_fewer` column; 16 of the 33 pairs turn out to be variants. Limits written into the script's docstring |
+| Builder: a packet could say both "30 further project definitions are used and not shown" and "any identifier not defined above is Mathlib's or Lean's"; packets said "the proofs are machine-checked", which nobody here verified and which is false for a planted packet; a carrier the parser cannot find again was dropped without a word | True, in the code | All three fixed in `fidelity_build.py`. Existing packets not rebuilt |
+| Runner: a rerun under the same label could pick up the previous run's answer from `.last.txt`; a timeout, a failed run or an empty answer returned normally | True, in the code | Fixed in `fidelity_review.py`, `fidelity_batch.py`, `consult_astra.py`. All 291 recorded review files were then checked: none has an answer without its own answer event, none timed out, failed or is empty |
+| Docstring screen: the `True`/`False` test only runs on declarations that have a docstring; a declaration with two tags can be credited with a whole-tag claim on the wrong one | True, in the code | Not fixed yet |
+| What the pipeline cannot see: a tag missing from the index; a proof that rests on `sorryAx`; two definitions with the same displayed signature and different bodies; a lone carrier with a wrong quantifier, unless something selects it | Agreed | No change; the first two need a Lean build |
+| Next step: join the docstring signals to all carriers by tag and read the tags whose only carrier leaves an obligation with the caller; have the second reader try to defeat each proposed finding; stop growing the twin inventory and stop treating two verdicts as adjudication | Agreed | The supervisor had run a first cut of this filter while Astra was working (`fidelity_sole.py`, two signals of four) and it produced 08CK. The two arrived at it separately, though both from the 0D01 pattern |
+
+Where the supervisor does not simply follow Astra:
+
+- Astra calls 0827 and 086V the strongest mathematical leads. They may instead be the Stacks
+  Project's own convention, a site chosen large enough for what is in play, written out. Open.
+- Astra saw only pasted material and has not seen 08CK.
+
+What the review says about the approach as a whole, in the supervisor's words:
+
+- The pipeline works as a way to find and pin down discrepancies between a label and a
+  statement. Its most reliable product so far is corrections to itself.
+- It has not produced what the effort is for: a statement that is wrong. Every confirmed item
+  is a label on the wrong declaration, with the right theorem nearby.
+- The cross-model part earned its keep once, as review of the supervisor, not as a second
+  blind verdict. Blind agreement between the two models added confidence to findings the
+  supervisor had already read; it did not surface anything.
+- Static packets hold the method back. The reviewers ask for one more definition, and the
+  packet cannot answer. A reviewer that can open the library, or a build, would remove this.
 
 ## Still wrong or unknown
 

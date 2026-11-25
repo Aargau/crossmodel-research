@@ -435,12 +435,16 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
     # text, `drop` lists full names to leave out (a clause then stated by no declaration).
     alter = dict((plant or {}).get("alter") or {})
     drop = set((plant or {}).get("drop") or [])
-    names_shown, applied = [], []
+    names_shown, applied, not_located = [], [], []
     for r in rows[:MAX_CARRIERS]:
         f = lib.file(r["path"])
         d = next((x for x in f["decls"] if x["full"] == r["name"]
                   and any(t == tag for t, _ in fl.stacks_tags(x["attrs"]))), None)
         if d is None:
+            # the index lists it but the parser cannot find it again: say so in the packet
+            # (unless a plant drops it, which must stay invisible)
+            if r["name"] not in drop:
+                not_located.append(r["name"])
             continue
         if r["name"] in drop:
             applied.append("drop " + r["name"])
@@ -489,8 +493,8 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
             seeds.append((body, ns, opened(ctx), where_path))
     defs, defs_dropped = definition_closure(seeds, skip, lib)
     parts = ["# Packet %s" % pid, "", "## Question", "", instruction or INSTRUCTION, "",
-             "The proofs are machine-checked and are not in question. Proofs, comments and "
-             "docstrings have been removed.", "",
+             "The question is about the statements only, not about whether the proofs are "
+             "right. Proofs, comments and docstrings have been removed.", "",
              "## Stacks Project statement (tag %s)" % shown_tag, "", "```tex", tex, "```", ""]
     if refs:
         parts += ["### Statements it refers to", ""]
@@ -518,6 +522,9 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
     if len(rows) > MAX_CARRIERS:
         parts += ["%d further declarations carry this tag and are not shown."
                   % (len(rows) - MAX_CARRIERS), ""]
+    if not_located:
+        parts += ["%d further declaration(s) carry this tag and could not be shown: %s."
+                  % (len(not_located), ", ".join("`%s`" % n for n in not_located)), ""]
     reg = lib.added.get(tag, [])
     if reg_unresolved:
         parts += ["### Registered elsewhere, statement not found", "",
@@ -539,11 +546,15 @@ def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[st
             if r["binders"]:
                 head += "-- in scope where it is defined:\n" + "\n".join(r["binders"]) + "\n"
             parts += ["```lean", head + r["text"], "```", ""]
-        if defs_dropped:
-            parts += ["%d further project definitions are used and not shown." % defs_dropped, ""]
     else:
         parts += ["None found in the library.", ""]
-    parts += ["Any identifier not defined above is Mathlib's or Lean's.", ""]
+    # The two statements below used to appear together and contradicted each other.
+    if defs_dropped:
+        parts += ["%d further project definitions are used and not shown. An identifier not "
+                  "defined above is one of those, or Mathlib's or Lean's; the packet cannot "
+                  "tell you which." % defs_dropped, ""]
+    else:
+        parts += ["Any identifier not defined above is Mathlib's or Lean's.", ""]
     packet = re.sub(r"Stacks(?:Core|Frontier)\.", "Stacks.", "\n".join(parts))
     report = {
         "id": pid, "tag": tag, "shown_tag": shown_tag, "tag_kind": kind,
