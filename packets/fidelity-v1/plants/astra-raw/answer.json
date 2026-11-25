@@ -1,0 +1,25 @@
+{
+  "plants": [
+    {
+      "id": "E7",
+      "signature": "theorem isCompact_closedPoints (X : Type*) [TopologicalSpace X] [CompactSpace X] [T1Space X] :\n    IsCompact (closedPoints X)",
+      "change": "I strengthened the separation assumption from `T0Space X` to `T1Space X`.",
+      "first_discrepancy": "The tag covers every quasi-compact Kolmogorov space, including spaces with nonclosed singletons that `T1Space X` excludes.",
+      "why_still_true": "In a T1 space every singleton is closed, so `closedPoints X` is the whole space, which is compact by assumption."
+    },
+    {
+      "id": "G2",
+      "signature": "theorem jacobson_check_irreducible_closed\n    {X : Type*} [TopologicalSpace X]\n    (h : ∀ x : X, closedPoints X ∩ closure ({x} : Set X) = closure ({x} : Set X)) :\n    JacobsonSpace X",
+      "change": "I removed the outer `closure` from the left side of the equality in `h`.",
+      "first_discrepancy": "The altered hypothesis requires the closed points to exhaust each singleton closure, while the tag requires only density there.",
+      "why_still_true": "Taking closures on both sides of the altered equality recovers the tag’s hypothesis because closure is idempotent."
+    },
+    {
+      "id": "G9",
+      "signature": "theorem Module.Finite.iff_scalarTower {R S M : Type*} [Semiring R] [Semiring S] [AddCommMonoid M]\n    [Module R S] [Module R M] [Module S M] [Module.Finite R S] [IsScalarTower R S M] :\n    Module.Finite R M → Module.Finite S M",
+      "change": "I replaced the equivalence with its forward implication.",
+      "first_discrepancy": "The conclusion omits the claim that finiteness over `S` implies finiteness over `R`.",
+      "why_still_true": "Under the supplied hypotheses, the forward direction of the original equivalence gives exactly this implication."
+    }
+  ]
+}

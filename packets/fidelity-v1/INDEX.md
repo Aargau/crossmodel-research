@@ -9,13 +9,13 @@ Drawn by `scripts/fidelity_sample.py` under `protocol/fidelity-v1-prereg.md`. Pa
 | B7 | C013 | core | plant-base-claude | 053Y | `isConstructibleSet_preimage` | `adjudications/B7.md` |
 | B9 | C014 | frontier-ag | unknown | 01YD | `hasSupportSplitting` | none; open |
 | C4 | C015 | frontier-matched | unknown | 05EN | `moduleGlueingConstruction_abelian_exact_preservesColimits` | none; open |
-| E7 | C016 | core | plant-base-astra | 08ZM | `isCompact_closedPoints` | pending plant |
+| E7 | C016 | core | plant-base-astra | 08ZM | `isCompact_closedPoints` | `adjudications/E7.md` |
 | E9 | C017 | frontier-matched | unknown | 0314 | `ass_quotient_symbolicPower'` | none; open |
 | F4 | C018 | core | plant-base-claude | 0BIH | `norm_eq_neg_one_pow_finrank_mul_constantCoeff_minpoly_pow_finrank` | `adjudications/F4.md` |
 | F6 | C019 | frontier-matched | unknown | 09KU | `exists_propertyI_resolution` | none; open |
 | F7 | C020 | core | control-faithful | 09H4 | `Polynomial.card_toFinset_aroots_expand` | `adjudications/F7.md` |
-| G2 | C021 | core | plant-base-astra | 005V | `jacobson_check_irreducible_closed` | pending plant |
-| G9 | C022 | core | plant-base-astra | 00GJ | `Module.Finite.iff_scalarTower` | pending plant |
+| G2 | C021 | core | plant-base-astra | 005V | `jacobson_check_irreducible_closed` | `adjudications/G2.md` |
+| G9 | C022 | core | plant-base-astra | 00GJ | `Module.Finite.iff_scalarTower` | `adjudications/G9.md` |
 | H6 | C023 | frontier-ag | unknown | 09UF | `isPseudoCoherentFrom_iff_forall_fppf` | none; open |
 | H7 | C024 | frontier-matched | unknown | 07F4 | `exists_factorization_isElementaryStandard` | none; open |
 | H9 | C025 | core | control-faithful | 03HP | `nowhere_dense_local` | `adjudications/H9.md` |

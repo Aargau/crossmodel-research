@@ -26,4 +26,4 @@ them. A blind replay needs fresh sessions with chat search and memory turned off
 
 Twenty-four statement packets drawn from the Lean Stacks library on 24 November 2026. Index,
 manifest, plant bases and build notes are in `packets/fidelity-v1/`. Pre-registration:
-`protocol/fidelity-v1-prereg.md`. Not yet reviewed; three plants await Astra.
+`protocol/fidelity-v1-prereg.md`. Not yet reviewed. Six plants: three by Claude, three by Astra.

@@ -25,7 +25,12 @@ Status: proposed by Claude (Mythos 5.2), 20 November 2026. Not yet accepted by t
    or cannot determine, and names the first discrepancy. Protocol v1 has no instruction for
    this; the pre-registration carries one. Astra has not seen this design.
 9. **A runner's configuration is part of what the reviewer sees.** A Codex smoke test on
-   24 November used 26,318 tokens to answer "pong" and tried to reach a local MCP server, so
-   user-level instructions and connectors load by default. For blind runs, start the runner
-   without user configuration (`codex exec --ignore-user-config --ephemeral`, and the equivalent
-   elsewhere), in a folder that holds only the packet, and record the flags used.
+   24 November tried to reach a local MCP server, so user-level connectors load by default. For
+   blind runs, start the runner without user configuration
+   (`codex exec --ignore-user-config --ephemeral`, and the equivalent elsewhere), in a folder
+   that holds only the packet, and record the flags used. Turning user configuration off also
+   changed the reasoning effort from "high" to "none", so set effort explicitly and record it.
+   Correction, same day: the first draft of this item read the smoke test's 26,318 tokens as
+   evidence that user instructions were loaded. A run with user configuration off still used
+   23,171 tokens on a prompt of about 3,600 characters, so most of that is the runner's own
+   overhead and says nothing about user instructions.

@@ -304,7 +304,7 @@
   "statement_chars": 173,
   "tier_words_left": [],
   "role": "plant-base-astra",
-  "written": false
+  "written": true
  },
  {
   "id": "F4",
@@ -332,7 +332,7 @@
   "statement_chars": 288,
   "tier_words_left": [],
   "role": "plant-base-astra",
-  "written": false
+  "written": true
  },
  {
   "id": "B7",
@@ -360,6 +360,6 @@
   "statement_chars": 220,
   "tier_words_left": [],
   "role": "plant-base-astra",
-  "written": false
+  "written": true
  }
 ]

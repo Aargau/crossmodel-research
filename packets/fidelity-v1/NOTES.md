@@ -5,11 +5,27 @@ and its role and cannot review any of them.
 
 ## State
 
-- 24 declarations drawn. 21 reviewer folders written to `crossmodel-packets`: 12 unknown, 6
-  unaltered controls, 3 plants by Claude (B7, F4, L9).
-- 3 plants are reserved for Astra (E7, G2, G9). Their unaltered bases are in `bases/`. No reviewer
-  folder exists for them yet.
+- 24 declarations drawn. 24 reviewer folders written to `crossmodel-packets`: 12 unknown, 6
+  unaltered controls, 3 plants by Claude (B7, F4, L9), 3 plants by Astra (E7, G2, G9).
 - Nothing has been reviewed. Nothing was compiled; no Lean toolchain was used.
+- Roles, by the user's decision of 24 November 2026: Claude is supervisor, orchestrator and final
+  reviewer of the experiment as a whole. That is separate from reviewing packets, which this
+  session cannot do.
+
+## Astra's plants
+
+Sent by Claude through Codex on 24 November 2026 with the user's go-ahead. The exact prompt and
+the raw answer are in `plants/astra-raw/`. The session was ephemeral, with user configuration
+off, in an empty folder, with reasoning effort "none" (the runner's default once user
+configuration is off; not chosen). The brief below is what was planned; `prompt.txt` is what was
+sent, and it embeds the three bases instead of attaching files.
+
+Supervisor reading of the three: each is a true statement and weaker than its tag, and the three
+use different kinds of change (a stronger separation axiom, a hypothesis strengthened by one
+missing `closure`, a dropped direction of an equivalence). Difficulty is uneven: G9 is easy,
+because the name still says `iff`; G2 is subtle. Claude's three are a narrowed hypothesis, an
+added hypothesis and a mis-tag. Six plants of mixed difficulty do not support any claim about
+which kind of defect is harder to catch.
 
 ## Deviations from the pre-registration
 
@@ -57,7 +73,9 @@ contaminated for those packets.
 
 One fresh session per packet per model, started in a folder that holds only that packet's
 `packet.md`, with user configuration, memory, chat search and network off. For Codex that is
-`codex exec --ignore-user-config --ephemeral -s read-only -C <folder>`; a smoke test on
-24 November confirmed `-m gpt-6.2-astra` runs, but not with `--ignore-user-config`. Record the
-model ID the runner prints, not the model's own report: in the smoke test the runner printed
-`gpt-6.2-astra` and the model called itself "GPT-6".
+`codex exec -m gpt-6.2-astra --ignore-user-config --ephemeral -s read-only -C <folder>`, which
+the plant run confirmed works. With user configuration off the runner's reasoning effort fell
+from "high" to "none", so set it explicitly (`-c model_reasoning_effort="high"`), match it to
+the effort used for Claude, and record it. Record the model ID the runner prints, not the
+model's own report: in the smoke test the runner printed `gpt-6.2-astra` and the model called
+itself "GPT-6".

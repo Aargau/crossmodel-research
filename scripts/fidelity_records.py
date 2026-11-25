@@ -29,6 +29,10 @@ def main() -> None:
     for n, p in enumerate(sorted(m["packets"], key=lambda p: p["id"])):
         cid = "C%03d" % (first + n)
         status, origin = ROLE_TEXT[p["role"]]
+        planted = os.path.exists(os.path.join(base, "plants", p["id"] + ".json"))
+        if p["role"] == "plant-base-astra" and planted:
+            status = "constructed defect, planted by GPT-6.2 Astra through Codex"
+            origin = "StacksCore statement, altered"
         with open(os.path.join(cr, "claims", cid + ".md"), "w", encoding="utf-8",
                   newline="\n") as f:
             f.write(
@@ -64,7 +68,8 @@ def main() -> None:
         adj = {"unknown": "none; open",
                "control-faithful": f"`adjudications/{p['id']}.md`",
                "plant-base-claude": f"`adjudications/{p['id']}.md`",
-               "plant-base-astra": "pending plant"}[p["role"]]
+               "plant-base-astra": f"`adjudications/{p['id']}.md`" if planted
+               else "pending plant"}[p["role"]]
         rows.append(f"| {p['id']} | {cid} | {p['stratum']} | {p['role']} | {p['tag']} | "
                     f"`{p['decl']}` | {adj} |")
     with open(os.path.join(base, "INDEX.md"), "w", encoding="utf-8", newline="\n") as f:
