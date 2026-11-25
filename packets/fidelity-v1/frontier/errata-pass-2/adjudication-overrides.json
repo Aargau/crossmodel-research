@@ -92,7 +92,8 @@
   "shape": "false",
   "sentence": "The source's definition of a linear series (0CCN) allows d = 0 and r = 0, so (O_X, k) on a curve of genus one is a g^0_0 with equality in the printed inequality, and the equality clause would force genus zero. Adding d > 0 repairs it.",
   "own_checks": [
-   "(on paper: supervisor) for the trivial series r = d = 0, so the inequality is an equality on any curve; a genus-one curve then contradicts the clause"
+   "(read: curves.tex, 0CCN and 0CCS, at a5811b23, by the supervisor) the definition says 'Let d >= 0 and r >= 0' and asks V of dimension r + 1",
+   "(on paper: supervisor) (O_X, k) is then a linear series with r = d = 0, equality holds in r <= d, and on a curve of genus one H^1(X, O_X) is not zero"
   ],
   "note": "First round: Opus stands from a remembered definition, Astra undecided. With 0CCN pasted both said stands; the helper quotes the definition ('Let d >= 0 and r >= 0')."
  },
@@ -102,6 +103,7 @@
   "shape": "false",
   "sentence": "Over the real numbers the conic C = V(T0^2 + T1^2) in the cubic V(T2 (T0^2 + T1^2)) meets every clause of the source's definition of a rational bridge (0E3M), which has no geometric-integrality clause. Over the complex numbers C becomes two lines through one point, so it is not a disjoint union of rational bridges.",
   "own_checks": [
+   "(read: curves.tex, statement of 0E65, at a5811b23, by the supervisor; the definition 0E3M was read by the helper, not by the supervisor)",
    "(on paper: supervisor) T0^2 + T1^2 is irreducible over R and factors over C as (T0 + i T1)(T0 - i T1), two lines meeting at (0:0:1)"
   ],
   "note": "First round: Opus stands from a remembered definition, Astra undecided. With 0E3M pasted both said stands. The helper checked each clause by script (check_0E65.py)."
@@ -128,7 +130,7 @@
  },
  "01YI": {
   "own_checks": [
-   "(on paper: supervisor) on the empty scheme there is no integral closed subscheme, so (2) is vacuous; the property 'false' satisfies (1) and fails for the zero sheaf"
+   "(read: coherent.tex, lemma-property, at a5811b23, by the supervisor; on paper: supervisor) on the empty scheme there is no integral closed subscheme, so (2) is vacuous; the property that never holds satisfies (1); the zero sheaf is coherent and the conclusion fails for it"
   ]
  },
  "0AIV": {
