@@ -1,0 +1,28 @@
+{
+ "053V": {
+  "issue": "Reader B could not decide because the lemma that the remark builds on (tag 053U) was not pasted. It is pasted now. Read with that lemma, does the remark assert what the library says it asserts, and is the same-fibre case a counterexample to it?",
+  "extra_tags": ["053U"]
+ },
+ "0DS4": {
+  "issue": "The two readers agree on the mathematics of an example with infinitely many thickened origins, and disagree on whether the library's documentation claims that the printed statement of 0DS4 is wrong. Decide both things: is the printed statement of 0DS4 false as it stands, and does the library say so about 0DS4 (as opposed to 0DS6)?",
+  "extra_tags": ["0DS6"],
+  "lean_files": ["DimensionSchemeTheoreticImageCounterexample0DS6.lean"]
+ },
+ "0E30": {
+  "issue": "Reader A could not decide because the printed proof and the lemma it applies (tag 0E2N) were not pasted. They are pasted now. Is the printed proof's use of that lemma invalid, as the library says, and is the printed statement itself still true?",
+  "extra_tags": ["0E2N"]
+ },
+ "0G8C": {
+  "issue": "Both readers agree that moving a shift by c past a class of degree q costs the sign (-1)^{qc} under the usual sign rule. Neither could decide whether the source's own conventions make the printed, unsigned formula false. The printed proof, the remark it uses and the source's sign conventions are pasted now. With the source's conventions, is the printed formula false for qc odd?",
+  "extra_tags": ["0G8A"],
+  "extra_regions": [
+   {"chapter": "more-algebra", "from_label": "section-sign-rules", "max_chars": 7000},
+   {"chapter": "cohomology", "from_label": "section-cup-product", "max_chars": 6000},
+   {"chapter": "derham", "from_label": "section-cup-product", "max_chars": 4500}
+  ]
+ },
+ "0GVN": {
+  "issue": "Reader B could not decide because the source's conventions on the size of the site and on what a formal algebraic space is were not pasted. The definition and the source's remark on set theory are pasted now. Under the source's own conventions, is a directed system indexed by a set too large for the site an allowed input to the printed lemma, and is the printed lemma false for it? Or is the size proviso an artifact of working in one fixed site, which the source's conventions avoid?",
+  "extra_tags": ["0AIM", "0AIS"]
+ }
+}
