@@ -37,9 +37,24 @@ Carbon)", "(on paper: isolated Claude; agreed: Astra)".
 
 - A claim with no status is `unrecorded`. Do not guess where it came from.
 - A referee who was shown earlier answers gives `refereed`, not `agreed`.
-- Two readers of the same packet can agree and share the packet's mistake. Say when the
-  parties worked from the same pasted material.
-- A status says how a claim was reached and checked. It does not say the claim is true.
+- Two readers of the same packet can agree and share the packet's mistake. They count as one
+  source for what the packet says. Say when the parties worked from the same pasted material.
+- Say the model family of each party. Agreement between two sessions of the same family is
+  robustness, not independence.
+- Name a party as the run record names it (the runner's meta file), not as the model
+  describes itself. Where the record holds only the model that was requested, say "as
+  requested".
+- Quotes and identifiers (tag numbers, labels, file paths, declaration names) are never
+  `from memory`. They are `read`, with the level actually read: statement only, statement and
+  proof, an excerpt of a docstring.
+- Copying, summarizing or relaying a claim does not raise its status. A model's answer quoted
+  in another file keeps the status it had.
+- `compiled` would cover proof checking only. Whether the Lean statement says what the
+  printed one says, and whether the Lean proof follows the printed argument, are separate
+  obligations.
+- A status is the writer's own report. It is testimony. It says how a claim was reached and
+  checked, not that the claim is true. Nothing in this file makes a claim "verified"; that
+  word is kept for a check made by something outside the writer (section 6).
 
 ## 2. A miss decides nothing, unless the search was exhaustive
 
@@ -78,8 +93,9 @@ live items, not marked, in positions that change from batch to batch:
 - **A plausible false erratum.** A true statement with a made-up claim against it, where
   rejecting the claim needs a specific mathematical error to be found. The reader must name
   the error.
-- **A verified non-claim**, if sorting claims from non-claims is part of the pass. Otherwise a
-  second false erratum.
+- **A known non-claim**, established by reading the library's text and not by earlier model
+  agreement, if sorting claims from non-claims is part of the pass. Otherwise a second false
+  erratum.
 
 Rules:
 
@@ -115,3 +131,51 @@ and `from memory`.
 The two-model pass ran with no controls. That applies to all 66 of its verdicts, the "not a
 claim" and "fails" ones included. What was missing is a test that the readers can tell known
 cases of both kinds apart.
+
+## 6. Fit with the cognitive-workspace protocol
+
+Justin already has provenance rules for his cognitive workspace. This file is meant to be a
+light working subset for this repository, not a second system. What follows is from a
+helper's read-only pass over the workspace on 25 November 2026 (read: workspace entries and
+two task files, by the helper; the supervisor has not read them).
+
+`PRINCIPLES.md` the helper could not find on disk. The supervisor then read it whole from
+`Aargau/formation` on GitHub the same day (blob `92cb6d67`). Nothing in sections 1 to 4
+contradicts it (on paper: supervisor). Three of its lines are taken into section 1: relay
+must not upgrade a claim's status; same-family agreement is robustness; observed, inferred
+and speculative are kept apart. Its rule that research apparatus stays at the research tier
+is why this file lives in this repository and not in any global instruction file.
+
+Review status of this file: Astra reviewed the first draft. The changes made after that
+review, and this section, have not been read by an outside model.
+
+How the terms line up. None is an exact synonym.
+
+| Here | Workspace | Fit |
+| --- | --- | --- |
+| two-part status | `basis_selfreport` with `support_status` | close: the basis there is a tier (OBSERVED, INFERRED, HEURISTIC, SPECULATIVE), not a method; support is `unchecked` or `verified` and is set only from outside |
+| `read`, `computed` | OBSERVED | close: OBSERVED does not split the two |
+| `on paper` | INFERRED | close: do not treat them as the same word |
+| `from memory` | SPECULATIVE, or no custody | close |
+| `unrecorded` | empty self-report, never imputed | same |
+| `agreed` | blind-first exchange | close: the workspace adds a committed answer before exposure and a different model family |
+| `refereed` | cross-model review | close |
+| `compiled` | `proof_checking` | close: one of three obligations, with `statement_correspondence` and `argument_correspondence` |
+| a miss decides nothing | scope-qualified absence | same |
+| controls | planted positive control | close: the hidden placement and the false-claim control are new here |
+| `rerun`, two verdicts | none | no counterpart |
+
+Taken from the workspace into section 1: self-report is testimony; "verified" is reserved;
+identifiers and quotes need a source; a model's name comes from the run record; same-family
+agreement is robustness; compiling does not settle correspondence.
+
+Already done here by other means: the Lean library and the Stacks text are pinned by commit;
+each runner records the model requested and, where the tool gives it, the model reported;
+first-round answers are saved to files before any resolution round sees them.
+
+Left out as too heavy for this work: statistical freezes, sealed confirmation sets, custody
+maps, instrument-identity manifests, per-citation verification records.
+
+Not done: nothing from this repository has been written into the workspace. The smallest
+link would be one keyed entry per finding, holding the repository commit and the status
+string as written, marked as self-report. That is Justin's to decide.
