@@ -25,7 +25,7 @@ table says so.
 | 0DS4 | stands / not a claim | stands, missing hypothesis | stands, missing hypothesis | Read the printed statement: no quasi-compactness. Checked Carbon's explicit example by hand. | **stands** |
 | 0E30 | undecided / stands | stands, proof gap | stands, proof gap | Read the printed proof and 0E2N: the hypothesis applied is absolute Tor amplitude, which fails in the example. Checked the Tor count. | **stands** (the statement is true; the printed proof has a gap) |
 | 0G8C | stands / undecided | stands, false statement | no answer: it thought for 13.5 minutes, reached its limit of 65,536 output tokens, and the quota then refused the rest | Not verified line by line. A structural argument (below) agrees with the claim. | **stands under two models; least certain of the five** |
-| 0GVN | stands / undecided | stands, missing hypothesis | no run (quota) | Read 0AIM and 0AIS: the size condition is in the source's own definition. Checked the counting argument. | **stands** |
+| 0GVN | stands / undecided | stands, missing hypothesis | stands, missing hypothesis (rerun after the quota reset) | Read 0AIM and 0AIS: the size condition is in the source's own definition. Checked the counting argument. | **stands** |
 
 So all five move from open to standing. With 0DZ2, the totals for the 60 claims examined are
 **58 standing, 2 failing (0DMY, 08K6), none open.**
@@ -95,6 +95,13 @@ step: an epimorphism `U → X` keeps the coordinate maps `X → A¹` distinct, a
 maps to `A¹` than there are coordinates. Weight is a judgement call: it is a set-theoretic
 proviso, not a geometric error.
 
+Carbon's reading came later the same morning, after its quota reset (520 seconds, no tools).
+It reached the same verdict with the same example and a more careful version of the counting
+step: it handles the fact that a sheaf surjection only lifts points after an fppf cover. Both
+Carbon and Astra add that the lemma the printed proof ends on, 0GVM (the affine case), falls
+to the same example. 0GVM is among the flagged results not yet read; this is a lead, not a
+finding.
+
 ## What this says about the instrument
 
 - **All five "open" verdicts were made by the packet, not by the mathematics.** In each case
@@ -121,7 +128,6 @@ proviso, not a geometric error.
 - Nothing was compiled in Lean. No mathematician has read any of this.
 - 0G8C rests on two models' reading of sign conventions, one of them conditional. Carbon gave
   no answer on it.
-- 0GVN has no Carbon reading.
 - The first-round answers were shown to the referees. A referee who sees two earlier answers
   that lean one way may lean with them; in four of the five the earlier answers were one
   "stands" and one "cannot decide".

@@ -174,8 +174,9 @@ def main() -> None:
            if not k.upper().startswith(("CLAUDE", "ANTHROPIC_", "CODEX", "OPENAI_"))}
     line = json.dumps({"event": "user", "message": {"content": prompt}}) + "\n"
     started = dt.datetime.now(dt.timezone.utc)
-    # The event stream goes straight to its file, so a long run can be watched from outside
-    # (a file that stops growing after the first two lines is a run that has not started).
+    # The event stream goes straight to its file, so tool steps and answer text can be seen
+    # as they arrive. It does not show thinking: a High run writes its first two lines and
+    # then nothing until the answer, so a quiet file does not mean a stalled run.
     with open(stem + ".stdout.txt", "wb") as f_out, open(stem + ".stderr.txt", "wb") as f_err:
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=f_out, stderr=f_err,
                                 cwd=ws, env=env)

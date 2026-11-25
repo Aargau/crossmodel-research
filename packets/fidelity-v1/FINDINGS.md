@@ -456,7 +456,7 @@ both first-round answers unnamed, and went to Astra and to Gemini 4 Carbon.
 | 0DS4 | stands | stands | printed statement read; explicit example checked by hand | stands (quasi-compactness missing) |
 | 0E30 | stands | stands | printed proof and 0E2N read; Tor count checked | stands (gap in the proof; statement true) |
 | 0G8C | stands | no answer (cut off by quota after 13.5 minutes of thinking) | not verified (a chase through sign conventions) | stands under two models; least certain |
-| 0GVN | stands | no run (quota) | 0AIM and 0AIS read; counting step checked | stands (size condition is the source's own) |
+| 0GVN | stands | stands (rerun after the quota reset) | 0AIM and 0AIS read; counting step checked | stands (size condition is the source's own) |
 
 All five open verdicts had been caused by text missing from the first packets. Totals for the
 60 claims: 58 standing, 2 failing, none open.
