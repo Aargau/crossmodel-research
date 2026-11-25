@@ -1,0 +1,3 @@
+**Different statement.** The missing clause is that \(K(\zeta)/K\) is Galois. Lean states the degree bound for arbitrary \(n\). Taking \(n=p\) and \(L=K(\zeta)\), provided the `IsCyclotomicExtension {p} K L` instance holds, gives \([K(\zeta):K]\mid p-1\) because \(\varphi(p)=p-1\).
+
+A separate Galois theorem could complete the Stacks conclusion. I would classify the displayed theorem as **more general** if its conclusion also asserted `IsGalois K L` and its cyclotomic hypothesis were verified for the Stacks extension.

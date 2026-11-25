@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -28,6 +29,61 @@ CODEX_OFF = ["memories", "shell_tool", "apps", "plugins", "hooks", "skill_search
              "browser_use", "browser_use_external", "computer_use", "image_generation",
              "view_image", "multi_agent", "goals", "sleep_tool"]
 CODEX_CONFIG = ['web_search="disabled"', "project_doc_max_bytes=0", "agents.enabled=false"]
+# Codex reads a global AGENTS.md from its home folder and has no switch to skip it, so the
+# Astra arm runs from a dedicated home that holds a login and nothing else. The user logs in to
+# it once; this script never creates it and never touches credentials.
+CODEX_BLIND_HOME = os.environ.get("FIDELITY_CODEX_HOME") or os.path.join(
+    os.path.expanduser("~"), ".codex-blind")
+CODEX_HOME_FORBIDDEN = ("agents.md", "agents.override.md", "config.toml", "memories", "skills",
+                        "prompts", "rules", "plugins")
+
+
+def blind_home_state() -> tuple[list[str], list[str]]:
+    """(names in the dedicated home, the ones that could reach a reviewer)."""
+    names = sorted(os.listdir(CODEX_BLIND_HOME))
+    bad = [n for n in names if n.lower() in CODEX_HOME_FORBIDDEN or n.lower().endswith(".md")]
+    # Codex unpacks its own bundled skills into skills/.system on first run. That is the
+    # vendor's default, not the user's content; anything else under skills/ is flagged.
+    if "skills" in bad and os.listdir(os.path.join(CODEX_BLIND_HOME, "skills")) == [".system"]:
+        bad.remove("skills")
+    return names, bad
+
+
+BOOKKEEPING = {"_sqlx_migrations", "consolidation_progress", "backfill_state", "thread_sections"}
+
+
+def blind_home_rows() -> dict:
+    """Non-empty tables in the home's state databases, as counts. Contents are never read.
+    A table outside BOOKKEEPING that gains rows means state is carrying over between runs."""
+    out = {}
+    for name in sorted(os.listdir(CODEX_BLIND_HOME)):
+        if not name.endswith(".sqlite"):
+            continue
+        uri = "file:" + os.path.join(CODEX_BLIND_HOME, name).replace("\\", "/") + "?mode=ro"
+        try:
+            con = sqlite3.connect(uri, uri=True, timeout=5)
+            tables = [r[0] for r in con.execute(
+                "select name from sqlite_master where type='table' and name not like 'sqlite_%'")]
+            for t in tables:
+                n = con.execute('select count(*) from "%s"' % t).fetchone()[0]
+                if n and t not in BOOKKEEPING:
+                    out["%s:%s" % (name, t)] = n
+            con.close()
+        except sqlite3.Error as e:
+            out[name] = "unreadable: %s" % e
+    return out
+
+
+def check_blind_home() -> list[str]:
+    """Stops the run before it starts if the dedicated home is missing a login or is not bare."""
+    if not os.path.isfile(os.path.join(CODEX_BLIND_HOME, "auth.json")):
+        sys.exit("Astra arm: %s has no login. Run `codex login` with CODEX_HOME set to it."
+                 % CODEX_BLIND_HOME)
+    names, bad = blind_home_state()
+    if bad:
+        sys.exit("Astra arm: %s holds %s. Remove them before a blind run."
+                 % (CODEX_BLIND_HOME, bad))
+    return names
 
 
 def command(arm: str, iso: str, last: str) -> list[str]:
@@ -118,6 +174,11 @@ def main() -> None:
     # the parent (session ids, a messaging socket, the user's email). Drop them all.
     env = {k: v for k, v in os.environ.items()
            if not k.upper().startswith(("CLAUDE", "ANTHROPIC_"))}
+    home_before = rows_before = None
+    if arm == "astra":
+        home_before = check_blind_home()
+        rows_before = blind_home_rows()
+        env["CODEX_HOME"] = CODEX_BLIND_HOME
     started = dt.datetime.now(dt.timezone.utc)
     limit = 900
     for a in sys.argv[5:]:
@@ -158,6 +219,12 @@ def main() -> None:
         "started_utc": started.isoformat(timespec="seconds"),
         "seconds": round((ended - started).total_seconds(), 1), "exit_code": proc.returncode,
         "timed_out": timed_out, "timeout_seconds": limit,
+        "codex_home": CODEX_BLIND_HOME if arm == "astra" else None,
+        "codex_home_names_before": home_before,
+        "codex_home_state_rows_before": rows_before,
+        "codex_home_state_rows_after": blind_home_rows() if arm == "astra" else None,
+        "codex_home_after": dict(zip(("names", "flagged"), blind_home_state()))
+        if arm == "astra" else None,
         "isolated_folder_left_behind": left, "answer_chars": len(answer or ""),
         "env_vars_removed": sorted(k for k in os.environ if k not in env), **info,
     }

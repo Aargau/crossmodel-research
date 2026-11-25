@@ -10,7 +10,9 @@ persisted, parent-session environment variables removed, effort "high" on both a
 ## Result in one line
 
 The runner works end to end on both arms. The Claude arm is clean apart from the account email.
-**The Astra arm is not blind-ready:** it still loads the user's global `AGENTS.md`.
+The Astra arm at first still loaded the user's global `AGENTS.md`. **That is now closed** with a
+dedicated Codex home; see the last section. Everything between here and that section describes
+the first pass and is kept as it was written.
 
 ## What each arm could see (isolation probe)
 
@@ -89,3 +91,31 @@ a small run.
    it while keeping subscription login.
 3. Decide whether to deepen the definition search and rebuild before any review.
 4. Decide what the unaltered controls are expected to be, given F4 and D1.
+
+## Second pass: dedicated Codex home
+
+The user chose a dedicated Codex home and logged in to it (`~/.codex-blind`). The runner now
+sets `CODEX_HOME` to it for the Astra arm. Before each run it refuses to start if that folder
+lacks a login or holds an instruction file, a config file, or user skills, prompts, rules,
+plugins or memories. It records the folder's file names and the row counts of its state
+databases before and after. It never reads or writes credentials.
+
+- **Probe:** from the dedicated home Astra reported no name, no email, no instruction file and
+  no memory. The only personal trace is the Windows user folder name in the working path. The
+  `exec` host is still offered; web access and agent spawning are still off.
+- **Three reviews re-run** (D1, D2, D3) from the dedicated home: all completed, no tool events,
+  same verdicts as the first pass (different statement, cannot determine, weaker).
+- **No state carried over.** The state databases held no rows outside schema bookkeeping before
+  or after any of the three runs.
+- **What Codex adds to the home by itself:** its bundled skills under `skills/.system`, a model
+  cache, logs and empty state databases. These are the vendor's defaults. The guard allows
+  `skills/.system` and flags anything else under `skills/`.
+
+**Correction to the first pass.** It suggested that Astra's short answers might come from the
+leaked instruction file, which asks for concise prose. They do not. Without the file the three
+answers were 523, 611 and 427 characters, against 417, 694 and 445 with it. The length
+difference between the arms belongs to the models or their runners.
+
+Status after the second pass: both arms are ready for blind runs as far as this dry run can
+show. Items 2 to 4 under "Before the real run" are still open.
+
