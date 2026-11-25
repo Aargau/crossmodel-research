@@ -1,0 +1,23 @@
+ok   q=1: submodule I^q M of Z/2 is 0
+ok   q=1: I^q (x)_Z Z/2 has order 2
+ok   q=1: I^q/I^(q+1) has order 2 (= H^0(Y, O_Y(q)) for n=1)
+ok   q=1: no surjection from I^q M (order 1) onto H^0 (order 2)
+ok   q=2: submodule I^q M of Z/2 is 0
+ok   q=2: I^q (x)_Z Z/2 has order 2
+ok   q=2: I^q/I^(q+1) has order 2 (= H^0(Y, O_Y(q)) for n=1)
+ok   q=2: no surjection from I^q M (order 1) onto H^0 (order 2)
+ok   q=3: submodule I^q M of Z/2 is 0
+ok   q=3: I^q (x)_Z Z/2 has order 2
+ok   q=3: I^q/I^(q+1) has order 2 (= H^0(Y, O_Y(q)) for n=1)
+ok   q=3: no surjection from I^q M (order 1) onto H^0 (order 2)
+ok   q=4: submodule I^q M of Z/2 is 0
+ok   q=4: I^q (x)_Z Z/2 has order 2
+ok   q=4: I^q/I^(q+1) has order 2 (= H^0(Y, O_Y(q)) for n=1)
+ok   q=4: no surjection from I^q M (order 1) onto H^0 (order 2)
+ok   q=5: submodule I^q M of Z/2 is 0
+ok   q=5: I^q (x)_Z Z/2 has order 2
+ok   q=5: I^q/I^(q+1) has order 2 (= H^0(Y, O_Y(q)) for n=1)
+ok   q=5: no surjection from I^q M (order 1) onto H^0 (order 2)
+ok   M = Z/2 is annihilated by I = (2)
+ok   M = F_2 is free over A/I = F_2 (so (A,1,0)-module)  [definitional, see notes]
+ok   sanity: gcd computation

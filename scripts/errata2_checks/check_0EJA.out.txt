@@ -1,0 +1,14 @@
+ok   (a) Q0 cap W = (x1 x4, x1 x5) in K[x1..x6]
+ok   (a) x1 not in Q0 (so Q0 avoids I)
+ok   (b) W in m1 and in n
+ok   (b) V = (x1, x3-1) in n, not in m1 (x3-1 a unit at m1)
+ok   (b) P = (x1,x4,x5) in m1, not in n
+ok   (b) Q0 in m1, not in n; C in m1, not in n
+ok   (c) system weight = 2 + max(c0+c1+c2-b0-b1, c1+c2-b1, c2) = 2 (c0=1, c1=1, b1=2)
+ok   (c) dim closure{P} in Y = ht(m1) - ht(P) = 3 (only m1 contains P)
+ok   (c) delta^Y_Z(P) <= 2 < 3 = dim closure{P}: 0EIY(5)'s conclusion fails without catenary
+ok   (d) saturated chains from W to the closed point of lengths 2 and 5: A''/I not catenary
+ok   (e) Q0 + (x1) = P (so V(p) cap V(I O^) = {m^} in O^_{X,P})
+ok   (e) clause (2) needs depth + delta > 2; got 0 + 2 = 2: fails
+ok   (f) D regular local of dim 3: depth + dim = ht + coht = 3 > 2 at every prime
+ok   (f) a dimension-one point under n only has height 2, cannot contain Q0 (Q0 not in n): x4 is a unit there, x1 = 0 in O_{X,y'}, the condition is vacuous

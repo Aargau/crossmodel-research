@@ -1,0 +1,19 @@
+ok   restriction A_1 -> A_0: surjective ring map, kernel squares to zero
+ok   restriction A_1 -> A_1: surjective ring map, kernel squares to zero
+ok   restriction A_2 -> A_0: surjective ring map, kernel squares to zero
+ok   restriction A_2 -> A_1: surjective ring map, kernel squares to zero
+ok   restriction A_2 -> A_2: surjective ring map, kernel squares to zero
+ok   restriction A_3 -> A_0: surjective ring map, kernel squares to zero
+ok   restriction A_3 -> A_1: surjective ring map, kernel squares to zero
+ok   restriction A_3 -> A_2: surjective ring map, kernel squares to zero
+ok   restriction A_3 -> A_3: surjective ring map, kernel squares to zero
+ok   |Hom(A_0, F_2[t]/t^2)| = 1 = 2^0
+ok   |Hom(A_1, F_2[t]/t^2)| = 2 = 2^1
+ok   |Hom(A_2, F_2[t]/t^2)| = 4 = 2^2
+ok   |Hom(A_3, F_2[t]/t^2)| = 8 = 2^3
+ok   |Hom(A_4, F_2[t]/t^2)| = 16 = 2^4
+ok   k=1: phi_i(s_j) = t iff i == j, so the 1 points s_i are pairwise distinct
+ok   k=2: phi_i(s_j) = t iff i == j, so the 2 points s_i are pairwise distinct
+ok   k=3: phi_i(s_j) = t iff i == j, so the 3 points s_i are pairwise distinct
+ok   k=4: phi_i(s_j) = t iff i == j, so the 4 points s_i are pairwise distinct
+ok   k=5: phi_i(s_j) = t iff i == j, so the 5 points s_i are pairwise distinct

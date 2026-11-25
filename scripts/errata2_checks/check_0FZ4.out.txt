@@ -1,0 +1,15 @@
+ok   a=-2, d=0: gap hypothesis holds (vacuous)
+ok   a=-2: tau<=a K (+) tau>=a K has H^a of dim 2 != 1, printed conclusion fails
+ok   a=-2: corrected form tau<=a+d-1 K (+) tau>=a+d K has the same cohomology as K
+ok   a=0, d=0: gap hypothesis holds (vacuous)
+ok   a=0: tau<=a K (+) tau>=a K has H^a of dim 2 != 1, printed conclusion fails
+ok   a=0: corrected form tau<=a+d-1 K (+) tau>=a+d K has the same cohomology as K
+ok   a=3, d=0: gap hypothesis holds (vacuous)
+ok   a=3: tau<=a K (+) tau>=a K has H^a of dim 2 != 1, printed conclusion fails
+ok   a=3: corrected form tau<=a+d-1 K (+) tau>=a+d K has the same cohomology as K
+ok   d=1, a=0: gap gives tau<=a+d-1 K = tau<=a K on cohomology
+ok   d=1, a=1: gap gives tau<=a+d-1 K = tau<=a K on cohomology
+ok   d=2, a=0: gap gives tau<=a+d-1 K = tau<=a K on cohomology
+ok   d=2, a=1: gap gives tau<=a+d-1 K = tau<=a K on cohomology
+ok   d=3, a=0: gap gives tau<=a+d-1 K = tau<=a K on cohomology
+ok   d=3, a=1: gap gives tau<=a+d-1 K = tau<=a K on cohomology

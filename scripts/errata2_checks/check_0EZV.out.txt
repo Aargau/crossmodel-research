@@ -1,0 +1,12 @@
+ok   e*e' = y^2 - x^2 s^2, which is the node equation modulo s^2 - (1+x)
+ok   power series: s = sqrt(1+x) to order 12 has s^2 = 1 + x + O(x^12)
+ok   power series: s = 1 mod x (unit congruent to 1)
+ok   e + e' = 2y
+ok   phi1: s^2 - (1+x) = 0 under r^2 = 1+x
+ok   phi1: node equation holds at y = x r
+ok   phi2: s^2 - (1+x) = 0 under r^2 = 1+x
+ok   phi2: node equation holds at y = x r
+ok   phi1 and phi2 agree on O_S: both send x -> x, y -> x r (same point of S)
+ok   phi1(e) = 0: phi1 is on the branch
+ok   phi2(e) = 2*r*x != 0 (x, r nonzero in K): phi2 is off the branch
+ok   y -> x r is nonzero in K, so 2y is a unit there (char != 2): (e)+(e') = (1) in O^sh (x) K

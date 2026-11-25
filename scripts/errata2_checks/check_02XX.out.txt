@@ -1,0 +1,9 @@
+ok   every morphism of Z/4 is strongly cartesian over Z/2 (so p is fibred)
+ok   fibre S_* has one object and End = {0,2} = Z/2
+ok   there are 4 choices of pullbacks
+ok   for every choice, every pullback functor f^* is the identity functor of S_*
+ok   composition law and unit law hold on the nose for every choice
+ok   Z/4 has no element of order dividing 2 over the generator of Z/2
+ok   no group isomorphism Z/4 -> Z/2 x Z/2 (count = 0)
+ok   no choice of pullbacks is a split cleavage (consistent with the library's corrected form)
+ALL OK

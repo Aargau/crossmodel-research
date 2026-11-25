@@ -292,6 +292,45 @@ Five claims were open after the two-model pass. Each got a second packet built b
 - **Carbon's quota is a hard limit.** Six long calls used the subscription's allowance for
   four hours. Use it where a third reading changes a decision.
 
+## The second errata pass: controls, a helper step, and a resolution round that misled
+
+25 November 2026, later. Record: `frontier/errata-pass-2/RESULTS.md`. What it showed about
+the instrument:
+
+- **Controls can be run inside the same packets.** Three unmarked controls in each of ten
+  batches (a genuine erratum, a known non-claim, a made-up claim), dealt and shuffled by
+  `scripts/fidelity_errata_plan2.py`, with the key committed before any reader ran. Both
+  readers passed all 30. That is a floor, not a measurement: nothing was missed, so the
+  controls did not discriminate, and every made-up claim was elementary.
+- **A made-up claim against a compiled theorem is a limited control.** It cannot be of the
+  kind that fails in practice (a misread sentence, a convention, with correct Lean on both
+  sides). Readers sometimes noticed the cited Lean theorem could not say what the excerpt
+  claimed. A better control would be a real library note of the failing kind whose answer
+  is settled by a human; there are seven such notes now.
+- **A helper that is not blind, with a script per claim, does different work from a
+  reader.** One Opus subagent per batch read both answers and the pinned sources, named the
+  settling object for every live item and wrote 48 check scripts; the supervisor reran them
+  (`scripts/errata2_checks/run_all.py`). It found the deciding source text in every case
+  where a reader had quoted a convention or a definition from memory. It is one more reading
+  from the same family as one reader, not a third arm.
+- **A resolution round can agree on the wrong answer.** For 0GQ1 both resolution readers
+  called a gap in a proof that says in so many words "see remark below for a direct
+  argument"; the packet builder pastes what a proof cites by `\ref` and had no way to fetch
+  "the remark below". With the remark pasted both reversed. The builder should paste the
+  environment that follows a proof when the proof points forward; not done.
+- **Bugs found in the resolution builder.** A packet section was cut at a "## Tag" that
+  occurs inside a flattened docstring (fixed). The reference pattern skips labels with
+  capital letters (not fixed).
+- **One Astra run made tool calls.** `list_mcp_resources` and `list_mcp_resource_templates`,
+  both returning empty lists, in a 989-second run on the hardest packet. The blind settings
+  do not switch that call off, and `consult_astra.py` records tool steps without rejecting
+  the run. The Gemini runner rejects any run with a tool step; the Astra runners should too.
+- **Helpers can stall.** One helper waited on a permission prompt until it was answered by
+  hand. Later helpers were told to keep each shell call to one plain command and none
+  stalled.
+- **Cost.** Twenty reader runs, thirty resolution runs, ten helper sessions of roughly 200 to
+  260 thousand tokens each. Astra took 2 to 5 minutes a packet, Opus 5 to 9.
+
 ## Still wrong or unknown
 
 - **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known

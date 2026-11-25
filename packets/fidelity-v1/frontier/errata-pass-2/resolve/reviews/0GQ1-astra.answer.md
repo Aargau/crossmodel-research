@@ -1,0 +1,21 @@
+**Q1. The claim.** The documentation says that the proof of **0GQ1 itself** omits the compatibility relating the extension classes from 0GPZ to the lifting obstruction from 08U8. The library proves a conditional criterion: it assumes `hcompat`, which identifies the difference of the two Ext classes with the obstruction, and `e`, which identifies compatible lifts with factorizations of the difference homomorphism.
+
+**Q2. The readers.**
+
+- **Reader A.** `correct` that the alleged fault concerns the proof and that the reader’s original packet omitted that proof. `wrong` that the decision remains open on the fuller evidence. Whether the calculation is routine is distinct from whether the printed deduction supplies it. `correct` that `e` and `hcompat`, together with the obstruction’s vanishing criterion, make the equivalence formal. “It does not construct the source’s first map” is `correct` for the degreewise theorem and `wrong` for the derived theorem, which constructs `pullbackExtClass`. Calling the derived formulation a different statement is `correct` as to generality: its documented setup specializes the printed chain to \(X\xrightarrow f S\xrightarrow t S'\), taking \(\mathcal O_{S'}\) as the extension of \(\mathcal O_S\). The same compatibility is needed in that specialization.
+- **Reader B.** `correct` that the derived version constructs the image of \(\xi\), that `e` and `hcompat` have the stated meanings, and that both are substantive inputs. `correct` that the statement alone, in the original packet, did not show how the printed proof used the compatibility. `wrong` that the omission remains undecidable with item 2 available. The full proofs of 0GPZ and 08U8 and the advertised direct argument in the following remark are still absent, so whether that remark independently supplies a complete proof is `cannot check`.
+- **Both readers.** `correct` on `proof-gap` and `weaker` for the reasons below.
+
+**Q3. The decision.** The sentence at issue begins “The statement of the lemma can be deduced from” 08U8 and ends by invoking a compatibility “whose statement and proof we omit.” Take both base thickenings in 08U8 to be the identity of \(S\), with zero ideals, and take \(\nu=c\). The two square-zero extensions give the required front and back solutions. Clause (1) then gives an obstruction \(o\) such that a compatible lift exists exactly when \(o=0\).
+
+Write \(a(\xi)\) and \(b(\zeta)\) for the images under the two maps displayed in the proof. The remaining step is
+\[
+o=0\quad\Longleftrightarrow\quad a(\xi)-b(\zeta)=0.
+\]
+All three classes lie in the stated Ext group. That fact alone gives neither implication. The statement of 0GPZ classifies each extension, and the statement of 08U8 characterizes the vanishing of \(o\). Neither identifies \(o\) with the difference. The identity assumed in `hcompat` supplies both implications at once.
+
+One can see the mathematical content directly on \(Y\). Push out the extension \(g^{-1}\mathcal O_{X'}\) along \(g^{-1}\mathcal F\to\mathcal G\), and pull back the extension \(\mathcal O_{Y'}\) along \(g^{-1}\mathcal O_X\to\mathcal O_Y\). Both now extend \(g^{-1}\mathcal O_X\) by \(\mathcal G\). A compatible lift induces a map between these extensions fixing kernel and quotient, hence an isomorphism. Conversely, such an isomorphism gives a lift by composition. To read this test as the printed Ext equality requires showing that these operations on extensions realize the displayed maps on classes. This is precisely where compatibility matters.
+
+**Q4. The correction.** `weaker`. The source intends the criterion for every pair of extensions in the statement. Its proof owes a comparison for those extensions. Taking that comparison as a hypothesis proves the deduction conditional on the missing step. Even the derived version, which constructs the image of \(\xi\), retains `hcompat` and `e` as inputs.
+
+0GQ1 | stands | proof-gap | weaker | The printed deduction explicitly omits the comparison linking the obstruction to the difference of extension classes, and the library assumes that comparison.

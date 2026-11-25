@@ -477,6 +477,90 @@ Two things found on the way:
   definition (0AIM, with remark 0AIS) carries a size condition, and the printed lemma does not
   check it.
 
+## H. The second pass on the claimed errata, with controls (25 November 2026)
+
+Full record: `frontier/errata-pass-2/RESULTS.md`. Written by the supervisor session that ran
+it. This section is new; the sections above are as they were, so where they say that about
+106 flagged tags are unread, read this section instead.
+
+**What it covered.** The 105 flagged tags no pass had read: 75 from the wider wording of the
+docstring scan and 30 found only in attribute comments (computed:
+`scripts/fidelity_errata_unread.py`). Three of them (0DHL, 0DHM, 0DHP) already had a full
+review and were used as controls. One claim was found on the way and added (053I, made in a
+docstring filed under 0BBJ, about a tag no declaration carries). So 103 live items.
+
+**The instrument.** Ten packets of the first pass's shape, each with three unmarked controls:
+a genuine erratum from `frontier/ERRATA-LIST.md` at level A or B, a known non-claim confirmed
+by reading the library's text, and a made-up claim against a tag the library formalizes as
+printed. Two blind readers at extra-high effort: the isolated Claude arm on `claude-opus-5-5`
+(the first pass used `claude-mythos-5-2`, so the passes differ in instrument) and Astra. Then
+a resolution round for thirteen items, a helper session per batch that checked the
+mathematics with scripts where it could, and adjudication by the supervisor.
+
+**Controls.** Both readers passed all 30: ten genuine errata stood, ten non-claims were
+called non-claims, and ten made-up claims were rejected with the planted flaw named. This
+shows the readers do not agree with whatever the documentation says and do not attack
+everything. It does not show where their limit is, since nothing was missed; the made-up
+claims were all elementary, and none was of the kind that fails in practice (a misread
+sentence, a convention). The first pass's 66 verdicts still have no controls behind them.
+
+**Verdicts on the 103.**
+
+| Verdict | Count | |
+| --- | --- | --- |
+| The claim stands | 72 | 62 false statements or missing hypotheses, 2 gaps in a printed proof with the statement true (07FH, 0CNZ), 8 misprints |
+| The claim fails | 5 | 05ZT, 07SR, 081V, 0FIF, 0GKK |
+| Not a claim against the tag | 26 | the remark concerns a neighbour, or records an omission the source itself declares |
+| Open | 0 | |
+
+Status of the 72: (on paper: Opus reader; agreed: Astra, separately, from the same packet;
+refereed: helper) for 66, and (refereed) only for the six that needed a resolution round.
+48 have at least one piece (computed: `scripts/errata2_checks/check_<TAG>.py`, by the helper;
+rerun: supervisor). The supervisor worked the mathematics for five and otherwise read the
+record. Thirteen are marked less certain. About a dozen are degenerate edge cases (the empty
+scheme, the zero module, dimension zero, `d = 0`).
+
+**The five that fail.** In each the library's theorem is true; what fails is the note saying
+the Stacks text is wrong.
+
+- 05ZT, 07SR, 081V: a size bound presented as a correction. The Conventions section of each
+  chapter says "all rings $A$ considered have the property that $\Spec(A)$ is (isomorphic) to
+  an object of this big site" (read: the three chapters at `a5811b23`, by the supervisor),
+  which excludes each counterexample. The 08K6 pattern, now four times. For 07SR and 081V the
+  library's own text half concedes it.
+- 0FIF: the printed `γ(ch(α))` is called ill-typed; the printed proof spells it out as
+  `γ` of `ch(α) ∩ [X]` with rational coefficients (read: by the supervisor).
+- 0GKK: a sign is said to be wrong in a statement that only asserts a distinguished triangle
+  exists and names no maps (read: by the supervisor).
+
+With 0DMY and 08K6 that is seven failed claims out of 138 examined, of two kinds only: a size
+convention (4) and a reading (3).
+
+**The hardest item.** 0EJA, a lemma on algebraization: the library says the "if" direction is
+false without a catenary hypothesis and gives a pinched non-catenary ring. Both readers were
+undecided twice for want of text; with the construction pasted both said it stands, and the
+helper checked the ideal arithmetic by script. The supervisor read that the printed proof
+uses 0EIY(5), which is stated for catenary rings, and did not work the counterexample. It
+stands on the record and is the first candidate for a full review.
+
+**What this adds about the instrument.**
+
+- All eight open items were again caused by text the packet lacked.
+- A resolution round can agree on a wrong verdict. For 0GQ1 both resolution readers said
+  "stands, proof gap" from a packet that lacked the remark the printed proof points to; with
+  the remark pasted both said it is not a claim.
+- A quarter of the flagged tags are not claims (26 of 102; 20 of 66 in the first pass).
+- The helper step found things neither reader could: the deciding definitions and
+  conventions, and that one "typo" (0EH0) is a missing hypothesis.
+
+**Questions left for Justin** (framed in RESULTS.md): whether "ideal sheaf" in 0AIV and 0AIW
+means any sheaf of ideals, on which those two verdicts turn; whether the three size items
+are failed claims or not claims at all; whether to tell Axiom about the five; how to weigh
+the edge cases; and a full review of 0EJA before any outward use.
+
+**Totals.** 131 claims stand and 7 do not (`frontier/ERRATA-LIST.md`, regenerated). Nothing
+was compiled, no mathematician has read it, and nothing was sent to anyone.
+
 ## The screen that found section A, and how it did
 
 `scripts/fidelity_twins.py` pairs theorems that claim the same whole tag, have the same

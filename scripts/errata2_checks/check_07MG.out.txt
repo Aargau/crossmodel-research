@@ -1,0 +1,21 @@
+ok   p=2: no additive map F_p -> Z/4 sends 1 to 1 (allowed images [0, 2]...)
+ok   p=2: p^2 Z_(p) stable under gamma_n, n=1..200
+ok   p=2: standard PD structure on pZ_(p) exists (n - v_p(n!) >= 1, n=1..200)
+ok   p=2: p^2 = 0 in Z/4
+ok   p=3: no additive map F_p -> Z/9 sends 1 to 1 (allowed images [0, 3, 6]...)
+ok   p=3: p^2 Z_(p) stable under gamma_n, n=1..200
+ok   p=3: standard PD structure on pZ_(p) exists (n - v_p(n!) >= 1, n=1..200)
+ok   p=3: p^2 = 0 in Z/9
+ok   p=5: no additive map F_p -> Z/25 sends 1 to 1 (allowed images [0, 5, 10, 15]...)
+ok   p=5: p^2 Z_(p) stable under gamma_n, n=1..200
+ok   p=5: standard PD structure on pZ_(p) exists (n - v_p(n!) >= 1, n=1..200)
+ok   p=5: p^2 = 0 in Z/25
+ok   p=7: no additive map F_p -> Z/49 sends 1 to 1 (allowed images [0, 7, 14, 21]...)
+ok   p=7: p^2 Z_(p) stable under gamma_n, n=1..200
+ok   p=7: standard PD structure on pZ_(p) exists (n - v_p(n!) >= 1, n=1..200)
+ok   p=7: p^2 = 0 in Z/49
+ok   p=11: no additive map F_p -> Z/121 sends 1 to 1 (allowed images [0, 11, 22, 33]...)
+ok   p=11: p^2 Z_(p) stable under gamma_n, n=1..200
+ok   p=11: standard PD structure on pZ_(p) exists (n - v_p(n!) >= 1, n=1..200)
+ok   p=11: p^2 = 0 in Z/121
+ALL OK
