@@ -1,51 +1,83 @@
-"""Leads of a worse kind than a mislabelled twin: a declaration that claims a whole tag, whose
-docstring says a result is carried or taken as an input, and which is the ONLY whole-tag carrier
-of that tag (no Mathlib registration either). If the docstring is right, the tag is listed as
-formalized while only a conditional form exists.
+"""Leads of a worse kind than a mislabelled twin: a theorem that claims a whole tag, whose
+docstring says something is carried, taken as an input, restricted or a placeholder, and which
+is the ONLY whole-tag carrier of that tag (no Mathlib registration either). If the docstring is
+right, the tag is listed as formalized while only a conditional or stand-in form carries it.
 
-Usage: python fidelity_sole.py <screen.jsonl> <index-dir> [signal ...]
+Usage: python fidelity_sole.py <screen.jsonl> <index-dir> <out.jsonl> [signal ...]
 
-<screen.jsonl> is the output of fidelity_screen.py. A lead is a line to read: most hits are
-phrase noise. First confirmed case: tag 08CK (see FINDINGS.md, section E).
+<screen.jsonl> is the output of fidelity_screen.py. Signals default to carried, input, admits
+and placeholder. A lead is a line to read: most hits are phrase noise. Leads whose matched
+sentence denies the thing ("nothing is carried", "is not needed as a hypothesis") are marked
+`denied` and listed last; they are not dropped, because a denial can be stale.
+
+First confirmed case: tag 08CK (FINDINGS.md, section E).
 """
 import collections
 import json
 import os
+import re
 import sys
 
-screen, idx = sys.argv[1], sys.argv[2]
-signals = set(sys.argv[3:]) or {"carried", "input"}
-whole = collections.defaultdict(list)   # tag -> whole-tag carriers
-parts = collections.Counter()
-for line in open(os.path.join(idx, "tags.jsonl"), encoding="utf-8"):
-    r = json.loads(line)
-    if r["part"]:
-        parts[r["tag"]] += 1
-    else:
-        whole[r["tag"]].append(r)
-added = collections.Counter()
-for line in open(os.path.join(idx, "added.jsonl"), encoding="utf-8"):
-    added[json.loads(line)["tag"]] += 1
+DENIED = re.compile(
+    r"\b(?:nothing|no hypothesis|no (?:extra |additional |further )?(?:assumption|hypothes[ie]s))"
+    r"[^.]{0,80}\b(?:carried|assumed|taken|needed|supplied)"
+    r"|\bnot (?:needed|assumed|required|used|taken|supplied)\b|\bis not asked\b"
+    r"|does not (?:use|consume|need)|carried (?:out|along|across|back|into|to one another)"
+    r"|rather than (?:assumed|taken|supplied)|discharged|unconditional", re.I)
 
-leads, seen_rows = [], 0
-for line in open(screen, encoding="utf-8"):
-    r = json.loads(line)
-    if not r["claims_whole_tag"] or not (signals & set(r["hits"])):
-        continue
-    if not r["path"].startswith("StacksFrontier/"):
-        continue
-    seen_rows += 1
-    for tag in r["tags"]:
-        if len(whole[tag]) == 1 and whole[tag][0]["path"] == r["path"] and not added[tag]:
-            leads.append((tag, r))
-print("whole-tag Frontier declarations with signal %s: %d" % (sorted(signals), seen_rows))
-print("of those, the only whole-tag carrier of their tag, no Mathlib registration: %d"
-      % len(leads))
-for tag, r in sorted(leads, key=lambda x: x[0]):
-    print("=" * 100)
-    print(tag, "|", r["kind"], r["name"], "| part-carriers of this tag:", parts[tag])
-    print("  ", r["path"])
-    print("   hits:", {k: v for k, v in r["hits"].items() if k in signals})
-    print("   unused hyps:", r["unused_hyps"])
-    for c in r["context"][:2]:
-        print("   ", c[:520])
+
+def main() -> None:
+    screen, idx, out = sys.argv[1:4]
+    signals = set(sys.argv[4:]) or {"carried", "input", "admits", "placeholder"}
+    whole = collections.defaultdict(list)   # tag -> whole-tag carriers
+    parts = collections.Counter()
+    for line in open(os.path.join(idx, "tags.jsonl"), encoding="utf-8"):
+        r = json.loads(line)
+        if r["part"]:
+            parts[r["tag"]] += 1
+        else:
+            whole[r["tag"]].append(r)
+    added = collections.Counter()
+    for line in open(os.path.join(idx, "added.jsonl"), encoding="utf-8"):
+        added[json.loads(line)["tag"]] += 1
+
+    leads, seen = [], 0
+    for line in open(screen, encoding="utf-8"):
+        r = json.loads(line)
+        hit = signals & set(r["hits"])
+        if not hit or r["kind"] not in ("theorem", "lemma"):
+            continue
+        if not r["path"].startswith("StacksFrontier/"):
+            continue
+        short = r["name"].split(".")[-1]
+        counted = False
+        for tag in r["tags"]:
+            w = whole[tag]
+            # this declaration must itself be the one whole-tag carrier of this tag
+            if len(w) != 1 or w[0]["path"] != r["path"] or added[tag] \
+                    or w[0]["name"].split(".")[-1] != short:
+                continue
+            if not counted:
+                seen += 1
+                counted = True
+            ctx = [c for c in r["context"] if c[1:c.find("]")] in hit]
+            denied = bool(ctx) and all(DENIED.search(c) for c in ctx)
+            leads.append({"tag": tag, "name": w[0]["name"], "path": r["path"],
+                          "signals": sorted(hit), "phrases": {k: r["hits"][k] for k in hit},
+                          "part_carriers": parts[tag], "unused_hyps": r["unused_hyps"],
+                          "denied": denied, "context": ctx[:3]})
+    leads.sort(key=lambda x: (x["denied"], x["tag"]))
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        for r in leads:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    live = [r for r in leads if not r["denied"]]
+    print("Frontier theorems that are the only whole-tag carrier of a tag, with a signal in",
+          sorted(signals), ":", seen, "declarations,", len(leads), "tag leads")
+    print("matched sentence denies the thing:", len(leads) - len(live), "| left to read:",
+          len(live))
+    by = collections.Counter(s for r in live for s in r["signals"])
+    print("left to read, by signal:", dict(by))
+
+
+if __name__ == "__main__":
+    main()

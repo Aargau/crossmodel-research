@@ -124,6 +124,79 @@ their tag. The supervisor read the 55 context lines and opened two in the source
 noise from the phrase match ("nothing is carried", "carried into itself"). Not put to the blind
 reviewers.
 
+The full run, later the same day, with all four docstring signals and whole-tag status taken
+per tag from the index: 198 Frontier theorems are the only whole-tag carrier of their tag and
+have a signal; 26 were set aside because the matched sentence denies the thing; the supervisor
+read the other 173 as context lines (`work/sole-view.txt` in the session folder) and opened
+eight in the source or the Stacks text.
+
+| Tag | Why it was opened | What it is |
+| --- | --- | --- |
+| 08CK | "introduced here as hypotheses" | Confirmed, as above |
+| 0EC2 | four binders named `_h…`, including the Leibniz rule | Not a defect. The proof uses them; the underscore is only a name |
+| 0AVH | four `_h…` names | Not a defect. They are witnesses bound by `∃`, not hypotheses |
+| 02Y8 | "the converse is not proved here" | Not a defect. The tag has no converse |
+| 0H9F | "provided the two terms … are carried isomorphically" | Not a defect on the hypothesis: it is the tag's own. The conclusion was not compared |
+| 0FZM | "the existential … is taken as an explicit hypothesis" | Not a defect. The tag's hypothesis is that existential |
+| 01GM | three unused finiteness hypotheses | More general than the tag |
+| 0E8S | "the side condition … is the gap in the source's proof" | A deliberate departure from the printed text. See section F |
+
+So the search found one tag whose only whole-tag statement is a stand-in (08CK) and no tag
+whose only statement silently assumes what it should prove. Astra's attack on 08CK is recorded
+in section F's table and in `frontier/review-astra/`. Limits: the filter sees only theorems
+with a docstring, only the four phrase families, and only tags with exactly one whole-tag
+carrier.
+
+## F. Where the library says the Stacks Project itself is wrong
+
+Found while reading the sole-carrier leads. `scripts/fidelity_errata.py` scans the docstring of
+every tagged declaration, and the module docstring of every file that carries a tag, for a
+claim that the source is wrong.
+
+- 762 phrase hits in 531 files. Counting only the explicit words, about 80 tags have "erratum",
+  "gap in the source" or "counterexample to …" attached (a few of these say that no erratum is
+  needed), and 17 more have a typo or misprint only. The 399 hits of the looser kinds ("false
+  as stated", "cannot be dropped") were not read.
+- The documentation cites an `errata.md` with dated batches, the latest seen being 6 November
+  2026, and calls some entries "approved". No such file is in the repository at the pinned
+  commit, and the README and contributing guide do not mention one.
+- In every such case the library's statement of the tag departs from the printed text on
+  purpose, and usually names a counterexample it says is machine-checked.
+
+Each claim is one of two things. If it is right, it is an erratum for the Stacks Project, and
+the discovery is the library authors', not ours. If it is wrong, the library changed a theorem
+and blamed the source, and its statement of that tag is a misformalization.
+
+Fourteen were checked, chosen because the counterexample can be judged from the text. The
+supervisor read each against the Stacks text at the pinned text commit (16 April 2026). Astra
+was then asked to defeat each claim, without being told the supervisor's reading; its column
+is filled in below once its answer is checked.
+
+| Tag | What the library says is wrong | Supervisor's reading |
+| --- | --- | --- |
+| 0DHN (with 0DHL, 0DHM) | Cohomological descent for a proper hypercovering is printed for all of `D⁺(X_étale)`; it holds only for complexes with torsion cohomology sheaves | Stands, and it is substantive. Observed in the text: the proof of 0DHL cites 0DGU for every `K`, and 0DGU is stated only for torsion cohomology sheaves. The counterexample (a normal surface with a cusp, resolved by a cycle of rational curves, `ℚ` coefficients) is standard mathematics; the supervisor did not work it line by line |
+| 0EZK | `f` submersive is not enough; it must be universally submersive | Stands: a false statement. The characteristic-2 counterexample was checked by hand (the node, the line minus a point, the double cover `z² + z + t² + t`) |
+| 09RK | The conclusion that `j` is a regular immersion is false | Stands: a false statement. Counterexample checked by hand (`Spec k ⊔ Spec k[ε]`) |
+| 0935 (1) | Sections over a quasi-compact object do not commute with arbitrary coproducts of sheaves of sets | Stands: false for any quasi-compact object that splits in two |
+| 05UY | `p_*` does not commute with coequalizers | Stands: checked by hand on a presheaf topos, where `p_*E` is `U ↦ E^{u(U)}` |
+| 0E8S | On a scheme with exactly one closed point both conditions can hold while `V` generates nothing | Stands: an edge case. `X = Spec k`, `V = 0` |
+| 0C5H, 0BIC | False without quasi-compactness: infinitely many planes need infinitely many blowups | Stands as printed; neither statement says Noetherian or quasi-compact |
+| 0CXX | Fails for the zero abelian variety | Stands: an edge case |
+| 0DS6 | "Exactly one of" fails when both dimensions are infinite | Stands: an edge case |
+| 0AEU | The hypothesis that `Z → X` is of finite presentation is missing | Plausible: the section's own opening says the result fails without a finitely generated ideal. Counterexample not checked |
+| 0B9A | False at `d = 1` without separatedness | Plausible. Not fully checked |
+| 0EFI, 0GEJ | A sign condition on `s`, `d`; an index `a + r` printed as `a + 1` | Not checked by the supervisor |
+
+Is the Stacks Project aware? On 24 November the public pages for 0DHL, 0DHN, 0EZK and 09RK were
+fetched: all four still show the statement as printed, and each has no comments. Not checked:
+the Stacks Project's issue tracker, its recent commits, and whatever "approved" refers to.
+
+What this changes. This is the first place in the whole effort where a wrong statement turns
+up, and it is in the textbook, found by the library's authors. For our own question it gives a
+sharper target than labels: every claimed erratum is a point where the library's theorem is
+not the printed one, so each is worth an independent check, and a claim that fails is a real
+misformalization. None of the fourteen has failed under the supervisor's reading.
+
 ## The screen that found section A, and how it did
 
 `scripts/fidelity_twins.py` pairs theorems that claim the same whole tag, have the same
