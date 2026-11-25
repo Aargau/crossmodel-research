@@ -2,8 +2,9 @@
 
 Usage: python fidelity_resolve_run.py <arm> <prompts-dir> <reviews-dir> <workers> [<tag> ...]
 
-<arm> is `astra` (consult_astra.py, extra-high effort) or `carbon` (consult_gemini.py,
-gemini-4-carbon-high). Prompts are <prompts-dir>/<TAG>-resolve-prompt.md; output goes to
+<arm> is `astra` (consult_astra.py, extra-high effort), `carbon` (consult_gemini.py,
+gemini-4-carbon-high) or `opus` (fidelity_review.py: the isolated Claude arm on
+claude-opus-5-5 at extra-high effort; its files are named <TAG>-opus-claude.*). Prompts are <prompts-dir>/<TAG>-resolve-prompt.md; output goes to
 <reviews-dir>/<TAG>-<arm>.*. With no tags, every prompt in the folder is run. A run that its
 runner rejects is reported as FAILED and is not retried here.
 """
@@ -28,6 +29,10 @@ def one(arm: str, tag: str, prompts: str, reviews: str) -> str:
     elif arm == "carbon":
         cmd = [sys.executable, "-I", "-X", "utf8", os.path.join(HERE, "consult_gemini.py"),
                prompt, reviews, label, "--model=gemini-4-carbon-high", "--timeout=2400"]
+    elif arm == "opus":
+        cmd = [sys.executable, "-I", "-X", "utf8", os.path.join(HERE, "fidelity_review.py"),
+               "claude", prompt, reviews, label, "--effort=xhigh", "--timeout=2400",
+               "--model=claude-opus-5-5"]
     else:
         sys.exit("unknown arm: " + arm)
     proc = subprocess.run(cmd, capture_output=True)

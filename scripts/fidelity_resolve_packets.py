@@ -1,7 +1,10 @@
 """Build a resolution packet for each claimed erratum that two readers left open.
 
 Usage: python fidelity_resolve_packets.py <lean-repo> <text-repo> <errata-pass-dir>
-           <config.json> <out-dir>
+           <config.json> <out-dir> [--two-verdicts]
+
+--two-verdicts (second errata pass): the closing line carries a separate verdict on the
+library's correction, as CONVENTIONS.md section 4 asks.
 
 A first-round packet gave each reader the printed statement, the section opening and cut
 excerpts of the library's documentation. Where the readers disagreed or one could not decide,
@@ -57,6 +60,35 @@ KIND is one of: `false-statement`, `missing-hypothesis`, `edge-case`, `parameter
 `proof-gap` (the statement is true but the printed proof has a hole), `typo`, `reading` (the
 dispute is about how to read the sentence), `other`.
 """
+
+
+CORRECTIONS = """
+CORRECTION is a separate verdict on what the library proves instead, whatever the first
+verdict was: `natural` (the right repair, or simply what the source means), `weaker` (true but
+gives up more than the fault requires), `wrong` (itself false, or does not repair the fault),
+`unclear` (the documentation does not say enough), `none` (no corrected statement is involved).
+"""
+TAG_LINE = re.compile(r"^[\s|`*>-]*(0[0-9A-Z]{3})[`*\s]*\|")
+REASON_LINE = re.compile(r"^[\s>#*-]*\**(0[0-9A-Z]{3})\**[.:)\s]")
+
+
+def reader_answer(path: str, tag: str) -> str:
+    """The header line and the paragraph of reasons a reader gave for one tag."""
+    head, reasons, current = None, [], None
+    for ln in open(path, encoding="utf-8").read().split("\n"):
+        m = TAG_LINE.match(ln)
+        if m:
+            current = None
+            if m.group(1) == tag and head is None:
+                head = ln.rstrip()
+            continue
+        r = REASON_LINE.match(ln)
+        if r:
+            current = r.group(1)
+        if current == tag and ln.strip():
+            reasons.append(ln.rstrip())
+    assert head, (tag, path, "no header line")
+    return head + "\n\n" + "\n".join(reasons) + "\n"
 
 
 def env_and_proof(text_repo: str, label: str) -> tuple[str, str, str | None] | None:
@@ -116,7 +148,8 @@ def lean_docs(lean_repo: str, tree: list[str], names: list[str], tag: str) -> li
 
 def main() -> None:
     lean_repo, text_repo, pass_dir, config_path, out_dir = sys.argv[1:6]
-    config = json.load(open(config_path, encoding="utf-8"))
+    two = "--two-verdicts" in sys.argv[6:]
+    config =json.load(open(config_path, encoding="utf-8"))
     tags = fl.load_tags(text_repo)
     label_to_tag = {v: k for k, v in tags.items()}
     tree = [p for p in fl.git_tree(lean_repo, fl.LEAN_COMMIT) if p.endswith(".lean")]
@@ -129,8 +162,9 @@ def main() -> None:
         row = rows[tag]
         pk = row["packet"]
         packet = open(os.path.join(pass_dir, "packets", pk, "packet.md"), encoding="utf-8").read()
-        start = packet.index("## Tag %s " % tag)
-        nxt = packet.find("## Tag ", start + 5)
+        # a flattened docstring can itself contain "## Tag "; a section starts a line
+        start = packet.index("\n## Tag %s " % tag) + 1
+        nxt = packet.find("\n## Tag ", start + 5)
         section = packet[start:nxt if nxt > 0 else len(packet)].rstrip() + "\n"
         quoted_files = sorted(set(re.findall(r"from (\S+\.lean),", section)))
 
@@ -186,12 +220,8 @@ def main() -> None:
         docs = lean_docs(lean_repo, tree, quoted_files + cfg.get("lean_files", []), tag)
 
         def answer(arm: str) -> str:
-            lines = open(os.path.join(pass_dir, "reviews", "%s-%s.answer.md" % (pk, arm)),
-                         encoding="utf-8").read().split("\n")
-            keep = [ln.rstrip() for ln in lines
-                    if ln.startswith(tag + " |") or ln.startswith("**%s.**" % tag)]
-            assert len(keep) == 2, (tag, arm, keep)
-            return "\n\n".join(keep) + "\n"
+            return reader_answer(
+                os.path.join(pass_dir, "reviews", "%s-%s.answer.md" % (pk, arm)), tag)
 
         parts = ["# Two readers left a claimed error in the Stacks Project open: decide it\n\n",
                  COMMON, """
@@ -230,9 +260,11 @@ theorem than the source intended?
 
 **Verdict.** End with one line, exactly in this form:
 
-    %(tag)s | VERDICT | KIND | one sentence
+    %(tag)s | %(fields)s | one sentence
 
-""" % {"tag": tag, "issue": cfg["issue"]}, VERDICTS, """
+""" % {"tag": tag, "issue": cfg["issue"],
+       "fields": "VERDICT | KIND | CORRECTION" if two else "VERDICT | KIND"},
+                 VERDICTS, CORRECTIONS if two else "", """
 Keep the whole answer under about 900 words. Say what you could not check. Do not fill a gap
 from memory without saying so. Do not forecast and do not propose procedure.
 
