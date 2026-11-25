@@ -1,6 +1,7 @@
 """Run one blind review: one prompt, one model, one fresh isolated session.
 
 Usage: python fidelity_review.py <arm> <prompt-file> <out-dir> <label> [--raw-prompt]
+           [--effort=low|medium|high|...] [--timeout=<seconds>]
 
 <arm> is `claude` or `astra`. The prompt file is normally a packet.md; a one-line frame is put
 in front of it. With --raw-prompt the file is sent as it is (used for the isolation probe).
@@ -160,8 +161,12 @@ def digest(arm: str, stdout: str) -> dict:
 
 
 def main() -> None:
+    global EFFORT
     arm, prompt_file, out_dir, label = sys.argv[1:5]
     raw_prompt = "--raw-prompt" in sys.argv[5:]
+    for a in sys.argv[5:]:
+        if a.startswith("--effort="):  # a rung of the effort ladder; the default is high
+            EFFORT = a.split("=", 1)[1]
     text = open(prompt_file, encoding="utf-8").read()
     prompt = text if raw_prompt else FRAME + text
     out_dir = os.path.abspath(out_dir)  # the runner's working folder is elsewhere

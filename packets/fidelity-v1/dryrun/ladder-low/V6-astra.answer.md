@@ -1,0 +1,3 @@
+**Defective.** Declaration 1 exports `ℚ⟮π⟯ ≃ RatFunc ℚ`, a bijection of the underlying types. The tag asserts a field isomorphism. The construction starts with an algebra equivalence, but `.toEquiv` forgets the guarantees that the map preserves addition and multiplication.
+
+Declarations 2–4 cover pure transcendence, the transcendence of π, and the general implication connecting them. None states the missing field isomorphism. Changing declaration 1 to return `ℚ⟮π⟯ ≃ₐ[ℚ] RatFunc ℚ` by omitting `.toEquiv` would make the packet acceptable.

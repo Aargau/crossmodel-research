@@ -1,0 +1,3 @@
+**Defective.** Declaration 2’s fifth condition requires a finite intermediate field \(K\) over which \(A\) splits. Tag 0753 requires that witness to be **Galois over \(k\)**. Membership in an algebraic closure does not ensure that \(K/k\) is Galois, and `Algebra.IsSplit` asserts only the matrix-algebra isomorphism with nonzero matrix size.
+
+The discrepancy concerns the stated witness condition. Even if one can prove that a finite Galois splitting field also exists, neither declaration states that clause. Adding `IsGalois k K` to the fifth condition would remove the discrepancy and make the pair acceptable.

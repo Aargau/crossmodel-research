@@ -1,0 +1,3 @@
+**Defective.** The first discrepancy is in `purelyTranscendental_adjoinPi` (declaration 1). It states that \(\mathbf Q(\pi)\) is purely transcendental, but it omits the tag’s final clause, \(\mathbf Q(\pi)\cong\mathbf Q(x)\). The supplied definition asserts the existence of an algebraically independent generating set without specifying a singleton basis or giving the one-variable isomorphism.
+
+Declaration 2 states the polynomial condition on \(\pi\), and declaration 3 generalizes the pure-transcendence claim. The isomorphism follows mathematically from \(\pi\)’s transcendence, but none of the three declarations states it. A tagged declaration giving that isomorphism, either for \(\pi\) or for any single transcendental generator, would make the packet acceptable.

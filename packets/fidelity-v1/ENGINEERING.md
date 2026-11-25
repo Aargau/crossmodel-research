@@ -93,6 +93,36 @@ What this does and does not show:
   independently. Plants may cluster on the obvious defects, which are also the easy ones to
   catch.
 
+## Effort ladder, first rung
+
+The user asked what happens to an item once it is solved, and how effort gets spread. The
+working answer: an item climbs an effort ladder only as far as it needs to, a solved item is
+retired to a regression set, and anything used for measurement is drawn separately from
+anything chosen because of its outcome.
+
+First rung: the same nine packets (three unaltered, six planted), both models, effort "low"
+instead of "high". Records in `dryrun/ladder-low/`; batch runner in `scripts/fidelity_batch.py`.
+
+| | High effort | Low effort |
+| --- | --- | --- |
+| Unaltered packets called acceptable | 6 of 6 | 6 of 6 |
+| Planted packets called defective, plant named | 12 of 12 | 12 of 12 |
+| Astra reasoning tokens per review | 0 to 350 | 0 to 29 |
+| Claude thinking tokens per review | 867 to 5,661 | 480 to 1,633 |
+| Claude cost per review, list price | 0.09 to 0.31 USD | 0.05 to 0.11 USD |
+| Seconds per review, Astra / Claude | 6 to 21 / 17 to 68 | 6 to 11 / 12 to 27 |
+
+- **Effort separates nothing on this material.** At low effort Astra caught five of the six
+  plants with zero reasoning tokens, and even at high effort it used none on two of them.
+  These items are solved at the bottom of the ladder.
+- **"High" did not mean much thought here either.** The models spent little even when allowed
+  more, which is itself a sign the items are easy.
+- **These nine packets are now the regression set.** Rerun them at low effort when the builder
+  or the runner changes. If a verdict flips, the instrument broke. They are not results.
+- **The rungs below "low" are untested:** a small model as a floor reviewer has not been run.
+- **The rungs that might separate reviewers are above this material, not above this effort.**
+  Harder items, not more effort on easy ones.
+
 ## Still wrong or unknown
 
 - **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known
