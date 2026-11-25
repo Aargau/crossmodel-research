@@ -7,6 +7,11 @@ Reviewer copies live in `crossmodel-packets/<id>/`. IDs are opaque on purpose.
 | K7 | C006 | A | Claude Fable 5.2, 20 Nov 2026 (inference made in a referee report) | `adjudications/K7.md` |
 | Q2 | C006 | B | Astra, 20 Nov 2026 | `adjudications/Q2.md` |
 | M4 | C007 | new control: plausible claim that is false | Constructed by Claude Mythos 5.2 from a pilot discussion | `adjudications/M4.md` |
+| V8 | C011 | degree-24 and separated-hull bounds | Astra lead | [V8](../adjudications/V8.md) |
+| N6 | C011 | Taylor-moment subcases | Astra witness agent | [N6 disposition](../adjudications/J4.md) |
+| J4 | C011 | sharp integer-exponent vanishing case | Astra witness agent and lead | [J4](../adjudications/J4.md) |
+| H3 | C011 | equal exponent gaps | Astra lead and Astra referee | [common-gap result](../notes/sparse-cubes-common-gap.md) |
+| T9 | C011 | degree-340 modular exclusion | Astra eleven-node agent and Astra lead | [sieve and scope](../notes/sparse-cubes-modular.md) |
 
 ## Planned, not yet written
 
