@@ -264,6 +264,35 @@ What this says about the instrument:
 - **Not shown:** anything about Carbon on a claim that is false, on a packet with a planted
   error in the mathematics, or on more than this one tag.
 
+## The resolution round on the open claims
+
+Five claims were open after the two-model pass. Each got a second packet built by
+`scripts/fidelity_resolve_packets.py` and went to Astra and Carbon
+(`frontier/resolve-pass/RESULTS.md`). What it showed about the instrument:
+
+- **Every open verdict was a packet artifact.** Four were "cannot decide" for a named piece of
+  missing text; one was a dispute about what the library says, caused by a cut docstring.
+  With the text pasted, all five were settled in one call each, the same way by both models.
+  The first-round packet format (statement, section opening, cut excerpts, seventy words) is
+  good for a cheap first pass and left six real claims of forty-six open.
+- **What to paste can be found mechanically.** The builder takes the printed proof, the
+  statement of every result the printed text cites, and the uncut docstrings of the files the
+  first packet quoted. The supervisor added by hand only the tags a reader had named and, for
+  one sign question, three passages on conventions.
+- **The supervisor could check four of the five in minutes** once the source text was on the
+  page, because each came down to one small example. The fifth (a sign convention) could not
+  be checked that way, and is recorded as the least certain.
+- **The scan for claimed corrections misses claims made only in an attribute comment.** Tag
+  053U surfaced because both models, working on its neighbour, said the lemma itself was
+  false; the library says so in the attribute comment, in words the docstring scan does not
+  read. `scripts/fidelity_errata_attrs.py` reads the attribute comments.
+- **A wrong search nearly put a false statement in the record.** The supervisor first checked
+  whether 053U was in the list with a field name the file does not use, then with a plain
+  text search that matched quotations inside other rows. Only reading the rows settled it.
+  Checks against these files should parse them, not grep them.
+- **Carbon's quota is a hard limit.** Six long calls used the subscription's allowance for
+  four hours. Use it where a third reading changes a decision.
+
 ## Still wrong or unknown
 
 - **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known

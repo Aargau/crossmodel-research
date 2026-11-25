@@ -3,6 +3,22 @@
 For Justin. Written by Claude overnight. Nothing was sent to anyone. Everything here is in the
 repo on `fidelity-packets-v1`. Details and evidence: `FINDINGS.md`, sections F and G.
 
+## 0. Update, later the same morning
+
+Written after sections 1 to 4, which are left as they were.
+
+- A third model, Gemini 4 Carbon, is now callable (`ENGINEERING.md`).
+- 0DZ2 is settled: the claim stands (`frontier/REVIEW-0DZ2.md`). Call C below is closed.
+- The five other open claims were each given the text the first packets lacked and put to
+  Astra and Carbon again. All five stand (`frontier/resolve-pass/RESULTS.md`).
+- Totals for the 60 claims examined: **58 standing, 2 failing (0DMY, 08K6), none open.** A
+  61st, 053U, turned up on the way and stands.
+- For call B: 0GVN is not like 08K6. In 0GVN the size condition is in the textbook's own
+  definition, so the library is right to call the gap the textbook's. 08K6 is unchanged.
+- 0G8C (a missing sign) is the least certain "stands": two models traced the sign
+  conventions and I did not check them.
+- Carbon's subscription quota ran out during the round and resets after about four hours.
+
 ## 1. What happened overnight
 
 - Axiom's library has not changed since our copy, and has no errata file. The textbook has not

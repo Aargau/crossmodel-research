@@ -93,7 +93,7 @@ def check_workspace(ws: str) -> None:
 def digest(stdout: str) -> dict:
     """What the event stream says happened. The answer is the result event's response."""
     out = {"model_reported": None, "permission_mode": None, "tools_listed_by_cli": None,
-           "conversation_id": None, "status": None, "answer": None, "usage": None,
+           "conversation_id": None, "status": None, "error": None, "answer": None, "usage": None,
            "turns": None, "steps_finished": {}, "tool_steps": [], "unparsed_lines": 0}
     seen: dict[int, dict] = {}
     for line in stdout.splitlines():
@@ -116,7 +116,7 @@ def digest(stdout: str) -> dict:
             stype = su.get("step_type")
             if su.get("state") in ("DONE", "ERROR"):
                 out["steps_finished"][stype] = out["steps_finished"].get(stype, 0) + 1
-            if stype not in ("user_input", "agent_response"):
+            if stype not in ("user_input", "agent_response", "error_message"):
                 info = su.get("tool_info") or {}
                 seen[su.get("step_index")] = {
                     "step_type": stype, "tool": su.get("tool_name"), "state": su.get("state"),
@@ -125,6 +125,7 @@ def digest(stdout: str) -> dict:
         elif kind == "result":
             r = ev.get("result") or {}
             out["status"] = r.get("status")
+            out["error"] = r.get("error")  # for example a quota message; not a tool step
             out["answer"] = r.get("response")
             out["usage"] = r.get("usage")
             out["turns"] = r.get("num_turns")
@@ -211,6 +212,8 @@ def main() -> None:
         reasons.append("exit code %s" % proc.returncode)
     if info["status"] != "SUCCESS":
         reasons.append("status %s" % info["status"])
+    if info.get("error"):
+        reasons.append("error: %s" % str(info["error"])[:200])
     if not answer.strip():
         reasons.append("empty answer")
     if info["model_reported"] != model:

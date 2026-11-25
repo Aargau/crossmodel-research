@@ -389,7 +389,8 @@ failed.
 
 So 46 of the 66 are claims, and 38 of those survived both attackers. With the fourteen done
 earlier: 60 claims examined, 52 standing under two models, 2 failing, 6 open. (After the 0DZ2
-resolution below: 53 standing, 2 failing, 5 open.)
+resolution below: 53 standing, 2 failing, 5 open. After the resolution round at the end of this
+section: 58 standing, 2 failing, none open.)
 
 The supervisor read the answers for the eight that needed a reader:
 
@@ -443,6 +444,34 @@ English sentence; the other is the fixed-site limitation of section B wearing th
 
 Not done: the 76 tags found only by the wider wording; the eight bare-tag cases judged from
 docstrings; any check of the 38 "stands" beyond the two models' answers.
+
+**Resolution round on the five still open (later on 25 November).** Full record:
+`frontier/resolve-pass/RESULTS.md`. Each of 053V, 0DS4, 0E30, 0G8C, 0GVN got a packet with the
+text the first round lacked (printed proof, cited statements, uncut library documentation) and
+both first-round answers unnamed, and went to Astra and to Gemini 4 Carbon.
+
+| Tag | Astra | Carbon | Supervisor's own check | Outcome |
+| --- | --- | --- | --- | --- |
+| 053V | stands | stands | example checked by hand against 053U | stands (edge case: both points in one fibre) |
+| 0DS4 | stands | stands | printed statement read; explicit example checked by hand | stands (quasi-compactness missing) |
+| 0E30 | stands | stands | printed proof and 0E2N read; Tor count checked | stands (gap in the proof; statement true) |
+| 0G8C | stands | run not finished when this was written | not verified (a chase through sign conventions) | stands under two models; least certain |
+| 0GVN | stands | no run (quota) | 0AIM and 0AIS read; counting step checked | stands (size condition is the source's own) |
+
+All five open verdicts had been caused by text missing from the first packets. Totals for the
+60 claims: 58 standing, 2 failing, none open.
+
+Two things found on the way:
+
+- **053U, a claim neither scan had found.** The lemma under 053V is itself false when both
+  points lie in one fibre: the set it calls dense is a single point. The library says so in an
+  attribute comment ("a gap in the source's statement") and proves the exact range. The scan's
+  patterns do not match that wording, so the count of 159 tags is a lower bound. The
+  supervisor checked the example. A 61st claim, standing.
+- **0GVN is not the same kind of thing as 08K6.** Both are about size. For 08K6 the source
+  has no size condition and the library's fixed site creates one. For 0GVN the source's own
+  definition (0AIM, with remark 0AIS) carries a size condition, and the printed lemma does not
+  check it.
 
 ## The screen that found section A, and how it did
 
