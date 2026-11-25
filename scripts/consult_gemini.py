@@ -93,7 +93,8 @@ def check_workspace(ws: str) -> None:
 def digest(stdout: str) -> dict:
     """What the event stream says happened. The answer is the result event's response."""
     out = {"model_reported": None, "permission_mode": None, "tools_listed_by_cli": None,
-           "conversation_id": None, "status": None, "error": None, "answer": None, "usage": None,
+           "conversation_id": None, "status": None, "error": None, "finished_reason": None, "answer": None,
+           "usage": None,
            "turns": None, "steps_finished": {}, "tool_steps": [], "unparsed_lines": 0}
     seen: dict[int, dict] = {}
     for line in stdout.splitlines():
@@ -126,6 +127,7 @@ def digest(stdout: str) -> dict:
             r = ev.get("result") or {}
             out["status"] = r.get("status")
             out["error"] = r.get("error")  # for example a quota message; not a tool step
+            out["finished_reason"] = r.get("finished_reason")
             out["answer"] = r.get("response")
             out["usage"] = r.get("usage")
             out["turns"] = r.get("num_turns")
@@ -172,22 +174,21 @@ def main() -> None:
            if not k.upper().startswith(("CLAUDE", "ANTHROPIC_", "CODEX", "OPENAI_"))}
     line = json.dumps({"event": "user", "message": {"content": prompt}}) + "\n"
     started = dt.datetime.now(dt.timezone.utc)
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, cwd=ws, env=env)
-    timed_out = False
-    try:
-        out_b, err_b = proc.communicate(line.encode("utf-8"), timeout=limit + 60)
-    except subprocess.TimeoutExpired:
-        timed_out = True
-        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
-        out_b, err_b = proc.communicate()
+    # The event stream goes straight to its file, so a long run can be watched from outside
+    # (a file that stops growing after the first two lines is a run that has not started).
+    with open(stem + ".stdout.txt", "wb") as f_out, open(stem + ".stderr.txt", "wb") as f_err:
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=f_out, stderr=f_err,
+                                cwd=ws, env=env)
+        timed_out = False
+        try:
+            proc.communicate(line.encode("utf-8"), timeout=limit + 60)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+            proc.communicate()
     ended = dt.datetime.now(dt.timezone.utc)
-    stdout = out_b.decode("utf-8", "replace")
-    stderr = err_b.decode("utf-8", "replace")
-    with open(stem + ".stdout.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(stdout)
-    with open(stem + ".stderr.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(stderr)
+    stdout = open(stem + ".stdout.txt", encoding="utf-8", errors="replace").read()
+    stderr = open(stem + ".stderr.txt", encoding="utf-8", errors="replace").read()
 
     # Take back what the runner put in the workspace; anything else left there is reported.
     os.remove(agent_path)
@@ -214,6 +215,9 @@ def main() -> None:
         reasons.append("status %s" % info["status"])
     if info.get("error"):
         reasons.append("error: %s" % str(info["error"])[:200])
+    if info.get("finished_reason") in ("print_timeout", "error"):
+        # agy reports status SUCCESS with an empty or partial answer when its own timer fires
+        reasons.append("finished: %s" % info["finished_reason"])
     if not answer.strip():
         reasons.append("empty answer")
     if info["model_reported"] != model:
