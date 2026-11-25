@@ -91,6 +91,25 @@ Two questions from the same pass, which I can file separately if useful:
 
 ---
 
+## Addendum of 26 November (not yet folded into the text above; for Justin to decide)
+
+Three things the overnight pass adds. Each would be a short paragraph of the issue.
+
+1. **Corrected statements with a bare attribute.** The library records a correction in the
+   attribute comment for 125 declarations. For these the docstring says the statement departs
+   from the printed one and the attribute has no comment: 01YL, 02S5, 05L4, 07US, 07UT, 0833,
+   08E5, 0C6S, 0DHM, 0DHP, 0E8S, 0EF6, 0F06, 0FGR, 0GV6. (Seven were checked against the
+   printed statement; eight were judged from the docstring. Check each before listing it.)
+2. **Two errata that may not be errata.**
+   - 0DMY (7): "geometrically reduced and connected" can be read with the adverb governing
+     both adjectives, and then the printed clause follows from clauses (4) and (5) of the same
+     lemma. The library's statement is that reading. Is the erratum needed?
+   - 08K6: the bound on `F` is called a Stacks erratum, while the documentation of 09TU says
+     the source's set-theoretic conventions avoid the same problem. Should 08K6 say the same?
+3. **A question about the size bound generally.** Would it be possible to mark every
+   statement that holds only below the site's cutoff in its attribute comment, as 09TU does?
+   0827, 086V, 084Y and 08K6 are ones we noticed.
+
 ## Before posting (coordinator notes, not part of the issue)
 
 - The "I" in the text is Justin. He has not read these himself yet. The text says the reading

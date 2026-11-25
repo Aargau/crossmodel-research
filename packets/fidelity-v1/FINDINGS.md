@@ -349,6 +349,83 @@ an explicit claim, and the 399 looser hits, are unread.
 What it does not show: that the library's corrected statements are right, or that its
 counterexamples compile. We checked the claims about the textbook, by reading and by hand.
 
+## G. The overnight pass on the claimed errata (25 to 26 November)
+
+Run while Justin slept, with no outward action. Scripts: `fidelity_errata_upstream.py`,
+`fidelity_errata_labels.py`, `fidelity_errata_batches.py`, `fidelity_errata_tabulate.py`.
+Packets, reviews and the verdict table are in `frontier/errata-pass/`.
+
+**Has anything moved.** Axiom's library head is still `f56a316d` (18 November); no errata file
+has appeared. The Stacks text at its newest commit (`a04446e5`, 28 July 2026) is unchanged in
+168 of 172 statements the library says are wrong. One was reworded (0C1R). Three were not
+located by the extractor (05ZJ, 06UM, 0B5B). Only statements were compared, not proofs.
+
+**How many claims there are.** The first scan missed the wording of 0DHM and 0DHP ("corrected
+statement", "as printed"). With that wording added: 1,031 phrase hits in 586 files, and 159
+tags with a substantive claim attached, up from 80. This count is still by phrase.
+
+**Corrected statements with a bare tag.** Where a tagged declaration's own docstring says it
+departs from the printed statement, the library records that in the attribute comment for 125
+declarations and leaves the attribute bare for 19. Read as docstrings: 15 are real (01YL, 02S5,
+05L4, 07US, 07UT, 0833, 08E5, 0C6S, 0DHM, 0DHP, 0E8S, 0EF6, 0F06, 0FGR, 0GV6); one is the
+site-size convention (084Y); three are not corrections of the source (0AJI, 0CJY, 0GRF). The
+printed statements of 01YL, 07UT, 0EF6 and 0F06 were read and do lack the added hypothesis;
+0DHM, 0DHP and 0E8S were read in full earlier. The other eight were judged from the docstring
+alone.
+
+**Two-model pass on 66 claims.** These are the tags of the first list of 80 that had not been
+checked. Five packets; an isolated Claude session and an isolated Astra session each got the
+same packet and the same brief (attack the claim; verdict, kind, reasons). Ten reviews, none
+failed.
+
+| Outcome | Count | Tags |
+| --- | --- | --- |
+| Both: the claim stands | 38 | see `errata-pass/verdicts.md` |
+| Both: the excerpts make no claim about this tag (the remark concerns a neighbour) | 20 | 04G8, 05HX, 05HZ, 06ZH, 07IM, 08RF, 08RG, 09CE, 09R5, 09TU, 0A3H, 0AFD, 0AFJ, 0BBJ, 0C6R, 0CD1, 0CZM, 0CZN, 0EZY, 0GIC |
+| Both: the claim fails | 2 | 0DMY, 08K6 |
+| One stands, one fails | 1 | 0DZ2 |
+| One stands, one undecided for lack of material | 4 | 053V, 0G8C, 0GVN (Claude stands); 0E30 (Astra stands) |
+| One stands, one says the claim is not made about this tag | 1 | 0DS4 |
+
+So 46 of the 66 are claims, and 38 of those survived both attackers. With the fourteen done
+earlier: 60 claims examined, 52 standing under two models, 2 failing, 6 open.
+
+The supervisor read the answers for the eight that needed a reader:
+
+- **0DMY fails, and the supervisor agrees.** Printed clause (7) is "if `X` is geometrically
+  reduced and connected, then `A = k`". The library reads "geometrically" as governing only
+  "reduced", gives `Spec ℚ(i)` as a counterexample, and records an erratum. With the adverb
+  governing both adjectives, (7) follows at once from the lemma's own clauses (4) and (5). The
+  library's theorem (with geometric connectedness) is the intended one. What is wrong is the
+  erratum, not the formalization.
+- **08K6 fails, and the supervisor agrees.** The library adds a bound on the size of `F` and
+  calls its absence a "Stacks erratum". Both models: `Hom(F, G)` is always a relative affine
+  scheme (Astra's example: `Spec k[x_i : i ∈ I]`); it can only be too large for a fixed site,
+  and the Stacks Project's conventions let the site grow. For the neighbouring 09TU the
+  library's own documentation says the source "avoids this". So the bound is an artifact of
+  the library's fixed-size site, of the same kind as section B, and here it is attributed to
+  the source.
+- **0DZ2: Astra's "fails" does not hold; the claim rests on one model's counterexample.**
+  Astra read "cartesian squares" of rings literally, as pullbacks, under which the lemma is
+  true. The printed proof works with `IP` and resolves it as `P ⊗_A F_•`, which is the
+  base-change meaning, the library's reading. Under that reading the isolated Claude session
+  built a counterexample for `I³ = 0`; the printed proof's "by induction ... details omitted"
+  is the step in question. The supervisor has not verified the counterexample. This is the
+  best candidate for a full review or for a third model.
+- **0DS4.** Both models agree the example defeats the printed statement (a missing
+  quasi-compactness hypothesis). They differ only on whether the excerpts say so.
+- **053V, 0G8C, 0GVN, 0E30.** One model could not decide because a statement it needed was not
+  pasted (053U; the source's sign conventions; the size conventions; the printed proof and
+  0E2N). Not adjudicated.
+
+What this pass adds: the first two claimed errata that do not hold up, both found by both
+models independently. Neither is a wrong theorem in the library. One is a misreading of an
+English sentence; the other is the fixed-site limitation of section B wearing the label
+"Stacks erratum".
+
+Not done: the 76 tags found only by the wider wording; the eight bare-tag cases judged from
+docstrings; any check of the 38 "stands" beyond the two models' answers.
+
 ## The screen that found section A, and how it did
 
 `scripts/fidelity_twins.py` pairs theorems that claim the same whole tag, have the same
