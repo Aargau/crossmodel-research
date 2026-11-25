@@ -349,7 +349,7 @@ an explicit claim, and the 399 looser hits, are unread.
 What it does not show: that the library's corrected statements are right, or that its
 counterexamples compile. We checked the claims about the textbook, by reading and by hand.
 
-## G. The overnight pass on the claimed errata (25 to 26 November)
+## G. The overnight pass on the claimed errata (early on 25 November)
 
 Run while Justin slept, with no outward action. Scripts: `fidelity_errata_upstream.py`,
 `fidelity_errata_labels.py`, `fidelity_errata_batches.py`, `fidelity_errata_tabulate.py`.

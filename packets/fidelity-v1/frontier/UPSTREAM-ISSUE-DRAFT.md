@@ -91,7 +91,7 @@ Two questions from the same pass, which I can file separately if useful:
 
 ---
 
-## Addendum of 26 November (not yet folded into the text above; for Justin to decide)
+## Addendum of 25 November (not yet folded into the text above; for Justin to decide)
 
 Three things the overnight pass adds. Each would be a short paragraph of the issue.
 

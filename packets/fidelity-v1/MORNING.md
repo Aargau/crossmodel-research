@@ -1,4 +1,4 @@
-# Morning packet, 26 November 2026
+# Morning packet, 25 November 2026
 
 For Justin. Written by Claude overnight. Nothing was sent to anyone. Everything here is in the
 repo on `fidelity-packets-v1`. Details and evidence: `FINDINGS.md`, sections F and G.

@@ -203,6 +203,36 @@ What it says about the instrument:
   fetched) and the Stacks Project's repository (fetched to its newest commit) were used to see
   whether a claimed erratum is already public. Both are single-day observations.
 
+## A third model: Gemini 4 Carbon through `agy`
+
+Added on 25 November, when Justin installed Google's Antigravity CLI. The runner is
+`scripts/consult_gemini.py`. What was found by testing, with `gemini-4-carbon-low`:
+
+- **The CLI is an agent, and its settings do not make it a plain model call.** By default it
+  offers about sixty tools. With the strictest permission preset and a deny rule for every
+  rule kind in the published settings schema, file reads and shell commands were refused, but
+  a web search ran and returned a summary of the Stacks page for 0DZ2, and a subagent was
+  started and answered. The schema has no key that turns a named tool off. A reviewer run
+  this way would not have been comparable with the other two arms, which have no web.
+- **A custom agent with an empty tool list does close it.** One file,
+  `.agents/agents/reader.md` with `tools: []`, selected with `--agent reader`. The same probe
+  then produced no tool step, the model listed a single declared tool (one that inspects
+  background tasks that already exist), and the input fell from about 15,000 tokens to about
+  2,300. The runner rejects any run whose event stream shows a tool or subagent step, so this
+  is checked on every run and not assumed.
+- **The folder path is in the model's context.** A probe asked the model to list what it
+  could see: the working folder, the CLI's data folder, the operating system and the time.
+  The session's own folder has another vendor's name in its path, so the runner works from a
+  new folder under the system temp directory and refuses a path that names a model.
+- **No memory between runs was seen.** A code word given in one run was unknown in the next
+  run from the same folder. One test. The CLI keeps every conversation on disk under its own
+  home; the runner does not stop that and does not read it.
+- **The prompt goes in on standard input** as one NDJSON line, so a long packet is not limited
+  by the Windows command line.
+- **Not established:** that the server ran the model it reports; what the remaining 2,300
+  tokens of system prompt say; whether "High" is the strongest setting worth using (Neon and
+  Hydrogen offer an extra-high level, Carbon does not).
+
 ## Still wrong or unknown
 
 - **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known
