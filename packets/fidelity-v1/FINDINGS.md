@@ -90,7 +90,7 @@ both blind reviewers. Results by tag:
 | Both: every declaration states the tag | 11 | 01XC, 01XD, 05B3, 08E2, 09MW, 0A3M, 0B7K, 0BDD, 0C1I, 0DN2, 0EKS |
 | One says states it, the other cannot determine | 6 | 023M, 03RJ, 08B0, 096T, 0AQU, 0EKT |
 | Both cannot determine the whole-tag declarations; no shortfall raised | 2 | 0803, 0EY1 |
-| Claude's review still running when this was written (Astra: cannot determine) | 1 | 0GBD |
+| One flags a shortfall, the other cannot determine | 1 | 0GBD (Claude: one whole-tag declaration also asks that the property be invariant under isomorphisms of source and target, `hsrc` and `htgt`, which the tag's text presupposes without saying; Astra: cannot determine any of the three) |
 
 So the screen's hit rate for section A is 5 of 32. On the 11 tags where both reviewers say every
 declaration states the tag, neither raised any shortfall. The supervisor had judged nine of
