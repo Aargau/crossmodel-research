@@ -24,7 +24,7 @@ table says so.
 | 053V | stands / undecided | stands, edge case | stands | Read 053U: it does not exclude `f(x) = f(x')`. Checked the example by hand. | **stands** |
 | 0DS4 | stands / not a claim | stands, missing hypothesis | stands, missing hypothesis | Read the printed statement: no quasi-compactness. Checked Carbon's explicit example by hand. | **stands** |
 | 0E30 | undecided / stands | stands, proof gap | stands, proof gap | Read the printed proof and 0E2N: the hypothesis applied is absolute Tor amplitude, which fails in the example. Checked the Tor count. | **stands** (the statement is true; the printed proof has a gap) |
-| 0G8C | stands / undecided | stands, false statement | no answer: it thought for 13.5 minutes, reached its limit of 65,536 output tokens, and the quota then refused the rest | Not verified line by line. A structural argument (below) agrees with the claim. | **stands under two models; least certain of the five** |
+| 0G8C | stands / undecided | stands, false statement | first run: no answer (output limit, then quota). Second run, narrowed to the sign: stands | Not verified line by line. A structural argument (below) agrees with the claim. | **stands under two models; least certain of the five** |
 | 0GVN | stands / undecided | stands, missing hypothesis | stands, missing hypothesis (rerun after the quota reset) | Read 0AIM and 0AIS: the size condition is in the source's own definition. Checked the counting argument. | **stands** |
 
 So all five move from open to standing. With 0DZ2, the totals for the 60 claims examined are
@@ -84,6 +84,25 @@ Carbon did not answer. It spent its whole output allowance thinking about this o
 (65,533 of 65,536 tokens) and was then refused by the quota. Of the six long Carbon calls
 that started, this is the only one that produced nothing, and it is the hardest of the five.
 
+**Second attempt, after the quota reset.** The same packet with one instruction added: answer
+only the sign question and stop when it is decided (`prompts/0G8C-focus-prompt.md`). Carbon
+answered in 838 seconds, using 62,915 thinking tokens, close to the limit again
+(`reviews/0G8C-carbon-focus.answer.md`). Verdict: stands. It traces the sign to the same
+sentence as Astra, item (2) of the printed proof, and names the rule it rests on: the
+source's isomorphism `Tot(M ⊗ N)[a+b] → Tot(M[a] ⊗ N[b])`, with sign `(−1)^{pb}` on
+`M^p ⊗ N^q`. With the class in degree `q` and the second factor shifted by `−c`, that is
+`(−1)^{qc}`. It lists what it used that was not pasted (a remark giving that the class of a
+point on the projective line is nonzero, and for `p > 0` two proofs).
+
+Status of 0G8C in the terms of `../../CONVENTIONS.md`:
+
+- The sign rule is as both referees quote it (read: `more-algebra.tex`, `item-shift-tensor`,
+  by the supervisor).
+- The chase from that rule to the missing sign (on paper: Astra; on paper: Carbon; both had
+  seen the first-round answers, so this is not `agreed` in the strict sense).
+- Not done: the chase by the supervisor; any comparison of the library's Gysin map with the
+  source's.
+
 **0GVN.** This looked like the size artifact of 08K6 and is not the same. For 08K6 the source's
 definitions carry no size condition and the library's fixed site creates one. Here the source's
 own definition of a formal algebraic space includes a "set theoretic condition" (0AIM), and
@@ -108,7 +127,8 @@ finding.
   the missing text settled it in one call. A first-round "undecided" should be read as a
   request for text, and the resolution builder now answers that request mechanically.
 - **The scan for claimed errata has a recall gap.** 053U was missed by both patterns. The
-  count of 159 tags with a claimed correction is a lower bound.
+  figure of 159 is a count of tags that match word patterns. It is not complete, and it is
+  not a count of claims: 20 of the first 66 matched tags were not claims.
   `scripts/fidelity_errata_attrs.py` then read all 28,970 attribute comments in the library:
   246 match a claim pattern, on 153 tags, of which 122 were already known to the docstring
   scan and **31 are new** (`../screens/errata-attrs.jsonl`): 01FG 02S6 03OJ 053U 06AC 074E

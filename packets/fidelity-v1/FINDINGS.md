@@ -455,7 +455,7 @@ both first-round answers unnamed, and went to Astra and to Gemini 4 Carbon.
 | 053V | stands | stands | example checked by hand against 053U | stands (edge case: both points in one fibre) |
 | 0DS4 | stands | stands | printed statement read; explicit example checked by hand | stands (quasi-compactness missing) |
 | 0E30 | stands | stands | printed proof and 0E2N read; Tor count checked | stands (gap in the proof; statement true) |
-| 0G8C | stands | no answer (cut off by quota after 13.5 minutes of thinking) | not verified (a chase through sign conventions) | stands under two models; least certain |
+| 0G8C | stands | first run cut off by quota; second run, narrowed to the sign, stands | source's sign rule read; chase not redone (a chase through sign conventions) | stands under two models; least certain |
 | 0GVN | stands | stands (rerun after the quota reset) | 0AIM and 0AIS read; counting step checked | stands (size condition is the source's own) |
 
 All five open verdicts had been caused by text missing from the first packets. Totals for the
@@ -466,7 +466,8 @@ Two things found on the way:
 - **053U, a claim neither scan had found.** The lemma under 053V is itself false when both
   points lie in one fibre: the set it calls dense is a single point. The library says so in an
   attribute comment ("a gap in the source's statement") and proves the exact range. The scan's
-  patterns do not match that wording, so the count of 159 tags is a lower bound. The
+  patterns do not match that wording, so the count of 159 matched tags is not complete (nor
+  is it a count of claims: 20 of the first 66 matched tags were not claims). The
   supervisor checked the example. A 61st claim, standing. A scan of all 28,970 attribute
   comments (`scripts/fidelity_errata_attrs.py`, output in `frontier/screens/errata-attrs.jsonl`)
   then found 31 tags, 053U among them, whose comment matches a claim pattern and which the

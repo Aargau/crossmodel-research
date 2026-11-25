@@ -64,7 +64,7 @@ Counts: 59 claims stand, in 58 lines below. 2 did not hold up (section 5).
 - 0EZK [B] (lemma, etale-cohomology) Submersive is not enough; the map must be universally submersive. Counterexample in characteristic 2.
 - 0F9Y [C] (lemma, flat) Clause (9) fails as printed on an infinite disjoint union with M = O[n] on the n-th piece, where b is forced to be an isomorphism and Q is unbounded; "locally bounded" is the one-word repair.
 - 0FHT [C] (lemma, weil) Identity and complex conjugation on C over R satisfy every hypothesis (all m_i = 0) with σ ≠ σ', and σ' = θ∘σ is exactly what the trace relation yields.
-- 0G8C [C] (lemma, derham) Gysin projection formula: a sign (-1)^{qc} is missing. LEAST CERTAIN ENTRY: it rests on two models' reading of sign conventions and was not checked by hand.
+- 0G8C [C] (lemma, derham) Gysin projection formula: a sign (-1)^{qc} is missing. Three model readings trace it to the same sentence of the printed proof and to the source's own rule for shifting a tensor factor. The chase was not redone by hand, and the library's Gysin map was not compared with the source's.
 - 0GEJ [D] (lemma, perfect) An index is wrong: a + r is printed as a + 1.
 - 0GEK [C] (lemma, perfect) For A = k[x], f = x, E = O_X, a = 0, condition (2) holds and (1) fails; the true statement is the printed one with (1) and (2) interchanged.
 - 0GVN [B] (lemma, formal-spaces) For an index set too large for the site, the colimit does not meet the set-theoretic condition in the source's own definition of a formal algebraic space. A size proviso, not a geometric error.

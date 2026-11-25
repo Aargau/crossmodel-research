@@ -69,8 +69,10 @@ HAND = [
      "condition in the source's own definition of a formal algebraic space. A size proviso, "
      "not a geometric error."),
     (["0G8C"], "C", "S",
-     "Gysin projection formula: a sign (-1)^{qc} is missing. LEAST CERTAIN ENTRY: it rests on "
-     "two models' reading of sign conventions and was not checked by hand."),
+     "Gysin projection formula: a sign (-1)^{qc} is missing. Three model readings trace it to "
+     "the same sentence of the printed proof and to the source's own rule for shifting a tensor "
+     "factor. The chase was not redone by hand, and the library's Gysin map was not compared "
+     "with the source's."),
     (["0E30"], "B", "P",
      "The statement is true. The printed proof applies 0E2N where its Tor-amplitude hypothesis "
      "fails (B = k[u,v]/(u,v)^2, M the dualizing module)."),

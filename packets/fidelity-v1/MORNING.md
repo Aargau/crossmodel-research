@@ -15,8 +15,12 @@ Written after sections 1 to 4, which are left as they were.
   61st, 053U, turned up on the way and stands.
 - For call B: 0GVN is not like 08K6. In 0GVN the size condition is in the textbook's own
   definition, so the library is right to call the gap the textbook's. 08K6 is unchanged.
-- 0G8C (a missing sign) is the least certain "stands": two models traced the sign
-  conventions and I did not check them.
+- 0G8C (a missing sign): Astra and, on a second attempt, Carbon both trace the sign to the
+  same sentence of the printed proof. I read the sign rule they rely on and it says what they
+  say. I did not redo the chase.
+- New working rules, adopted the same morning: `CONVENTIONS.md` (a status on every claim, a
+  miss decides nothing, controls before a run we act on, separate verdicts for the error and
+  the correction).
 - Carbon's subscription quota ran out during the round and resets after about four hours.
 - For call E: the unchecked pile is larger than 76. A scan of the library's tag comments
   found 31 more leads (053U was one). So about 106 results are flagged and unread.
