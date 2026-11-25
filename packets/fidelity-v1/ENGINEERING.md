@@ -1,0 +1,79 @@
+# Fidelity instrument: engineering log (coordinator only)
+
+24 November 2026. The user's direction: no ceremony yet; find the flaws, fix them, commit to a
+plan only when the instrument works; expectations are not evidence. This file is the current
+state. `protocol/fidelity-v1-prereg.md`, `NOTES.md` and `DRYRUN.md` are earlier drafts and are
+not in force where they disagree with it.
+
+## What was wrong, found by checking instead of assuming
+
+1. **The packets misrepresented the library.** A packet showed one declaration as if it claimed
+   its whole tag. The library often spreads a tag over several declarations and files, and
+   registers some of them on Mathlib declarations. Whole-library index, at the pinned commit:
+
+   | | |
+   | --- | --- |
+   | Declarations carrying a tag | 38,332, on 15,522 distinct tags |
+   | In `StacksCore` / `StacksFrontier` | 461 / 37,871 |
+   | Tags with one carrier and no part comment | 6,749 (43%) |
+   | Tags carried in more than one file | 3,661 |
+   | Tags also registered on a Mathlib declaration | 1,678 |
+
+2. **Two "findings" were artifacts of that.** F4 (tag 0BIH) and D1 (tag 0EXN) looked like
+   human-reviewed code that covered only half a tag. In both, the other half is registered on a
+   Mathlib declaration (`trace_eq_finrank_mul_minpoly_nextCoeff`, `IsCyclotomicExtension.isGalois`).
+   The library was fine; the packet was wrong. The dry-run verdicts of "weaker" on D1 and D3
+   were both reviewers correctly reading a wrong packet.
+3. **Definitions were looked up one import away.** Both reviewers declined D2 because
+   `Algebra.IsSplit` was missing.
+4. **A tag that says "notation as in Lemma X" was shown without Lemma X.**
+5. **"Expected acceptable" for human-reviewed code was an assumption.** It still is. Nothing
+   here verifies it.
+
+## What was fixed
+
+- `scripts/fidelity_index.py`: indexes every tagged declaration, every `add_to_stacks`
+  registration, every definition and the import graph, across all 64,213 files. A check against
+  the raw source shows the parser misses 69 tagged items of about 38,000 (49 `alias`, 12
+  `attribute [stacks ..]` commands, a few others).
+- `scripts/fidelity_build.py`, second version. The unit is the tag. A packet shows every
+  carrier of the tag, the statement of each Mathlib declaration the tag is registered on (from
+  Mathlib at the commit the library pins), the statements the tag text refers to, and project
+  definitions from anywhere in the library, two levels deep, restricted to files the
+  referencing file actually imports. The question is about the declarations taken together.
+- The answer scale is now acceptable, defective or cannot determine. The dry run showed
+  "weaker" and "different statement" used for the same discrepancy.
+
+## Test of the fix
+
+Same three dry-run tags, old packets against new, both reviewers, fresh isolated sessions:
+
+| Packet | Old packets | New packets |
+| --- | --- | --- |
+| D1 (0EXN) | weaker / different statement | acceptable / acceptable |
+| D2 (0753) | cannot determine / cannot determine | acceptable / acceptable |
+| D3 (09I8) | weaker / weaker | acceptable / acceptable |
+
+Three packets, case history. It shows the instrument stopped manufacturing defects on these
+three. It does not show the three are faithful.
+
+## Still wrong or unknown
+
+- **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known
+  defect by construction; an unaltered declaration has no known answer.
+- **Plants are not type-checked.** No Lean build exists here. B7's truth rests on an argument
+  (locally closed sets are constructible in a Noetherian space), not on being a special case of
+  the original, whose hypothesis is constructibility in a space that need not be Noetherian.
+- **Mathlib definitions are not expanded.** Reviewers read `IsCyclotomicExtension` and the like
+  from memory.
+- **Ambiguous short names.** A name reached through an `open` may be the project's or
+  Mathlib's (`norm` in F4). The packet marks these "possible match"; it cannot resolve them
+  without Lean.
+- **Section-level standing assumptions** in the Stacks text are not captured; only `\\ref`
+  targets are.
+- **The 24 drawn tags were chosen by the old rule** (one file, one theorem, no part comment).
+  With the tag as the unit and a full index, the natural frame is the list of tags. Not redrawn.
+- **Astra's model identity** in the record is what was requested, not what the server
+  confirmed, and an `exec` host is still offered to it.
+- **The old expected adjudications** for the six unaltered controls say "expected acceptable".
+  Read them as "no known answer".

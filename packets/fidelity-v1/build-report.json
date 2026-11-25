@@ -1,365 +1,675 @@
 [
  {
   "id": "E9",
-  "namespaces": [],
-  "context_lines": 1,
-  "same_file_defs": 0,
-  "imported_defs": 2,
-  "project_imports": 3,
-  "imports_opened": 2,
-  "signature_lines": 3,
-  "statement_chars": 202,
+  "tag": "0314",
+  "shown_tag": "0314",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 3,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 80,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "P8",
-  "namespaces": [
-   "AlgebraicGeometry.RingedSpace"
+  "tag": "09J5",
+  "shown_tag": "09J5",
+  "tag_kind": "lemma",
+  "carriers_in_library": 2,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 5,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 7,
-  "imports_opened": 6,
-  "signature_lines": 4,
-  "statement_chars": 204,
+  "carrier_kinds": {
+   "theorem": 2
+  },
+  "carrier_files": 2,
+  "parts_declared": 1,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 15,
+  "defs_possible": 1,
+  "defs_dropped": 1,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 386,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "C4",
-  "namespaces": [
-   "FormalGlueing"
+  "tag": "05EN",
+  "shown_tag": "05EN",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 18,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 3,
-  "imports_opened": 2,
-  "signature_lines": 4,
-  "statement_chars": 293,
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 80,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "U3",
-  "namespaces": [],
-  "context_lines": 1,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 1,
-  "imports_opened": 0,
-  "signature_lines": 9,
-  "statement_chars": 607,
+  "tag": "059J",
+  "shown_tag": "059J",
+  "tag_kind": "proposition",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 71,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "B4",
-  "namespaces": [
-   "Stacks.UniversalInjectivity"
+  "tag": "05DG",
+  "shown_tag": "05DG",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 3,
-  "same_file_defs": 0,
-  "imported_defs": 3,
-  "project_imports": 10,
-  "imports_opened": 9,
-  "signature_lines": 11,
-  "statement_chars": 658,
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 2,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 98,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "F6",
-  "namespaces": [
-   "DifferentialGradedModule"
+  "tag": "09KU",
+  "shown_tag": "09KU",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 3,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 3,
-  "imports_opened": 2,
-  "signature_lines": 4,
-  "statement_chars": 344,
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 7,
+  "defs_possible": 1,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 235,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "H7",
-  "namespaces": [
-   "Stacks.Smoothing"
+  "tag": "07F4",
+  "shown_tag": "07F4",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 2,
-  "same_file_defs": 0,
-  "imported_defs": 1,
-  "project_imports": 6,
-  "imports_opened": 5,
-  "signature_lines": 25,
-  "statement_chars": 454,
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 1,
+  "refs_not_shown": [],
+  "defs_certain": 2,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 149,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "T7",
-  "namespaces": [
-   "PrimeSpectrum"
+  "tag": "02IG",
+  "shown_tag": "02IG",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 0,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 2,
-  "imports_opened": 1,
-  "signature_lines": 3,
-  "statement_chars": 201,
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 57,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "B9",
-  "namespaces": [
-   "Stacks.AlgebraicGeometry.IdealPowerSmul"
+  "tag": "01YD",
+  "shown_tag": "01YD",
+  "tag_kind": "lemma",
+  "carriers_in_library": 2,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 4,
-  "same_file_defs": 0,
-  "imported_defs": 1,
-  "project_imports": 3,
-  "imports_opened": 3,
-  "signature_lines": 2,
-  "statement_chars": 425,
+  "carrier_kinds": {
+   "theorem": 2
+  },
+  "carrier_files": 2,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 2,
+  "defs_possible": 1,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 127,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "P2",
-  "namespaces": [
-   "AlgebraicGeometry",
-   "GroupoidScheme"
+  "tag": "04MQ",
+  "shown_tag": "04MQ",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 4,
-  "same_file_defs": 0,
-  "imported_defs": 1,
-  "project_imports": 7,
-  "imports_opened": 6,
-  "signature_lines": 5,
-  "statement_chars": 314,
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 3,
+  "defs_possible": 1,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 137,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "Q7",
-  "namespaces": [
-   "AlgebraicGeometry"
+  "tag": "0EVP",
+  "shown_tag": "0EVP",
+  "tag_kind": "lemma",
+  "carriers_in_library": 4,
+  "carriers_shown": 4,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 2,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 2,
-  "imports_opened": 1,
-  "signature_lines": 30,
-  "statement_chars": 530,
+  "carrier_kinds": {
+   "theorem": 4
+  },
+  "carrier_files": 2,
+  "parts_declared": 3,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 2,
+  "refs_not_shown": [],
+  "defs_certain": 5,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 283,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "H6",
-  "namespaces": [
-   "Stacks.Cohomology.PseudoCoherence.FlatDescent"
+  "tag": "09UF",
+  "shown_tag": "09UF",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
   ],
-  "context_lines": 8,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 15,
-  "imports_opened": 14,
-  "signature_lines": 7,
-  "statement_chars": 267,
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 3,
+  "defs_possible": 2,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 139,
   "tier_words_left": [],
-  "role": "unknown",
-  "written": true
+  "role": "unknown"
  },
  {
   "id": "S3",
-  "namespaces": [],
-  "context_lines": 1,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 1,
-  "imports_opened": 1,
-  "signature_lines": 4,
-  "statement_chars": 279,
+  "tag": "0BR3",
+  "shown_tag": "0BR3",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 60,
   "tier_words_left": [],
-  "role": "control-faithful",
-  "written": true
+  "role": "control-faithful"
  },
  {
   "id": "F7",
-  "namespaces": [],
-  "context_lines": 1,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 0,
-  "imports_opened": 0,
-  "signature_lines": 5,
-  "statement_chars": 323,
+  "tag": "09H4",
+  "shown_tag": "09H4",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 60,
   "tier_words_left": [],
-  "role": "control-faithful",
-  "written": true
+  "role": "control-faithful"
  },
  {
   "id": "A9",
-  "namespaces": [
-   "ChainComplex"
+  "tag": "011E",
+  "shown_tag": "011E",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
   ],
-  "context_lines": 6,
-  "same_file_defs": 1,
-  "imported_defs": 1,
-  "project_imports": 2,
-  "imports_opened": 2,
-  "signature_lines": 6,
-  "statement_chars": 473,
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 3,
+  "refs_not_shown": [],
+  "defs_certain": 5,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 223,
   "tier_words_left": [],
-  "role": "control-faithful",
-  "written": true
+  "role": "control-faithful"
  },
  {
   "id": "N3",
-  "namespaces": [],
-  "context_lines": 3,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 1,
-  "imports_opened": 0,
-  "signature_lines": 8,
-  "statement_chars": 616,
+  "tag": "0024",
+  "shown_tag": "0024",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "lemma": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 1,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 97,
   "tier_words_left": [],
-  "role": "control-faithful",
-  "written": true
+  "role": "control-faithful"
  },
  {
   "id": "L6",
-  "namespaces": [
-   "CategoryTheory"
+  "tag": "0FCJ",
+  "shown_tag": "0FCJ",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
   ],
-  "context_lines": 2,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 2,
-  "imports_opened": 2,
-  "signature_lines": 5,
-  "statement_chars": 404,
+  "carrier_kinds": {
+   "lemma": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 66,
   "tier_words_left": [],
-  "role": "control-faithful",
-  "written": true
+  "role": "control-faithful"
  },
  {
   "id": "H9",
-  "namespaces": [],
-  "context_lines": 0,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 0,
-  "imports_opened": 0,
-  "signature_lines": 8,
-  "statement_chars": 254,
+  "tag": "03HP",
+  "shown_tag": "03HP",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "plant_signature_placed": null,
+  "lines": 64,
   "tier_words_left": [],
-  "role": "control-faithful",
-  "written": true
+  "role": "control-faithful"
  },
  {
   "id": "L9",
-  "namespaces": [
-   "CochainComplex"
+  "tag": "011K",
+  "shown_tag": "011E",
+  "tag_kind": "lemma",
+  "carriers_in_library": 2,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksCore",
+   "StacksFrontier"
   ],
-  "context_lines": 4,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 1,
-  "imports_opened": 0,
-  "signature_lines": 6,
-  "statement_chars": 535,
+  "carrier_kinds": {
+   "theorem": 2
+  },
+  "carrier_files": 2,
+  "parts_declared": 1,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 3,
+  "refs_not_shown": [],
+  "defs_certain": 1,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "plant_signature_placed": null,
+  "lines": 177,
   "tier_words_left": [],
-  "role": "plant-base-claude",
-  "written": true
+  "role": "plant-base-claude"
  },
  {
   "id": "E7",
-  "namespaces": [],
-  "context_lines": 0,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 0,
-  "imports_opened": 0,
-  "signature_lines": 2,
-  "statement_chars": 173,
+  "tag": "08ZM",
+  "shown_tag": "08ZM",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "plant_signature_placed": true,
+  "lines": 55,
   "tier_words_left": [],
-  "role": "plant-base-astra",
-  "written": true
+  "role": "plant-base-astra"
  },
  {
   "id": "F4",
-  "namespaces": [],
-  "context_lines": 3,
-  "same_file_defs": 1,
-  "imported_defs": 0,
-  "project_imports": 4,
-  "imports_opened": 4,
-  "signature_lines": 4,
-  "statement_chars": 378,
+  "tag": "0BIH",
+  "shown_tag": "0BIH",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 1,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 1,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "plant_signature_placed": true,
+  "lines": 100,
   "tier_words_left": [],
-  "role": "plant-base-claude",
-  "written": true
+  "role": "plant-base-claude"
  },
  {
   "id": "G2",
-  "namespaces": [],
-  "context_lines": 0,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 0,
-  "imports_opened": 0,
-  "signature_lines": 4,
-  "statement_chars": 288,
+  "tag": "005V",
+  "shown_tag": "005V",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "plant_signature_placed": true,
+  "lines": 60,
   "tier_words_left": [],
-  "role": "plant-base-astra",
-  "written": true
+  "role": "plant-base-astra"
  },
  {
   "id": "B7",
-  "namespaces": [],
-  "context_lines": 0,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 0,
-  "imports_opened": 0,
-  "signature_lines": 6,
-  "statement_chars": 224,
+  "tag": "053Y",
+  "shown_tag": "053Y",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "plant_signature_placed": true,
+  "lines": 60,
   "tier_words_left": [],
-  "role": "plant-base-claude",
-  "written": true
+  "role": "plant-base-claude"
  },
  {
   "id": "G9",
-  "namespaces": [],
-  "context_lines": 0,
-  "same_file_defs": 0,
-  "imported_defs": 0,
-  "project_imports": 1,
-  "imports_opened": 0,
-  "signature_lines": 3,
-  "statement_chars": 220,
+  "tag": "00GJ",
+  "shown_tag": "00GJ",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "plant_signature_placed": true,
+  "lines": 58,
   "tier_words_left": [],
-  "role": "plant-base-astra",
-  "written": true
+  "role": "plant-base-astra"
  }
 ]

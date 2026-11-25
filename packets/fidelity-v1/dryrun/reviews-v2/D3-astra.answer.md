@@ -1,0 +1,3 @@
+**Acceptable.** Declaration 3 states that no nonzero polynomial over ℚ vanishes at π. This supplies the hypothesis of declaration 4 with \(k=\mathbf Q\), \(K=\mathbf R\), and \(x=\pi\), yielding exactly the pure transcendence of \(\mathbf Q(\pi)\) stated in declaration 2. Declaration 1 gives the asserted isomorphism \(\mathbf Q(\pi)\cong\mathbf Q(x)\) as a ℚ-algebra equivalence.
+
+The verdict would change to defective if declaration 1 required an additional hypothesis for that isomorphism that the packet did not establish. Its displayed type is unconditional.

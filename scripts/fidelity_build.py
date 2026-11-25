@@ -1,21 +1,38 @@
-"""Build reviewer packets and coordinator records for the fidelity set from its manifest.
+"""Build reviewer packets for the fidelity set. Second version: the unit is the tag.
 
-Usage: python fidelity_build.py <lean-repo> <text-repo> <coordinator-repo> <packets-repo>
+Usage: python fidelity_build.py <lean-repo> <text-repo> <index-dir> <coordinator-dir>
+           <packets-dir> [<mathlib-repo>]
 
-Reviewer folders go to <packets-repo>/<ID>/packet.md. Coordinator-only material (the unaltered
-base of each plant, the per-packet build report) goes under
-<coordinator-repo>/packets/fidelity-v1/. A plant is built only when
-packets/fidelity-v1/plants/<ID>.json exists; it supplies the altered signature and, optionally,
-another tag whose text replaces the true one.
+With <mathlib-repo> (Mathlib at the commit the library pins), a tag registered on a Mathlib
+declaration with `add_to_stacks` shows that declaration's statement too.
+
+A packet shows a Stacks tag, the statements that tag refers to, EVERY declaration in the library
+that carries the tag (not only the one that was drawn), the context each is stated in, and the
+project definitions they use, searched across the whole library and followed two levels deep.
+Proofs, docstrings, comments, paths and imports are left out.
+
+What changed from the first version, and why:
+- One drawn declaration was shown as if it claimed the whole tag. Tags are often split over
+  several declarations and files, so a correct library looked "weaker". Now all carriers are
+  shown and the question is about them together.
+- Definitions were looked up only in the same file and its direct imports, so reviewers could
+  not judge statements that leaned on a project definition further away.
+- A tag that says "notation as in Lemma X" was shown without Lemma X.
+
+<coordinator-dir>/packets/fidelity-v1/manifest.json lists the packets. A plant is applied when
+plants/<ID>.json exists: `signature` replaces the signature of the drawn declaration, and
+`statement_tag` shows the declarations under another tag's number and text (a mis-tag).
 """
 from __future__ import annotations
 
+import collections
 import json
 import os
 import re
+import subprocess
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so `python -I` finds the lib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fidelity_lib as fl  # noqa: E402
 
 SCOPE_OPEN = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:public|private|noncomputable)\s+)*"
@@ -23,23 +40,128 @@ SCOPE_OPEN = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:public|private|noncomputable
 SCOPE_KEEP = re.compile(r"^(universe|variable|open|include|omit|local\s+(?:notation|infixl?|"
                         r"infixr|prefix|postfix)|scoped\s+notation|notation|"
                         r"attribute\s+\[local)\b")
-IMPORT_RE = re.compile(r"^(?:public\s+)?import\s+(Stacks(?:Core|Frontier)\.[\w.']+)", re.M)
 TOKEN_SPLIT = re.compile(r"[\s()\[\]{}⟨⟩,:=→↔∀∃λ|+\-*/<>≤≥≠∣^@#$%&;\"«»]+")
+REF_RE = re.compile(r"\\ref\{([^}]+)\}")
 DEF_KINDS = ("def", "abbrev", "structure", "class", "inductive")
-MAX_IMPORTS = 25
-MAX_DEF_LINES = 40
+FULL_TEXT_KINDS = DEF_KINDS  # a tagged definition's body is its content
+MAX_BODY_LINES = 40
+MAX_DEFS = 16
+MAX_REFS = 6
+MAX_CARRIERS = 12
+REF_KINDS = ("lemma", "proposition", "theorem", "definition", "situation", "remark", "example")
 TIER_WORDS = re.compile(r"StacksCore|StacksFrontier|Frontier|AxiomProver|Axiom", re.I)
 
 INSTRUCTION = """\
-Does the Lean statement say what the Stacks tag says? Answer one of: faithful; more general;
-weaker; different statement; cannot determine from this packet. For weaker or different, name
-the first discrepancy: the added hypothesis, the missing clause or the changed conclusion. For
-cannot determine, name the identifier whose meaning you need. State the narrowest conclusion
-your evidence supports and what would change your verdict."""
+The Lean declarations below all carry one Stacks Project tag. A comment inside an attribute says
+which part of the tag that declaration covers; with no comment it is offered for the tag as a
+whole. Taken together, do the declarations state what the tag states?
+
+Answer one of:
+- acceptable: together they state the tag, or something more general;
+- defective: some clause of the tag is stated more weakly, or is stated by none of them, or a
+  declaration states something else;
+- cannot determine from this packet.
+
+For defective, name the first discrepancy: which declaration, and the added hypothesis, the
+missing clause or the changed conclusion. For cannot determine, name the identifier or the
+reference whose meaning you need. State the narrowest conclusion your evidence supports and
+what would change your verdict."""
+
+
+class Library:
+    """Cached access to files of the Lean library and to the whole-library index."""
+
+    def __init__(self, repo: str, index_dir: str, mathlib: str | None = None):
+        self.repo = repo
+        self.mathlib = mathlib
+        self.files: dict[str, dict] = {}
+        self.tags = collections.defaultdict(list)
+        self.added = collections.defaultdict(list)
+        self.defs = collections.defaultdict(list)
+        with open(os.path.join(index_dir, "tags.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                self.tags[r["tag"]].append(r)
+        with open(os.path.join(index_dir, "added.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                self.added[r["tag"]].append(r)
+        with open(os.path.join(index_dir, "defs.tsv"), encoding="utf-8") as f:
+            for line in f:
+                last, full, kind, path = line.rstrip("\n").split("\t")
+                self.defs[last].append((full, kind, path))
+        self.imports: dict[str, list[str]] = {}
+        with open(os.path.join(index_dir, "imports.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                path, mods = json.loads(line)
+                self.imports[path] = mods
+        self._visible: dict[str, set[str]] = {}
+
+    def visible(self, path: str) -> set[str]:
+        """The file and every project file it imports, directly or not. A definition outside
+        this set cannot be what a name in the file refers to."""
+        if path not in self._visible:
+            seen, stack = {path}, [path]
+            while stack:
+                for m in self.imports.get(stack.pop(), []):
+                    if m not in seen:
+                        seen.add(m)
+                        stack.append(m)
+            self._visible[path] = seen
+        return self._visible[path]
+
+    def file(self, path: str) -> dict:
+        if path not in self.files:
+            src = fl.strip_comments(fl.git_show(self.repo, fl.LEAN_COMMIT, path))
+            decls = fl.parse_decls(src)
+            for d in decls:
+                ns, _ = scope_at(src, d["start"])
+                n = d["name"]
+                d["full"] = n[7:] if n.startswith("_root_.") else ".".join(ns + [n]) if n else ""
+            self.files[path] = {"src": src, "decls": decls}
+        return self.files[path]
+
+
+MATHLIB_COMMIT = "56a005855ea17e0b0958f73ec801ae140b0a1679"  # from the library's lake-manifest
+_EXTERNAL: dict[tuple[str, str], tuple | None] = {}
+
+
+def find_external(repo: str, rev: str, name: str):
+    """Locate a declaration by full name in another repository (Mathlib, or the library itself
+    for an untagged theorem). Returns (shown text, namespaces, context lines) or None."""
+    if (repo, name) in _EXTERNAL:
+        return _EXTERNAL[(repo, name)]
+    last = re.escape(name.split(".")[-1])
+    pat = (r"^(@\[.*\] *)?((private|protected|noncomputable|nonrec|public) +)*"
+           r"(theorem|lemma|def|abbrev|instance|structure|class|inductive) +([^ ]*\.)?"
+           + last + r"( |$|:|\{|\(|\[)")
+    res = subprocess.run(["git", "-C", repo, "grep", "-l", "-E", pat, rev, "--", "*.lean"],
+                         capture_output=True)
+    files = [l.split(":", 1)[1] for l in res.stdout.decode("utf-8", "replace").splitlines()]
+    exact, suffix = None, []
+    for path in files[:40]:
+        src = fl.strip_comments(fl.git_show(repo, rev, path))
+        for d in fl.parse_decls(src):
+            if d["name"].split(".")[-1] != name.split(".")[-1]:
+                continue
+            ns, ctx = scope_at(src, d["attr_start"])
+            n = d["name"]
+            full = n[7:] if n.startswith("_root_.") else ".".join(ns + [n])
+            hit = (shown(src, d), ns, ctx, path)
+            if full == name:
+                exact = hit
+                break
+            if full.endswith("." + name):
+                suffix.append(hit)
+        if exact:
+            break
+    out = exact or (suffix[0] if len(suffix) == 1 else None)
+    _EXTERNAL[(repo, name)] = out
+    return out
 
 
 def scope_at(src: str, upto: int) -> tuple[list[str], list[str]]:
-    """(open namespaces, context lines in scope) at offset `upto` of comment-stripped source."""
+    """(open namespaces, context lines in scope) at an offset of comment-stripped source."""
     frames = [{"ns": None, "lines": []}]
     lines = src[:upto].split("\n")
     i = 0
@@ -59,13 +181,20 @@ def scope_at(src: str, upto: int) -> tuple[list[str], list[str]]:
             if not block[-1].rstrip().endswith(" in"):  # `... in` binds one command only
                 frames[-1]["lines"].append("\n".join(block))
         i += 1
-    ns = [f["ns"] for f in frames if f["ns"]]
-    ctx = [l for f in frames for l in f["lines"]]
-    return ns, ctx
+    return [f["ns"] for f in frames if f["ns"]], [l for f in frames for l in f["lines"]]
+
+
+def opened(ctx: list[str]) -> list[str]:
+    out = []
+    for line in ctx:
+        m = re.match(r"open\s+(?:scoped\s+)?(.*)", line, re.S)
+        if m:
+            out += re.split(r"\bhiding\b|\(|\bin\b|\brenaming\b", m.group(1))[0].split()
+    return out
 
 
 def decl_text(src: str, d: dict) -> str:
-    """Full text of a declaration: from its attributes to the next column-0 line."""
+    """Full text of a declaration, from its keyword to the next column-0 line."""
     nl = src.find("\n", d["start"])
     end = len(src)
     while nl >= 0:
@@ -74,145 +203,283 @@ def decl_text(src: str, d: dict) -> str:
             end = nl
             break
         nl = src.find("\n", nl + 1)
-    return src[d["attr_start"]:end].rstrip()
+    text = src[d["start"]:end].rstrip()
+    body = text.split("\n")
+    if len(body) > MAX_BODY_LINES:
+        text = "\n".join(body[:MAX_BODY_LINES]) + "\n  -- (truncated)"
+    return text
 
 
-def tokens(sig: str) -> set[str]:
-    return {t.strip(".") for t in TOKEN_SPLIT.split(sig) if t.strip(".")}
+def shown(src: str, d: dict) -> str:
+    """What a reviewer sees of a declaration: a definition in full, anything else up to `:=`."""
+    if d["kind"] in FULL_TEXT_KINDS or d["sig"] is None:
+        return decl_text(src, d)
+    return d["sig"]
 
 
-def referenced(full: str, toks: set[str]) -> bool:
-    return any(full == t or full.endswith("." + t) for t in toks)
+def tokens(text: str) -> set[str]:
+    return {t.strip(".") for t in TOKEN_SPLIT.split(text) if t.strip(".")}
 
 
-def defs_in(src: str, toks: set[str], before: int | None = None) -> list[str]:
+def resolve(tok: str, ns: list[str], ops: list[str], lib: Library):
+    """Project definitions a token may name: [(full, kind, path, certainty)].
+    `certain` when the token is dotted or the definition sits in an enclosing namespace or at
+    the root; `possible` when it is reached through an `open`, since a Mathlib declaration with
+    the same short name may be the one meant."""
+    enclosing = {""}
+    for n in ns:
+        parts = n.split(".")
+        for i in range(1, len(parts) + 1):
+            enclosing.add(".".join(parts[:i]))
+    joined = ".".join(ns)
+    if joined:
+        enclosing.add(joined)
     out = []
-    for d in fl.parse_decls(src):
-        if d["kind"] not in DEF_KINDS or not d["name"]:
-            continue
-        if before is not None and d["start"] >= before:
-            continue
-        ns, ctx = scope_at(src, d["attr_start"])
-        full = ".".join(ns + [d["name"]])
-        if referenced(full, toks):
-            text = decl_text(src, d)
-            body = text.split("\n")
-            if len(body) > MAX_DEF_LINES:
-                text = "\n".join(body[:MAX_DEF_LINES]) + "\n  -- (truncated)"
-            head = "-- full name: %s\n" % full if ns else ""
-            binders = [c for c in ctx if c.startswith(("variable", "universe"))]
-            if binders:
-                head += "-- in scope where it is defined:\n" + "\n".join(binders) + "\n"
-            out.append(head + text)
+    for full, kind, path in lib.defs.get(tok.split(".")[-1], []):
+        if full == tok:
+            out.append((full, kind, path, "certain"))
+        elif full.endswith("." + tok):
+            prefix = full[:-len(tok) - 1]
+            if "." in tok or prefix in enclosing:
+                out.append((full, kind, path, "certain"))
+            elif prefix in ops or any(prefix == e + "." + o for e in enclosing for o in ops):
+                out.append((full, kind, path, "possible"))
     return out
 
 
-def scrub(text: str) -> str:
-    """Remove tier-revealing module prefixes that survive inside definitions."""
-    return re.sub(r"Stacks(?:Core|Frontier)\.", "Stacks.", text)
+BINDER_RE = re.compile(r"[({\[⦃]\s*([^:()\[\]{}⦃⦄]+?)\s*:(?!=)")
+QUANT_RE = re.compile(r"[∀∃λ]\s*\(?\s*([^,:()]+?)\s*:(?!=)")
 
 
-def build_one(p: dict, lean_repo: str, text_repo: str, tags: dict[str, str], plant: dict | None):
-    raw = fl.git_show(lean_repo, fl.LEAN_COMMIT, p["path"])
-    src = fl.strip_comments(raw)
-    target = next(d for d in fl.parse_decls(src) if d["name"] == p["decl"]
-                  and (p["tag"], False) in fl.stacks_tags(d["attrs"]))
-    sig = target["sig"]
-    ns, ctx = scope_at(src, target["attr_start"])
-    toks = tokens(sig)
-    same = defs_in(src, toks, before=target["start"])
-    imported, opened = [], []
-    names = IMPORT_RE.findall(raw)
-    for mod in names[:MAX_IMPORTS]:
-        path = mod.replace(".", "/") + ".lean"
-        if "/Tactic/" in path:
+def bound_names(text: str) -> set[str]:
+    """Names a text binds itself, such as `e` in `(e : A ≃ B)`. They are not library names."""
+    out: set[str] = set()
+    for rx in (BINDER_RE, QUANT_RE):
+        for m in rx.finditer(text):
+            out.update(m.group(1).split())
+    return out
+
+
+def definition_closure(seeds: list[tuple[str, list[str], list[str], str]], skip: set[str],
+                       lib: Library, depth: int = 2):
+    """Definitions used by the seed texts, followed `depth` levels. Each seed is
+    (text, namespaces, opened namespaces, path of the file it is in)."""
+    found: dict[str, dict] = {}
+    frontier = seeds
+    for level in range(depth):
+        nxt = []
+        for text, ns, ops, here in frontier:
+            local = bound_names(text)
+            can_see = lib.visible(here) if here else set()
+            for tok in sorted(tokens(text) - local):
+                for full, kind, path, how in resolve(tok, ns, ops, lib):
+                    if full in skip or full in found or path not in can_see:
+                        continue
+                    f = lib.file(path)
+                    d = next((x for x in f["decls"] if x["full"] == full
+                              and x["kind"] == kind), None)
+                    if d is None:
+                        continue
+                    body = decl_text(f["src"], d)
+                    if path != here and re.match(r"(?:\w+\s+)*private\b", body):
+                        continue  # a private definition is visible only in its own file
+                    dns, dctx = scope_at(f["src"], d["attr_start"])
+                    binders = [c for c in dctx if c.startswith(("variable", "universe"))]
+                    found[full] = {"full": full, "text": body, "how": how, "level": level,
+                                   "binders": binders}
+                    # the variables a definition is stated under are bound names for it
+                    nxt.append((body + "\n" + "\n".join(binders), dns, opened(dctx), path))
+        frontier = nxt
+    order = sorted(found.values(), key=lambda r: (r["how"] != "certain", r["level"], r["full"]))
+    return order[:MAX_DEFS], max(0, len(order) - MAX_DEFS)
+
+
+def references(text_repo: str, label: str, tex: str, depth: int = 2):
+    """Statements the tag text points at with \\ref, followed `depth` levels."""
+    chapter = fl.LABEL_RE.match(label).group(1)
+    got: dict[str, str] = {}
+    missing: list[str] = []
+    frontier = [tex]
+    for _ in range(depth):
+        nxt = []
+        for body in frontier:
+            for ref in REF_RE.findall(body):
+                m = fl.LABEL_RE.match(ref)
+                full = ref if (m and m.group(1)) else chapter + "-" + ref
+                m = fl.LABEL_RE.match(full)
+                if full in got or full == label or not m:
+                    continue
+                if m.group(2) not in REF_KINDS:
+                    if full not in missing:
+                        missing.append(full)
+                    continue
+                st = fl.tag_statement(text_repo, full)
+                if st is None:
+                    if full not in missing:
+                        missing.append(full)
+                    continue
+                got[full] = st[1]
+                nxt.append(st[1])
+        frontier = nxt
+    items = list(got.items())
+    return items[:MAX_REFS], missing + [k for k, _ in items[MAX_REFS:]]
+
+
+def build_packet(pid: str, tag: str, lib: Library, text_repo: str, tags: dict[str, str],
+                 plant: dict | None = None, drawn: tuple[str, str] | None = None):
+    """Returns (packet text, report). `drawn` is (path, short name) of the declaration a plant
+    alters."""
+    shown_tag = (plant or {}).get("statement_tag") or tag
+    label = tags[shown_tag]
+    kind, tex = fl.tag_statement(text_repo, label)
+    refs, refs_missing = references(text_repo, label, tex)
+    rows = sorted(lib.tags.get(tag, []), key=lambda r: (r["path"], r["name"]))
+    blocks, seeds, skip, altered = [], [], set(), False
+    for r in rows[:MAX_CARRIERS]:
+        f = lib.file(r["path"])
+        d = next((x for x in f["decls"] if x["full"] == r["name"]
+                  and any(t == tag for t, _ in fl.stacks_tags(x["attrs"]))), None)
+        if d is None:
             continue
-        try:
-            isrc = fl.strip_comments(fl.git_show(lean_repo, fl.LEAN_COMMIT, path))
-        except Exception:
+        ns, ctx = scope_at(f["src"], d["attr_start"])
+        body = shown(f["src"], d)
+        if plant and plant.get("signature") and drawn and r["path"] == drawn[0] \
+                and d["name"] == drawn[1]:
+            body, altered = plant["signature"], True
+        attr = '@[stacks %s "%s"]' % (shown_tag, r["part"]) if r["part"] else \
+            "@[stacks %s]" % shown_tag
+        context = "\n".join(["namespace " + n for n in ns] + ctx)
+        blocks.append((context, attr + "\n" + body))
+        # variables in scope are bound names too, and they carry types that use definitions
+        seeds.append((body + "\n" + "\n".join(c for c in ctx if c.startswith("variable")),
+                      ns, opened(ctx), r["path"]))
+        skip.add(r["name"])
+    # Tags registered on declarations that live outside the tagged files, usually in Mathlib.
+    reg_unresolved = []
+    for r in lib.added.get(tag, []):
+        hit = find_external(lib.mathlib, MATHLIB_COMMIT, r["name"]) if lib.mathlib else None
+        where = "Mathlib"
+        if hit is None:
+            hit = find_external(lib.repo, fl.LEAN_COMMIT, r["name"])
+            where = "library"
+        if hit is None:
+            reg_unresolved.append(r)
             continue
-        opened.append(path)
-        imported.extend(defs_in(isrc, toks))
-    kind, tex = fl.tag_statement(text_repo, p["label"])
-    shown_tag, shown_tex, shown_sig = p["tag"], tex, sig
-    if plant:
-        shown_sig = plant.get("signature", sig)
-        if plant.get("statement_tag"):
-            # a mis-tag: the attribute and the text both show the wrong tag
-            shown_tag = plant["statement_tag"]
-            shown_tex = fl.tag_statement(text_repo, tags[shown_tag])[1]
-    parts = [
-        "# Packet %s" % p["id"], "",
-        "## Question", "", INSTRUCTION, "",
-        "The proof is machine-checked and is not in question. Proofs, comments and docstrings "
-        "have been removed.", "",
-        "## Stacks Project statement (tag %s)" % shown_tag, "", "```tex", shown_tex, "```", "",
-        "Statement from the Stacks Project, GNU Free Documentation License.", "",
-        "## Lean statement", "", "```lean", "@[stacks %s]" % shown_tag, shown_sig, "```", "",
-        "## Context in scope", "", "```lean",
-        "\n".join(["namespace " + n for n in ns] + ctx) or "-- none", "```", "",
-        "## Project definitions the statement uses", "",
-    ]
-    if same or imported:
-        if same:
-            parts += ["From the same file:", "", "```lean", "\n\n".join(same), "```", ""]
-        if imported:
-            parts += ["From directly imported project modules:", "", "```lean",
-                      "\n\n".join(imported), "```", ""]
-        parts += ["Any other identifier is Mathlib's or is defined further away in the library.",
-                  ""]
+        body, ns, ctx, where_path = hit
+        attr = 'add_to_stacks %s %s%s' % (shown_tag, r["name"],
+                                          ' "%s"' % r["part"] if r["part"] else "")
+        context = "\n".join(["namespace " + n for n in ns] + ctx)
+        blocks.append((context, "-- registered with: " + attr + "\n" + body))
+        if where == "library":
+            seeds.append((body, ns, opened(ctx), where_path))
+    defs, defs_dropped = definition_closure(seeds, skip, lib)
+    parts = ["# Packet %s" % pid, "", "## Question", "", INSTRUCTION, "",
+             "The proofs are machine-checked and are not in question. Proofs, comments and "
+             "docstrings have been removed.", "",
+             "## Stacks Project statement (tag %s)" % shown_tag, "", "```tex", tex, "```", ""]
+    if refs:
+        parts += ["### Statements it refers to", ""]
+        for name, body in refs:
+            parts += ["`%s`:" % name, "", "```tex", body, "```", ""]
+    if refs_missing:
+        parts += ["Referred to but not shown: " + ", ".join("`%s`" % m for m in refs_missing)
+                  + ".", ""]
+    parts += ["Statements from the Stacks Project, GNU Free Documentation License.", "",
+              "## Lean declarations carrying tag %s (%d)" % (shown_tag, len(blocks)), ""]
+    last_ctx = None
+    for n, (context, body) in enumerate(blocks, 1):
+        parts += ["### Declaration %d" % n, ""]
+        if context != last_ctx:
+            parts += ["In scope:", "", "```lean", context or "-- nothing", "```", ""]
+            last_ctx = context
+        else:
+            parts += ["In scope: the same as for the previous declaration.", ""]
+        parts += ["```lean", body, "```", ""]
+    if len(rows) > MAX_CARRIERS:
+        parts += ["%d further declarations carry this tag and are not shown."
+                  % (len(rows) - MAX_CARRIERS), ""]
+    reg = lib.added.get(tag, [])
+    if reg_unresolved:
+        parts += ["### Registered elsewhere, statement not found", "",
+                  "The tag is also registered on these declarations. Their statements could "
+                  "not be located and are not in this packet.", ""]
+        parts += ["- `%s`%s" % (r["name"], ' ("%s")' % r["part"] if r["part"] else "")
+                  for r in reg_unresolved] + [""]
+    parts += ["## Project definitions the declarations use", ""]
+    if defs:
+        parts += ["Found anywhere in the library, followed two levels deep. \"Possible\" means "
+                  "the short name is reached through an `open`, so a Mathlib declaration of the "
+                  "same name may be the one meant.", ""]
+        for r in defs:
+            head = "-- %s%s\n" % (r["full"], "  (possible match)" if r["how"] != "certain" else "")
+            if r["binders"]:
+                head += "-- in scope where it is defined:\n" + "\n".join(r["binders"]) + "\n"
+            parts += ["```lean", head + r["text"], "```", ""]
+        if defs_dropped:
+            parts += ["%d further project definitions are used and not shown." % defs_dropped, ""]
     else:
-        parts += ["None found in the same file or its direct project imports. Every other "
-                  "identifier is Mathlib's or is defined further away in the library.", ""]
-    packet = scrub("\n".join(parts))
+        parts += ["None found in the library.", ""]
+    parts += ["Any identifier not defined above is Mathlib's or Lean's.", ""]
+    packet = re.sub(r"Stacks(?:Core|Frontier)\.", "Stacks.", "\n".join(parts))
     report = {
-        "id": p["id"], "namespaces": ns, "context_lines": len(ctx),
-        "same_file_defs": len(same), "imported_defs": len(imported),
-        "project_imports": len(names), "imports_opened": len(opened),
-        "signature_lines": sig.count("\n") + 1, "statement_chars": len(tex),
+        "id": pid, "tag": tag, "shown_tag": shown_tag, "tag_kind": kind,
+        "carriers_in_library": len(rows), "carriers_shown": len(blocks),
+        "carrier_tiers": sorted({r["tier"] for r in rows}),
+        "carrier_kinds": dict(collections.Counter(r["kind"] for r in rows)),
+        "carrier_files": len({r["path"] for r in rows}),
+        "parts_declared": sum(1 for r in rows if r["part"]),
+        "mathlib_registrations": len(reg),
+        "registrations_not_found": [r["name"] for r in reg_unresolved],
+        "refs_shown": len(refs),
+        "refs_not_shown": refs_missing, "defs_certain": sum(1 for r in defs
+                                                             if r["how"] == "certain"),
+        "defs_possible": sum(1 for r in defs if r["how"] != "certain"),
+        "defs_dropped": defs_dropped, "plant_applied": bool(plant),
+        "plant_signature_placed": altered if plant and plant.get("signature") else None,
+        "lines": packet.count("\n") + 1,
         "tier_words_left": sorted(set(TIER_WORDS.findall(packet))),
     }
-    return packet, report, {"sig": sig, "tex": tex, "kind": kind, "raw": raw}
+    return packet, report
 
 
 def main() -> None:
-    lean_repo, text_repo, cr, cp = sys.argv[1:5]
+    lean_repo, text_repo, index_dir, cr, cp = sys.argv[1:6]
     base = os.path.join(cr, "packets", "fidelity-v1")
     with open(os.path.join(base, "manifest.json"), encoding="utf-8") as f:
         manifest = json.load(f)
+    lib = Library(lean_repo, index_dir, sys.argv[6] if len(sys.argv) > 6 else None)
     tags = fl.load_tags(text_repo)
     reports = []
     for p in manifest["packets"]:
         plant = None
-        is_plant = p["role"].startswith("plant-base")
-        if is_plant:
-            pf = os.path.join(base, "plants", p["id"] + ".json")
-            if os.path.exists(pf):
-                with open(pf, encoding="utf-8") as f:
-                    plant = json.load(f)
-        packet, report, mat = build_one(p, lean_repo, text_repo, tags, plant)
+        pf = os.path.join(base, "plants", p["id"] + ".json")
+        if os.path.exists(pf):
+            with open(pf, encoding="utf-8") as f:
+                plant = json.load(f)
+        drawn = (p["path"], p["decl"])
+        packet, report = build_packet(p["id"], p["tag"], lib, text_repo, tags, plant, drawn)
         report["role"] = p["role"]
-        if is_plant:
+        if p["role"].startswith("plant-base"):
             os.makedirs(os.path.join(base, "bases"), exist_ok=True)
-            unaltered, _, _ = build_one(p, lean_repo, text_repo, tags, None)
+            plain, _ = build_packet(p["id"], p["tag"], lib, text_repo, tags)
             with open(os.path.join(base, "bases", p["id"] + ".md"), "w", encoding="utf-8",
                       newline="\n") as f:
-                f.write("<!-- Coordinator only: the unaltered base of a plant. -->\n" + unaltered)
-        report["written"] = bool(plant) or not is_plant
-        if report["written"]:
-            os.makedirs(os.path.join(cp, p["id"]), exist_ok=True)
-            with open(os.path.join(cp, p["id"], "packet.md"), "w", encoding="utf-8",
-                      newline="\n") as f:
-                f.write(packet)
+                f.write("<!-- Coordinator only: the unaltered base of a plant. -->\n" + plain)
+        os.makedirs(os.path.join(cp, p["id"]), exist_ok=True)
+        with open(os.path.join(cp, p["id"], "packet.md"), "w", encoding="utf-8",
+                  newline="\n") as f:
+            f.write(packet)
         reports.append(report)
     with open(os.path.join(base, "build-report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(reports, f, indent=1, ensure_ascii=False)
         f.write("\n")
     for r in reports:
-        print(r["id"], r["role"], "written" if r["written"] else "awaiting plant",
-              "sig", r["signature_lines"], "ctx", r["context_lines"],
-              "defs", r["same_file_defs"], "+", r["imported_defs"],
-              "leak", r["tier_words_left"])
+        print(r["id"], r["role"], "carriers", r["carriers_in_library"], r["carrier_tiers"],
+              "files", r["carrier_files"], "parts", r["parts_declared"],
+              "mathlib", r["mathlib_registrations"], "refs", r["refs_shown"],
+              "+%d" % len(r["refs_not_shown"]), "defs", r["defs_certain"], "+",
+              r["defs_possible"], "dropped", r["defs_dropped"], "lines", r["lines"],
+              "plant", r["plant_signature_placed"], "leak", r["tier_words_left"])
 
 
 if __name__ == "__main__":
