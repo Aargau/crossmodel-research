@@ -24,7 +24,7 @@ table says so.
 | 053V | stands / undecided | stands, edge case | stands | Read 053U: it does not exclude `f(x) = f(x')`. Checked the example by hand. | **stands** |
 | 0DS4 | stands / not a claim | stands, missing hypothesis | stands, missing hypothesis | Read the printed statement: no quasi-compactness. Checked Carbon's explicit example by hand. | **stands** |
 | 0E30 | undecided / stands | stands, proof gap | stands, proof gap | Read the printed proof and 0E2N: the hypothesis applied is absolute Tor amplitude, which fails in the example. Checked the Tor count. | **stands** (the statement is true; the printed proof has a gap) |
-| 0G8C | stands / undecided | stands, false statement | run not finished when this was written | Not verified. It is a chase through the source's sign conventions. | **stands under two models; least certain of the five** |
+| 0G8C | stands / undecided | stands, false statement | no answer: it thought for 13.5 minutes, reached its limit of 65,536 output tokens, and the quota then refused the rest | Not verified line by line. A structural argument (below) agrees with the claim. | **stands under two models; least certain of the five** |
 | 0GVN | stands / undecided | stands, missing hypothesis | no run (quota) | Read 0AIM and 0AIS: the size condition is in the source's own definition. Checked the counting argument. | **stands** |
 
 So all five move from open to standing. With 0DZ2, the totals for the 60 claims examined are
@@ -72,6 +72,18 @@ supervisor did not redo the chase. A sign claim also depends on the library's Gy
 the source's Gysin map, sign for sign; if they differed by `(−1)^{qc}` the two formulas would
 say the same thing. Nobody here checked that.
 
+What the supervisor can say without the chase: the Gysin map raises cohomological degree by
+`c`, and in the source the cup product of `H^q(Ω^p)` classes carries the usual sign for
+cohomological degree and none for form degree (it is the sheaf cup product followed by the
+wedge). A map of degree `c` commutes with multiplication by a class of degree `q` on the other
+side only up to `(−1)^{qc}`. So a sign of exactly this shape is what one expects unless the
+source's identifications absorb it, and the printed proof's "the constructions match" is where
+it would have to be absorbed. That is an argument about shape, not a verification.
+
+Carbon did not answer. It spent its whole output allowance thinking about this one packet
+(65,533 of 65,536 tokens) and was then refused by the quota. Of the six long Carbon calls
+that started, this is the only one that produced nothing, and it is the hardest of the five.
+
 **0GVN.** This looked like the size artifact of 08K6 and is not the same. For 08K6 the source's
 definitions carry no size condition and the library's fixed site creates one. Here the source's
 own definition of a formal algebraic space includes a "set theoretic condition" (0AIM), and
@@ -93,15 +105,16 @@ proviso, not a geometric error.
 - **Carbon's subscription quota ran out during this round.** It was reached about 45 minutes
   after the first call of the day, after six long calls (30,000 to 80,000 thinking tokens
   each) and eight short test calls. The CLI reported a four-hour wait. One Carbon run did not
-  start (0GVN). On this subscription Carbon cannot be used for a pass over many tags; it is a
-  tie-breaker.
+  start (0GVN) and one was cut off before it wrote anything (0G8C). On this subscription
+  Carbon cannot be used for a pass over many tags; it is a tie-breaker.
 - **The runner mislabelled the quota error as a tool step.** Fixed: an error message is now
   reported as an error.
 
 ## Limits
 
 - Nothing was compiled in Lean. No mathematician has read any of this.
-- 0G8C rests on two models' reading of sign conventions.
+- 0G8C rests on two models' reading of sign conventions, one of them conditional. Carbon gave
+  no answer on it.
 - 0GVN has no Carbon reading.
 - The first-round answers were shown to the referees. A referee who sees two earlier answers
   that lean one way may lean with them; in four of the five the earlier answers were one
