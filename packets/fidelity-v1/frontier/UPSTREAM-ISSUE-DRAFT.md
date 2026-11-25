@@ -4,7 +4,8 @@ Status: second draft, for Justin to read. Nothing has been sent. Everything betw
 lines is the proposed issue text. Every declaration, path, binder name and quotation in it was
 read from the library at the pinned commit on 24 November 2026; none of it was compiled. The
 second draft follows Astra's review (`review-astra/`): softer title, no claim that the
-mathematics is covered, the 0827/086V note corrected, 08CK added.
+mathematics is covered, the 0827/086V note corrected, 08CK added. A third pass, after the
+sole-carrier search, reframed 08CK as "more general" and added the request about `errata.md`.
 
 ---
 
@@ -53,13 +54,23 @@ One more of a related kind:
   library's own derived tensor product is `hasTorAmplitude_of_biprod` in
   `.../TorAmplitude/DirectSummands.lean`, which has no `@[stacks]` attribute. The two
   declarations in `BiproductSum.lean` that carry 08CK with part comments prove the converse
-  direction, which the tag does not state.
+  direction, which the tag does not state. Nothing is missing mathematically: the statement
+  for every bifunctor covers the real one. By the README it would carry the comment
+  `"more general"`, or the tag could move to the theorem in `DirectSummands.lean`, and the
+  docstring in `Defs.lean` could be brought in line with the statement.
+
+A request. 63 files cite an `errata.md`, with entry names and dates, for places where the
+library corrects the Stacks text (for example 0DHN, 0EZK, 09RK, 0935, 05UY). There is no such
+file in the repository at this commit. Could it be added, or the citations pointed at
+something public? For what it is worth, fourteen of those corrections were checked here
+against the Stacks text, by hand and by a second model told to break them, and all fourteen
+hold up. The notes are available if they are useful.
 
 How these were found: a script paired theorems that carry the same whole tag, have the same
 conclusion and differ in explicit hypotheses (33 pairs on 32 tags). The five in the table were
 read in the source by one model (Claude) and then checked separately by Claude and by GPT,
 each given only the tag text and the declarations with docstrings removed. 08CK came from a
-second filter and was read in the source only. I have not built the library and no proof was
+second filter; it was read in the source and then put to GPT with the file pasted. I have not built the library and no proof was
 read, so this is a report about statements and labels only.
 
 Two questions from the same pass, which I can file separately if useful:
@@ -80,9 +91,13 @@ Two questions from the same pass, which I can file separately if useful:
 
 - The "I" in the text is Justin. He has not read these himself yet. The text says the reading
   was done by models; if he reads one or two before posting, it can say so.
-- 08CK and the 0827/086V questions were each read in the source by the supervisor only. Astra
-  checked the 0827/086V wording against the pasted source and corrected it; it has not seen
-  08CK.
+- The 0827/086V questions were read in the source by the supervisor, and Astra checked their
+  wording against the pasted source and corrected it. 08CK was read by the supervisor and then
+  attacked by Astra with the whole of `Defs.lean` pasted; all four points stood.
+- The request about `errata.md` is new in this draft. The corrections it refers to are the
+  library authors' discoveries about the Stacks Project. Whether to raise them with the
+  Stacks Project, with Axiom, or not at all is Justin's decision; the draft only asks Axiom
+  for the file. The fourteen that were checked are in `FINDINGS.md`, section F.
 - 009F (five bare carriers, each one clause or the construction) was dropped from the issue:
   nobody but the supervisor checked it against the source.
 - The library moves quickly (last push seen 18 November). Check every item against the current

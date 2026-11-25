@@ -176,6 +176,33 @@ What the review says about the approach as a whole, in the supervisor's words:
 - Static packets hold the method back. The reviewers ask for one more definition, and the
   packet cannot answer. A reviewer that can open the library, or a build, would remove this.
 
+## The sole-carrier search, and what it led to
+
+Run at the user's go-ahead after Astra's review. Results are in `FINDINGS.md`, sections E and F.
+What it says about the instrument:
+
+- **The filter is cheap and mostly noise.** 198 leads, 26 removed by a denial pattern, 173 read
+  as one context line each, eight opened, one confirmed (08CK, already known). The docstring
+  phrases that flagged the rest were innocent: "restriction to", "special case", "carried into
+  itself". `_h…` binder names are not evidence of anything: in 0EC2 the proof uses them, and in
+  0AVH they are witnesses bound by `∃`.
+- **The same reading surfaced a better target by accident.** Phrases such as "the gap in the
+  source's proof" led to `scripts/fidelity_errata.py` and to about 80 tags where the library
+  says the Stacks text is wrong. This was not designed; it came from reading leads instead of
+  counting them.
+- **The right use of the second model was an attack with pasted mathematics.** For the claimed
+  errata the question needs no Lean definitions, only the Stacks statement, the section's
+  standing assumptions and the claimed counterexample. Astra, told to defeat each, answered
+  with its own counterexamples and with one "cannot decide", which was accurate about what it
+  had been given. This is the opposite of the packet reviews, where the reviewers were starved
+  of definitions.
+- **A paste can hide the deciding fact.** 0DS6 was undecided because the bundler took the
+  docstring nearest the phrase and missed the file that holds the geometric example. A reviewer
+  with access to the library would have found it.
+- **Checks on the outside world are part of the instrument now**: the public tag pages (four
+  fetched) and the Stacks Project's repository (fetched to its newest commit) were used to see
+  whether a claimed erratum is already public. Both are single-day observations.
+
 ## Still wrong or unknown
 
 - **No ground truth for "faithful".** Two models agreeing is agreement. A plant has a known

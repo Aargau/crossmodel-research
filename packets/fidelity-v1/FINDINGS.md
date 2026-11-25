@@ -142,8 +142,19 @@ eight in the source or the Stacks text.
 | 0E8S | "the side condition … is the gap in the source's proof" | A deliberate departure from the printed text. See section F |
 
 So the search found one tag whose only whole-tag statement is a stand-in (08CK) and no tag
-whose only statement silently assumes what it should prove. Astra's attack on 08CK is recorded
-in section F's table and in `frontier/review-astra/`. Limits: the filter sees only theorems
+whose only statement silently assumes what it should prove.
+
+Astra was asked to defeat the 08CK finding, with the whole of `Defs.lean` and the excerpt of
+`DirectSummands.lean` pasted (`frontier/review-astra/defeat.answer.md`). All four points stand:
+no `variable` line adds a hypothesis, the three things the docstring promises are absent, the
+untagged theorem uses the library's own `(derTensor X).tensor`, and the two part-carriers go
+the converse way. Its one correction is to the framing, and it is right: a theorem for every
+bifunctor covers the real derived tensor product by specialization, so nothing mathematical is
+missing and the tagged theorem is stronger than the tag, not weaker. In the README's terms it
+is a "more general" statement carrying a bare attribute, with a docstring that describes
+hypotheses it does not have. It should not be described as leaning on an assumption.
+
+Limits: the filter sees only theorems
 with a docstring, only the four phrase families, and only tags with exactly one whole-tag
 carrier.
 
@@ -169,8 +180,8 @@ and blamed the source, and its statement of that tag is a misformalization.
 
 Fourteen were checked, chosen because the counterexample can be judged from the text. The
 supervisor read each against the Stacks text at the pinned text commit (16 April 2026). Astra
-was then asked to defeat each claim, without being told the supervisor's reading; its column
-is filled in below once its answer is checked.
+was then asked to defeat each claim, without being told the supervisor's reading. The first
+table was written before Astra's answer came back; the second is Astra's.
 
 | Tag | What the library says is wrong | Supervisor's reading |
 | --- | --- | --- |
@@ -187,15 +198,55 @@ is filled in below once its answer is checked.
 | 0B9A | False at `d = 1` without separatedness | Plausible. Not fully checked |
 | 0EFI, 0GEJ | A sign condition on `s`, `d`; an index `a + r` printed as `a + 1` | Not checked by the supervisor |
 
-Is the Stacks Project aware? On 24 November the public pages for 0DHL, 0DHN, 0EZK and 09RK were
-fetched: all four still show the statement as printed, and each has no comments. Not checked:
-the Stacks Project's issue tracker, its recent commits, and whatever "approved" refers to.
+Astra's attack (brief, exact prompt and answer in `frontier/review-astra/`, files `DEFEAT-BRIEF.md`
+and `defeat.*`). It was told to defeat each claim and to say what it could not check. It had
+only pasted text: the Stacks statement, the opening of the section, and excerpts of the
+library's documentation.
+
+| Tag | Astra's verdict | What it added, and what the supervisor checked of that |
+| --- | --- | --- |
+| 0DHN | Stands: false for unrestricted coefficients | Worked the cusp example through a Mayer–Vietoris sequence on the Čech nerve: `H¹(E, ℚ)` injects into what descent would identify with `H²(X, ℚ) = 0`. Notes that a torsion-only citation alone would show only a gap in the proof. Uses, from memory, the vanishing of higher étale cohomology of `ℚ` on a normal scheme |
+| 0EZK | Stands: false for plain submersivity | Same computation as the supervisor's, done independently: the equation factors as `(z + t)(z + t + 1)` |
+| 09RK | Stands: false for `j` | Agrees with the supervisor's check |
+| 0935 (1) | Stands | Its own witness: the two-point discrete space, where the coproduct of two terminal sheaves has four sections and the coproduct of the section sets has two. Avoids any convention about the empty cover |
+| 05UY | Stands | Its own computation on presheaves on the parallel pair: three classes against one |
+| 0E8S | Stands | A stronger witness than the supervisor's: `X = Spec k[t]/(t²)`, `V = k·t`. So the failure does not depend on `V = 0`. Checked by the supervisor |
+| 0C5H | Stands | Notes that the definition of "regular" is not in the paste |
+| 0BIC | Stands, for two separate reasons | Besides the infinite union: on two planes, `Z` may be a whole component, which is a "proper closed subscheme" and can never become a Cartier divisor |
+| 0CXX | Stands for the lemma as a standalone statement | The section's own construction assumes `A(k)` is not torsion, which excludes the zero variety; what fails is the lemma's wording and the parenthetical "this always holds". Checked against the section text: correct |
+| 0DS6 | Cannot be decided from the paste | The arithmetic objection is valid, but the paste had no geometric example with both dimensions infinite. Astra named the example that would settle it: an affine line over an irreducible infinite-dimensional base with the listed properties. The library has exactly that (`𝔸¹` over a localization of the polynomial ring over Nagata's infinite-dimensional ring, in `DimensionSchemeTheoreticImageCounterexample0DS6.lean`), which the supervisor's paste left out. So this one stands on the library's example, which neither of us verified |
+| 0AEU | Stands | Its own counterexample, not the library's: `A = k[x₁, x₂, …]/(xᵢ²)`, `I = (xᵢ)`, `N` the colimit of `A` under multiplication by `x₁, x₂, …`, `B = A ⊕ N`. Checked by the supervisor step by step: `N` is flat and nonzero, `IN = N`, `B/IB = A/I`, and the counit `B ⊗_A B → B` is not injective |
+| 0B9A | Stands: false in degree one | An argument through sections over thickened points and `k[[t]]`. Not checked by the supervisor |
+| 0EFI | Stands, and it finds a second error | A semilocal example with `s = 1`, `d = −1`; separately, the printed arrow `RΓ_{J'}(M) → RΓ_{J₀}(M)` points the wrong way for `J' ⊂ J₀`. Not checked by the supervisor |
+| 0GEJ | Stands: the index is wrong | A Koszul computation on `x, y` at `a = 1`. Not checked by the supervisor |
+
+Thirteen of fourteen survived a reader instructed to break them, several on a counterexample
+Astra built itself. The fourteenth was undecided only for want of material the supervisor did
+not paste. No claim failed.
+
+Is the Stacks Project aware? Two checks on 24 November:
+
+- The public tag pages for 0DHL, 0DHN, 0EZK and 09RK were fetched. All four still show the
+  statement as printed, and each has no comments.
+- The Stacks Project's public repository was fetched. Its newest commit is `a04446e5` of 28
+  July 2026. At that commit 0EZK, 09RK, 05UY, 0E8S and 0CXX read exactly as at our pinned
+  commit, and `spaces-simplicial.tex` (0DHL to 0DHN) and `sites-modules.tex` (0935) have not
+  changed at all since 16 April.
+
+So as far as the public record shows, these have not reached the textbook. Not checked: the
+Stacks Project's issue tracker and email reports, and what the library's word "approved"
+refers to.
 
 What this changes. This is the first place in the whole effort where a wrong statement turns
 up, and it is in the textbook, found by the library's authors. For our own question it gives a
 sharper target than labels: every claimed erratum is a point where the library's theorem is
 not the printed one, so each is worth an independent check, and a claim that fails is a real
-misformalization. None of the fourteen has failed under the supervisor's reading.
+misformalization. None of the fourteen failed, under the supervisor's reading or under Astra's
+attack. That is a sample chosen for being easy to judge, not a draw: about 66 further tags with
+an explicit claim, and the 399 looser hits, are unread.
+
+What it does not show: that the library's corrected statements are right, or that its
+counterexamples compile. We checked the claims about the textbook, by reading and by hand.
 
 ## The screen that found section A, and how it did
 
@@ -247,10 +298,19 @@ theorem, no part comment), and only eight of them got two "acceptable" verdicts.
 
 - Five candidate annotation fixes (A), one tag left on a stand-in (E), one tag split into
   unmarked parts (C), and two tags whose statements are restricted by the size of the site (B).
-- No statement shown to be false or vacuous. No tag shown to be claimed and not proved.
+- No statement in the library shown to be false or vacuous. No tag shown to be claimed and not
+  proved. The full sole-carrier search (173 leads read) found none either.
+- Wrong statements did turn up, in the textbook: the library documents about 80 claimed errors
+  in the Stacks Project (F). Fourteen were checked and none of the claims failed. These are the
+  library authors' discoveries. As far as the public record shows they have not reached the
+  Stacks Project.
 - Nothing in the record shows that two model families found a mathematical defect that one
   reader would have missed. The one place where a second reader changed the record is the
   other way round: Astra's open review caught the supervisor misreporting section B.
+- The second reader did more on the textbook claims (F), where the question is mathematics and
+  needs no Lean definitions: Astra built counterexamples of its own (0AEU, 0935, 05UY), a
+  stronger one than the supervisor's (0E8S), a second failure in 0BIC, and a correction to how
+  08CK should be described. Told to attack, it attacked.
 - The instrument's clearest success is on itself: showing all carriers and Mathlib
   registrations removed two false accusations against the library (F4, D1).
 
@@ -262,8 +322,12 @@ Astra's review of the approach, and what was changed because of it, is in
 - No Lean build. Every reading here is reading. A proof that depends on `sorryAx` looks the
   same as any other in a statement-only packet.
 - Section B was not counted across the library, and section C was looked at on one tag.
-- The sole-carrier filter was run on two docstring signals of four; `admits` and `placeholder`
-  are not joined yet, and about 50 of its 55 leads were read only as a context line.
+- The sole-carrier filter has now been run on all four docstring signals. 165 of its 173 leads
+  were read only as a context line.
+- About 66 tags with an explicit claimed erratum, and 399 looser hits, are unread. Nobody here
+  checked the library's corrected statements or compiled its counterexamples.
+- Whether the Stacks Project or the library's authors already have these in hand was checked
+  only on the public tag pages and the public text repository.
 - The packets in `frontier/` were built before the builder fixes that followed Astra's review
   (footer wording, the "machine-checked" sentence, carriers that could not be located). They
   were not rebuilt and the nine-packet smoke test was not rerun.
