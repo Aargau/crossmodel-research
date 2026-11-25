@@ -467,7 +467,10 @@ Two things found on the way:
   points lie in one fibre: the set it calls dense is a single point. The library says so in an
   attribute comment ("a gap in the source's statement") and proves the exact range. The scan's
   patterns do not match that wording, so the count of 159 tags is a lower bound. The
-  supervisor checked the example. A 61st claim, standing.
+  supervisor checked the example. A 61st claim, standing. A scan of all 28,970 attribute
+  comments (`scripts/fidelity_errata_attrs.py`, output in `frontier/screens/errata-attrs.jsonl`)
+  then found 31 tags, 053U among them, whose comment matches a claim pattern and which the
+  docstring scan had not listed. They are leads; only 053U has been read.
 - **0GVN is not the same kind of thing as 08K6.** Both are about size. For 08K6 the source
   has no size condition and the library's fixed site creates one. For 0GVN the source's own
   definition (0AIM, with remark 0AIS) carries a size condition, and the printed lemma does not

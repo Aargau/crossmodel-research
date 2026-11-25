@@ -18,6 +18,8 @@ Written after sections 1 to 4, which are left as they were.
 - 0G8C (a missing sign) is the least certain "stands": two models traced the sign
   conventions and I did not check them.
 - Carbon's subscription quota ran out during the round and resets after about four hours.
+- For call E: the unchecked pile is larger than 76. A scan of the library's tag comments
+  found 31 more leads (053U was one). So about 106 results are flagged and unread.
 
 ## 1. What happened overnight
 

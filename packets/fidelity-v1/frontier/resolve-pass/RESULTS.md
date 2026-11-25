@@ -102,6 +102,12 @@ proviso, not a geometric error.
   request for text, and the resolution builder now answers that request mechanically.
 - **The scan for claimed errata has a recall gap.** 053U was missed by both patterns. The
   count of 159 tags with a claimed correction is a lower bound.
+  `scripts/fidelity_errata_attrs.py` then read all 28,970 attribute comments in the library:
+  246 match a claim pattern, on 153 tags, of which 122 were already known to the docstring
+  scan and **31 are new** (`../screens/errata-attrs.jsonl`): 01FG 02S6 03OJ 053U 06AC 074E
+  07FH 07FJ 07FT 07SR 09S2 0B0E 0BFG 0C1X 0CAR 0CCS 0CDP 0DNI 0DNJ 0E7P 0EFM 0EH0 0ENC 0ENK
+  0EX4 0FGN 0FV4 0GAA 0GKJ 0GN7 0GQ1. These are leads from a word match. Only 053U has been
+  read.
 - **Carbon's subscription quota ran out during this round.** It was reached about 45 minutes
   after the first call of the day, after six long calls (30,000 to 80,000 thinking tokens
   each) and eight short test calls. The CLI reported a four-hour wait. One Carbon run did not
