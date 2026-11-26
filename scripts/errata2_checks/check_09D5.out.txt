@@ -1,0 +1,5 @@
+ok   ex1 (deg<3): J=0 so coker(d) = B dt has dim 3 > 0 = dim H_2(L)
+ok   ex1 (deg<6): J=0 so coker(d) = B dt has dim 6 > 0 = dim H_2(L)
+ok   ex2: dim coker(J/J^2 -> Omega_P (x) B) = 1 (= dim Omega_B = 1), nonzero
+ok   ex2: coker equals Omega_{B/Q} (both dim 1)
+ALL OK

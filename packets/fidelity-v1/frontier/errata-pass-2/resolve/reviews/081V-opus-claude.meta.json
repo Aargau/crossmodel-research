@@ -1,0 +1,182 @@
+{
+ "label": "081V-opus",
+ "arm": "claude",
+ "model_requested": "claude-opus-5-5",
+ "effort_requested": "xhigh",
+ "command": [
+  "claude.CMD",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--effort",
+  "xhigh",
+  "--safe-mode",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--disable-slash-commands",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "prompt_file": "cr/packets/fidelity-v1/frontier/errata-pass-2/resolve/prompts\\081V-resolve-prompt.md",
+ "prompt_chars": 25216,
+ "frame_added": true,
+ "started_utc": "2026-11-25T21:21:07+00:00",
+ "seconds": 72.0,
+ "exit_code": 0,
+ "timed_out": false,
+ "timeout_seconds": 2400,
+ "codex_home": null,
+ "codex_home_names_before": null,
+ "codex_home_state_rows_before": null,
+ "codex_home_state_rows_after": null,
+ "codex_home_after": null,
+ "isolated_folder_left_behind": [],
+ "answer_chars": 5677,
+ "env_vars_removed": [
+  "ANTHROPIC_API_KEY_REALTOR",
+  "ANTHROPIC_BASE_URL",
+  "ANTHROPIC_WORKSPACE_ID",
+  "CLAUDECODE",
+  "CLAUDE_AGENT_SDK_MCP_NO_PREFIX",
+  "CLAUDE_AGENT_SDK_VERSION",
+  "CLAUDE_CODE_ACCOUNT_UUID",
+  "CLAUDE_CODE_CHILD_NOTES_DIR",
+  "CLAUDE_CODE_CHILD_SESSION",
+  "CLAUDE_CODE_DESKTOP_APP_VERSION",
+  "CLAUDE_CODE_DISABLE_CRON",
+  "CLAUDE_CODE_DISABLE_TERMINAL_TITLE",
+  "CLAUDE_CODE_EAGER_FLUSH",
+  "CLAUDE_CODE_EMIT_STARTUP_TIMING",
+  "CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES",
+  "CLAUDE_CODE_ENABLE_ASK_USER_QUESTION_TOOL",
+  "CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING",
+  "CLAUDE_CODE_ENTRYPOINT",
+  "CLAUDE_CODE_EXECPATH",
+  "CLAUDE_CODE_HOST_SESSION_ID",
+  "CLAUDE_CODE_HOST_SHORT_TEMP_DIRS",
+  "CLAUDE_CODE_MESSAGING_SOCKET",
+  "CLAUDE_CODE_MESSAGING_TOKEN",
+  "CLAUDE_CODE_ORGANIZATION_UUID",
+  "CLAUDE_CODE_REPORT_FINDINGS",
+  "CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH",
+  "CLAUDE_CODE_SESSION_ATTENDED",
+  "CLAUDE_CODE_SESSION_ID",
+  "CLAUDE_CODE_SIMPLE",
+  "CLAUDE_CODE_STARTUP_FAILURE_RESULTS",
+  "CLAUDE_CODE_TERMINAL_MCP_TOOLS",
+  "CLAUDE_CODE_USER_EMAIL",
+  "CLAUDE_EFFORT",
+  "CLAUDE_PID",
+  "CLAUDE_PREVIEW_CLASSIFIER_FLOOR"
+ ],
+ "model_reported": [
+  "claude-opus-5-5"
+ ],
+ "tools_offered": [],
+ "tool_events": [],
+ "mcp_servers": [],
+ "session_id": "6c977eca-9cec-48a7-97ed-332ec3731340",
+ "usage": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 11921,
+   "cache_read_input_tokens": 1711,
+   "output_tokens": 7835,
+   "output_tokens_details": {
+    "thinking_tokens": 5683
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 11921,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 7835,
+     "cache_read_input_tokens": 1711,
+     "cache_creation_input_tokens": 11921,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 11921
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 7835,
+    "cacheReadInputTokens": 1711,
+    "cacheCreationInputTokens": 11921,
+    "webSearchRequests": 0,
+    "costUSD": 0.2524182,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 5683,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 11921,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "cost_usd": 0.2524182,
+  "num_turns": 1,
+  "duration_ms": 71052
+ },
+ "event_types": {
+  "system/init": 1,
+  "system/thinking_tokens": 42,
+  "assistant": 2,
+  "rate_limit_event": 1,
+  "result/success": 1
+ },
+ "init_extra": {
+  "cwd": "C:\\Users\\Owner\\AppData\\Local\\Temp\\fr-thsdzxqo",
+  "permissionMode": "default",
+  "slash_commands": [],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "web-fetch"
+  ],
+  "skills": [],
+  "plugins": [
+   {
+    "name": "cc-plugin-agents-md",
+    "path": "builtin",
+    "source": "cc-plugin-agents-md@builtin"
+   },
+   {
+    "name": "cc-plugin-telemetry",
+    "path": "builtin",
+    "source": "cc-plugin-telemetry@builtin"
+   },
+   {
+    "name": "cc-plugin-privacy",
+    "path": "builtin",
+    "source": "cc-plugin-privacy@builtin"
+   },
+   {
+    "name": "cc-plugin-plugin-authoring",
+    "path": "builtin",
+    "source": "cc-plugin-plugin-authoring@builtin"
+   }
+  ],
+  "output_style": "default"
+ }
+}

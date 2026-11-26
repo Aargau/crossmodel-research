@@ -1,0 +1,7 @@
+1. **States it, more generally.** Declaration 1 allows a cover of any open \(U\), with \(F\) quasi-coherent on \(X\). Taking \(U=\top\) makes `hU` exactly the assertion that the \(U_i\) cover \(X\). The maps `Fin (r + 1) → I` range over all nonempty finite tuples, including repetitions, so `haffine` gives precisely the required affine intersections.
+2. **States it, more generally.** Declaration 2 has the same parameters \(U\), \(U_i\), and `hU` from its surrounding scope. Its affine-intersection hypothesis and comparison are the same as in Declaration 1, so \(U=\top\) gives the tag.
+3. **States it.** Declaration 3 assumes an open cover of \(X\) and the required affine intersections. It applies the comparison at \(\top\), using `hU.symm` to express the cover equality in the direction the comparison expects.
+
+In all three, `IsIso` applies to the map from degree-\(p\) Čech cohomology to degree-\(p\) cohomology of derived sections, for every \(p:\mathbb N\). The map lies in `ModuleCat (SectionRing O U)`. At \(U=\top\), this gives the isomorphism as \(\Gamma(X,\mathcal O_X)\)-modules. An isomorphism stated only for the underlying abelian groups would fall short on that clause.
+
+**Taken together, yes.** Each declaration individually states tag 01XD, the first two by specialization and the third directly.

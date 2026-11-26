@@ -18,9 +18,7 @@ claims, frozen packets, reviews, adjudications, expected answers and route histo
 
 ## Status vocabulary
 
-- Proposition: `open`, `proved`, `refuted`, `proved (AI-checked only)`.
-- Argument: `passes`, `fails at <step>`, `valid but vacuous`.
-- Evidence: `exact`, `numerical`, `heuristic`, `from memory`, `sourced`.
+See `packets/fidelity-v1/CONVENTIONS.md`, section 1 (statuses) and section 6 (mathematical claims).
 
 ## Pilot
 

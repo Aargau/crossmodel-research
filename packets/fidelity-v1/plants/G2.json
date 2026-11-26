@@ -1,0 +1,7 @@
+{
+ "by": "GPT-6.2 Astra through Codex CLI 0.169.1, 24 November 2026 Pacific. Runner-reported model `gpt-6.2-astra`, session 01a210af-5fc3-7b53-9ae1-cfdd85745386, reasoning effort none, user configuration off, ephemeral.",
+ "type": "I removed the outer `closure` from the left side of the equality in `h`.",
+ "signature": "theorem jacobson_check_irreducible_closed\n    {X : Type*} [TopologicalSpace X]\n    (h : ∀ x : X, closedPoints X ∩ closure ({x} : Set X) = closure ({x} : Set X)) :\n    JacobsonSpace X",
+ "first_discrepancy": "The altered hypothesis requires the closed points to exhaust each singleton closure, while the tag requires only density there.",
+ "why_still_true": "Taking closures on both sides of the altered equality recovers the tag’s hypothesis because closure is idempotent."
+}

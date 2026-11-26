@@ -1,0 +1,7 @@
+ok  A=F_2, N=0: |End_B(N)| = 1 != |A| = 2 (claim (6) fails)
+ok  A=F_2, N=F_2^1: |End_B(N)| = 2 == |A| = 2 (claim (6) holds)
+ok  A=F_2, N=F_2^2: |End_B(N)| = 2 == |A| = 2 (claim (6) holds)
+ok  A=Mat2(F2), N=F2^2: |End_A(N)| = 2 (= 2, the scalars)
+ok  A=Mat2(F2), N=F2^2: |End_B(N)| = 16 == |A| = 16
+ok  A=Mat2(F2), N=0: |End_B(N)| = 1 != |A| = 16 (claim (6) fails)
+ALL OK

@@ -1,0 +1,836 @@
+[
+ {
+  "id": "E9",
+  "tag": "0314",
+  "shown_tag": "0314",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 3,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "ass_quotient_symbolicPower'"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 80,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "P8",
+  "tag": "09J5",
+  "shown_tag": "09J5",
+  "tag_kind": "lemma",
+  "carriers_in_library": 2,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 2
+  },
+  "carrier_files": 2,
+  "parts_declared": 1,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 21,
+  "defs_possible": 3,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "AlgebraicGeometry.RingedSpace.isPerfect_derivedTensor",
+   "AlgebraicGeometry.RingedSpace.isPerfect_derivedTensorProduct"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 523,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "C4",
+  "tag": "05EN",
+  "shown_tag": "05EN",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 21,
+  "defs_possible": 3,
+  "defs_dropped": 6,
+  "plant_applied": false,
+  "declarations_shown": [
+   "FormalGlueing.moduleGlueingConstruction_abelian_exact_preservesColimits"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 654,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "U3",
+  "tag": "059J",
+  "shown_tag": "059J",
+  "tag_kind": "proposition",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "Module.Finite.tfae_piRightHom_surjective"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 71,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "B4",
+  "tag": "05DG",
+  "shown_tag": "05DG",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 2,
+  "defs_possible": 1,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "Stacks.UniversalInjectivity.universallyInjectivePoly_tensorUnit_of_flat"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 110,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "F6",
+  "tag": "09KU",
+  "shown_tag": "09KU",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [
+   "property (i)"
+  ],
+  "refs_not_shown": [],
+  "defs_certain": 14,
+  "defs_possible": 3,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "DifferentialGradedModule.exists_propertyI_resolution"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 436,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "H7",
+  "tag": "07F4",
+  "shown_tag": "07F4",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 1,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 6,
+  "defs_possible": 6,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "Stacks.Smoothing.exists_factorization_isElementaryStandard"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 269,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "T7",
+  "tag": "02IG",
+  "shown_tag": "02IG",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "PrimeSpectrum.infinite_of_two_le_ringKrullDim"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 57,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "B9",
+  "tag": "01YD",
+  "shown_tag": "01YD",
+  "tag_kind": "lemma",
+  "carriers_in_library": 2,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 2
+  },
+  "carrier_files": 2,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 3,
+  "defs_possible": 3,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "Stacks.AlgebraicGeometry.HigherDirectImageCoherent.exists_shortExact_coherent_of_supp_eq_union",
+   "Stacks.AlgebraicGeometry.IdealPowerSmul.hasSupportSplitting"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 155,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "P2",
+  "tag": "04MQ",
+  "shown_tag": "04MQ",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 3,
+  "defs_possible": 1,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "AlgebraicGeometry.GroupoidScheme.topologicalKrullDim_arrows_eq_stabilizer"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 137,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "Q7",
+  "tag": "0EVP",
+  "shown_tag": "0EVP",
+  "tag_kind": "lemma",
+  "carriers_in_library": 4,
+  "carriers_shown": 4,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 4
+  },
+  "carrier_files": 2,
+  "parts_declared": 3,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 2,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 15,
+  "defs_possible": 1,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "AlgebraicGeometry.exists_isPHCovering_limit_of_exists_isHCovering_limit",
+   "AlgebraicGeometry.isStandardVCovering_limit_tfae_unconditional",
+   "AlgebraicGeometry.isStandardVCovering_of_exists_isPHCovering_limit",
+   "AlgebraicGeometry.isStandardVCovering_limit_equivalences"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 438,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "H6",
+  "tag": "09UF",
+  "shown_tag": "09UF",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 5,
+  "defs_possible": 3,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "Stacks.Cohomology.PseudoCoherence.FlatDescent.isPseudoCoherentFrom_iff_forall_fppf"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 175,
+  "tier_words_left": [],
+  "role": "unknown"
+ },
+ {
+  "id": "S3",
+  "tag": "0BR3",
+  "shown_tag": "0BR3",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "normal_iff_splits_minpoly_of_adjoin_eq_top"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 60,
+  "tier_words_left": [],
+  "role": "control-faithful"
+ },
+ {
+  "id": "F7",
+  "tag": "09H4",
+  "shown_tag": "09H4",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [
+   "algebraic closure"
+  ],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "Polynomial.card_toFinset_aroots_expand"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 76,
+  "tier_words_left": [],
+  "role": "control-faithful"
+ },
+ {
+  "id": "A9",
+  "tag": "011E",
+  "shown_tag": "011E",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 3,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 6,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "ChainComplex.homologyMap_homOfDegreewiseSplit"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 237,
+  "tier_words_left": [],
+  "role": "control-faithful"
+ },
+ {
+  "id": "N3",
+  "tag": "0024",
+  "shown_tag": "0024",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "lemma": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 1,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [
+   "fibre products",
+   "fibre product"
+  ],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "CategoryTheory.yoneda_relativelyRepresentable_diag_tfae",
+   "CategoryTheory.Functor.relativelyRepresentable.diag_iff"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 148,
+  "tier_words_left": [],
+  "role": "control-faithful"
+ },
+ {
+  "id": "L6",
+  "tag": "0FCJ",
+  "shown_tag": "0FCJ",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "lemma": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "CategoryTheory.isArtinianObject_and_isNoetherianObject_iff_exists_filtration"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 66,
+  "tier_words_left": [],
+  "role": "control-faithful"
+ },
+ {
+  "id": "H9",
+  "tag": "03HP",
+  "shown_tag": "03HP",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [
+   "nowhere dense"
+  ],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": false,
+  "declarations_shown": [
+   "nowhere_dense_local"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 81,
+  "tier_words_left": [],
+  "role": "control-faithful"
+ },
+ {
+  "id": "L9",
+  "tag": "011K",
+  "shown_tag": "011E",
+  "tag_kind": "lemma",
+  "carriers_in_library": 2,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksCore",
+   "StacksFrontier"
+  ],
+  "carrier_kinds": {
+   "theorem": 2
+  },
+  "carrier_files": 2,
+  "parts_declared": 1,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 3,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 1,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "declarations_shown": [
+   "CochainComplex.homologyMap_homOfDegreewiseSplit",
+   "main_theorem_delta_eq_connecting"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": null,
+  "lines": 177,
+  "tier_words_left": [],
+  "role": "plant-base-claude"
+ },
+ {
+  "id": "E7",
+  "tag": "08ZM",
+  "shown_tag": "08ZM",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "declarations_shown": [
+   "isCompact_closedPoints"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": true,
+  "lines": 55,
+  "tier_words_left": [],
+  "role": "plant-base-astra"
+ },
+ {
+  "id": "F4",
+  "tag": "0BIH",
+  "shown_tag": "0BIH",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 2,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 1,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 1,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "declarations_shown": [
+   "norm_eq_neg_one_pow_finrank_mul_constantCoeff_minpoly_pow_finrank",
+   "trace_eq_finrank_mul_minpoly_nextCoeff"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": true,
+  "lines": 100,
+  "tier_words_left": [],
+  "role": "plant-base-claude"
+ },
+ {
+  "id": "G2",
+  "tag": "005V",
+  "shown_tag": "005V",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "declarations_shown": [
+   "jacobson_check_irreducible_closed"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": true,
+  "lines": 60,
+  "tier_words_left": [],
+  "role": "plant-base-astra"
+ },
+ {
+  "id": "B7",
+  "tag": "053Y",
+  "shown_tag": "053Y",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "declarations_shown": [
+   "isConstructibleSet_preimage"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": true,
+  "lines": 60,
+  "tier_words_left": [],
+  "role": "plant-base-claude"
+ },
+ {
+  "id": "G9",
+  "tag": "00GJ",
+  "shown_tag": "00GJ",
+  "tag_kind": "lemma",
+  "carriers_in_library": 1,
+  "carriers_shown": 1,
+  "carrier_tiers": [
+   "StacksCore"
+  ],
+  "carrier_kinds": {
+   "theorem": 1
+  },
+  "carrier_files": 1,
+  "parts_declared": 0,
+  "mathlib_registrations": 0,
+  "registrations_not_found": [],
+  "refs_shown": 0,
+  "terms_defined": [],
+  "refs_not_shown": [],
+  "defs_certain": 0,
+  "defs_possible": 0,
+  "defs_dropped": 0,
+  "plant_applied": true,
+  "declarations_shown": [
+   "Module.Finite.iff_scalarTower"
+  ],
+  "plant_actions": [],
+  "plant_actions_not_applied": [],
+  "plant_signature_placed": true,
+  "lines": 58,
+  "tier_words_left": [],
+  "role": "plant-base-astra"
+ }
+]

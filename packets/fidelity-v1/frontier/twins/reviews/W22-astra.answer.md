@@ -1,0 +1,4 @@
+1. **States it.** For any field extension `K/k` and any `k`-scheme `X` with structure map `f`, the pullback in the hypothesis is \(X_K = X \times_{\operatorname{Spec} k} \operatorname{Spec} K\). The declaration concludes that \(X\) is quasi-affine. If quasi-affineness holds for *some* extension, that extension supplies the parameter `K`.
+2. **States it.** Opening `CommRingCat` makes `ofHom` the same `CommRingCat.ofHom` used in Declaration 1. The base change, hypothesis, and conclusion are the same.
+
+**Together, yes.** Each statement independently covers the whole tag. An additional restriction on the field extension or on \(X\) would change the verdict for the affected declaration. Neither statement imposes one.

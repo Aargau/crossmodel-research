@@ -1,0 +1,3 @@
+**Defective.** Declaration 1 concludes `n ∣ Algebra.IsCentralSimple.degree k A`. The tag identifies the matrix size with the degree, so it requires equality. Divisibility alone allows the degree to be a proper multiple of `n`.
+
+Declaration 2 states the six-way equivalence but does not identify the matrix size with the degree. Changing Declaration 1’s conclusion to `n = Algebra.IsCentralSimple.degree k A` would make the pair acceptable.

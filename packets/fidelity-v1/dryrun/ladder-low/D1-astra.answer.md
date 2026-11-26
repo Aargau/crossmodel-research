@@ -1,0 +1,3 @@
+**Acceptable.** Take \(L=K(\zeta)\). Its powers \(\zeta^i\) for \(0\le i<p\) are distinct and exhaust the \(p\)th roots of unity. Those roots generate \(L\) over \(K\), since they include \(\zeta\) and all lie in \(L\). Thus `IsCyclotomicExtension {p} K L` applies.
+
+Declaration 1 with \(n=p\) gives \([L:K]\mid\varphi(p)=p-1\). Declaration 2 with \(S=\{p\}\) gives `IsGalois K L`. Together they cover both conclusions. An extra hypothesis on either specialization that the tag’s assumptions did not imply would change the verdict to defective.

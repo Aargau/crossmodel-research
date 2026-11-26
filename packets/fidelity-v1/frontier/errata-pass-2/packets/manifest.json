@@ -1,0 +1,866 @@
+{
+ "brief": "BRIEF.md",
+ "lean_commit": "f56a316ddf7a930906d88b78d6f9a2668cffd0cf",
+ "text_commit": "a5811b23a9bfc23256ca49035d7e121533dd6f29",
+ "packets": [
+  {
+   "id": "F01",
+   "chars": 80685,
+   "tags": [
+    {
+     "tag": "09H4",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "03OJ",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "049E",
+     "docstring": 2,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "02R8",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "01YL",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "02XX",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0EZK",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "03VQ",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "01YI",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "01FG",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "02S6",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "00YA",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "04LP",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0EZY",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "chars": 67718,
+   "tags": [
+    {
+     "tag": "0AFD",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "07FT",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "05UY",
+     "docstring": 3,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0378",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "07EV",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "07FH",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "07FJ",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "06AC",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "07IE",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "074E",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "06UM",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "07ID",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "05ZT",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "053I",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    }
+   ]
+  },
+  {
+   "id": "F03",
+   "chars": 64326,
+   "tags": [
+    {
+     "tag": "07SR",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "09D5",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "087F",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "09VG",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "07MG",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0935",
+     "docstring": 3,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "09S2",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "086S",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0EM9",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "08JQ",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "08RF",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "07ZH",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "081V",
+     "docstring": 1,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "09R1",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    }
+   ]
+  },
+  {
+   "id": "F04",
+   "chars": 83495,
+   "tags": [
+    {
+     "tag": "0B5B",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0AIV",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "053U",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "09R5",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0AIU",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "09DY",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "0APP",
+     "docstring": 1,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0B0E",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0AQ8",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0AJI",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0ACA",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0B60",
+     "docstring": 1,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0AIW",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    }
+   ]
+  },
+  {
+   "id": "F05",
+   "chars": 67292,
+   "tags": [
+    {
+     "tag": "0C1X",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0AFJ",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0B9H",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0BFG",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0C5X",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0B9A",
+     "docstring": 4,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0CAR",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0C5U",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0BHL",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0C5V",
+     "docstring": 3,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0BFZ",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0C1R",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "09HQ",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    }
+   ]
+  },
+  {
+   "id": "F06",
+   "chars": 63412,
+   "tags": [
+    {
+     "tag": "0CNX",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "08ZM",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "0CD1",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0CWU",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0DHP",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0CEE",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0CDP",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0CE6",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0D7K",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0CNZ",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0CCS",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0CWK",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0CPQ",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    }
+   ]
+  },
+  {
+   "id": "F07",
+   "chars": 63111,
+   "tags": [
+    {
+     "tag": "0DHL",
+     "docstring": 3,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0DJA",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "07IM",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0EF6",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0E65",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0DKI",
+     "docstring": 4,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0DNJ",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "053Y",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "0DPW",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0EFM",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0DNI",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0EH0",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0E7P",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    }
+   ]
+  },
+  {
+   "id": "F08",
+   "chars": 72856,
+   "tags": [
+    {
+     "tag": "0FGR",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0E8M",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "0EZV",
+     "docstring": 3,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0DHM",
+     "docstring": 3,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0EJA",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0ENK",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0ENC",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0FGN",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0FC5",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0F4A",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0FCB",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "04G8",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0EX4",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    }
+   ]
+  },
+  {
+   "id": "F09",
+   "chars": 76461,
+   "tags": [
+    {
+     "tag": "0FUU",
+     "docstring": 3,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0G7I",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0GAA",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0FZ4",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0G7U",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0A3H",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0G5J",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0GEU",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0BIH",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "0EFI",
+     "docstring": 4,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0FIF",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0FV4",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0FXE",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "chars": 92888,
+   "tags": [
+    {
+     "tag": "0H1Y",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0GQ1",
+     "docstring": 2,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0GN7",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0GRN",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0GHB",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0GKJ",
+     "docstring": 1,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "09RK",
+     "docstring": 4,
+     "attribute": 2,
+     "supplied": 0
+    },
+    {
+     "tag": "0H1C",
+     "docstring": 3,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0GHD",
+     "docstring": 2,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "09UV",
+     "docstring": 0,
+     "attribute": 0,
+     "supplied": 1
+    },
+    {
+     "tag": "09CE",
+     "docstring": 1,
+     "attribute": 0,
+     "supplied": 0
+    },
+    {
+     "tag": "0GQL",
+     "docstring": 3,
+     "attribute": 1,
+     "supplied": 0
+    },
+    {
+     "tag": "0GKK",
+     "docstring": 2,
+     "attribute": 0,
+     "supplied": 0
+    }
+   ]
+  }
+ ],
+ "problems": []
+}

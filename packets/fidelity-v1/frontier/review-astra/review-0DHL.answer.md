@@ -1,0 +1,37 @@
+**The counterexample is sound.** The printed 0DHL fails for the constant abelian sheaf \(\mathbb Q\) in degree zero. The most consequential outstanding issue is the separate verdict on 0DHP, whose first differential needs to be identified. Second, the library docstring omits an argument for the stronger equality \(H^2(U,\mathbb Q)=\mathbb Q\). The smaller gaps concern the projective parametrization and the scope of individual citations.
+
+### Section 3, step by step
+
+**1. Properness and surjectivity — holds.** Noetherianity makes the centre ideal finite type, as 02NS requires. The exceptional fibre is nonempty. **Matching maps — holds, with a citation qualification.** The Čech nerve is the relative \(0\)-coskeleton of \(Y\) over \(X\), by the fibre-product formula. Tag 018B propagates coskeletality once established. If matching objects are taken over \(S\), the same conclusion for \(n\geq1\) follows because compatible edges force all vertices to have the same image in \(X\), and those vertices determine the simplex uniquely.
+
+**2. Holds.** For the specified morphism of topoi, \(a_*\) preserves injectives because its left adjoint is exact, and \(\Gamma_Xa_*=\Gamma_U\). This proves the derived composition directly. Inverse image preserves constant sheaves.
+
+**3. Holds.** Tag 03QO applies to every abelian étale sheaf on this strictly henselian local scheme.
+
+**4(a) — holds.** The origin has codimension two. The Jacobian calculation therefore gives \(R_1\), and the hypersurface property gives \(S_2\). The resulting normal local ring is a domain. **4(b) — holds.** In each polynomial chart the exceptional coordinate is prime and does not divide \(g\), so saturating the total-transform ideal gives \((g)\). The displayed derivatives give smoothness along the exceptional fibre. **4(c) — holds.** The chart equations identify the fibre scheme-theoretically, and the two distinct tangent lines give an ordinary node.
+
+**4(d) — holds.** Localization followed by strict henselization is flat. By 04GP the inverse-image centre is exactly the closed point with residue field \(k\). Thus 0805 identifies the blowups and identifies the closed fibre with \(N\) itself. **4(e) — holds.** The affine rings after base change are filtered colimits of étale algebras over normal rings. Tags 034F and 037D apply in that order. **4(f) — holds.** By 06DI the punctured spectrum is irreducible, and the effective Cartier divisor has dense complement. Hence \(Y\) is irreducible and normal, so integral. Its projectivity over Noetherian \(A\) gives Noetherianity.
+
+**5(a) — holds.** Quasi-compact étale \(V\) is Noetherian. Flatness sends each component’s generic point to \(\eta\), and every point over \(\eta\) has field local ring, hence is generic. This gives the asserted bijection of indexing sets and identifies the actual restriction map on sections. Tag 02GL alone allows an infinite disjoint union. Finiteness here also follows from the finite number of components of \(V\). **5(b) — holds** by the Leray edge injection. **5(c) — holds** for the discrete trivial Galois module \(\mathbb Q\).
+
+**6. Gap in the projective calculation and the cokernel justification.** The script checks the affine parametrization. In homogeneous coordinates its extension is
+\[
+[u:v]\longmapsto[v(u^2-v^2):u(u^2-v^2):v^3].
+\]
+It has no base point, and \([1:0]\) alone maps to \([0:1:0]\). This supplies the omitted fibre at infinity and gives a proper quasi-finite, hence finite, map. For the cokernel \(C\), use the adjunction map \(C\to i_{n*}i_n^{-1}C\). Tag 04FX shows this map is an isomorphism on geometric stalks, and the two branches identify \(i_n^{-1}C\) with \(\mathbb Q\) by taking their difference. Tag 04FX by itself describes stalks of a pushforward. With these details the long exact sequence gives the claimed \(H^1(E,\mathbb Q)\).
+
+**7(a) — holds.** The closed pieces cover the underlying space and their fibre-product intersection is the diagonal \(E\). **7(b) — holds.** At each geometric point the difference map on the summands present has exactly the asserted kernel and cokernel. This argument works for a set-theoretic cover and for nonreduced \(U_p\). **7(c) — holds.** Constants on \(D_p\) surject onto constants on \(E\), giving injectivity in (★). Exactness gives precisely the equal-restriction condition. **7(d) — holds** by geometric connectedness of \(E\), the product lemma, and the nonempty intersection.
+
+**8(a) — holds** by (★) and diagonal restriction. **8(b) — holds** because restriction to \(E\times\{e_1\}\) recovers \(\alpha\). **8(c) — holds.** The injection \(\delta_i:[1]\to[2]\) skips vertex \(i\), so the corresponding Čech face forgets coordinate \(i\). The quoted resolution and application of \(\operatorname{Hom}\) give the displayed alternating pullbacks. Their terms cancel on \(F_2\), and (★) detects vanishing on \(U_2\). Changing the overall differential sign preserves the kernel.
+
+**9. Holds throughout.** The constant row gives \(E_2^{3,0}=0\), and \(H^1(Y,\mathbb Q)=0\) excludes incoming boundaries at \((1,1)\) on page one. The only possible higher outgoing differential lands at \((3,0)\) on page two. There is no higher incoming differential. Tag 09WJ supplies convergence, and the first-quadrant filtration in total degree two is finite. Explicitly, \(E_\infty^{1,1}=F^1H^2/F^2H^2\). Nonvanishing suffices.
+
+**10. 0DHL, 0DHM and 0DHN — holds.** The first two contradict the computed global cohomology. For 0DHN, full faithfulness of the left adjoint would make its unit invertible, including at \(\mathbb Q\). I find no reading of the stated conventions that excludes the example. Schemes qualify, the Čech augmentation qualifies, 09WJ computes the total étale site in question, and \(D^+\) includes \(\mathbb Q[0]\). The printed proof applies 0DGU beyond its explicit torsion hypothesis.
+
+**0DHP — gap in the separate source check.** It suffices to identify its \(d_1\) with the alternating face differential. The displayed \(E_1\) groups alone do not specify that map. If its construction invokes 09WJ and substitutes the abutment using 0DHM, the contradiction follows immediately. The packet omits that proof.
+
+### Sections 4–6 and verification scope
+
+The docstring’s fibre sequence would give a copy of \(\mathbb Q\) in \(H^2(U,\mathbb Q)\) with quotient \(\ker(H^2(Y,\mathbb Q)\to H^2(E,\mathbb Q))\). Its equality claim needs that kernel to vanish. One repair extends Step 5: \(R^qj_*\mathbb Q=0\) for \(q>0\), since on an affine étale basis the generic fibres are finite unions of spectra of fields with vanishing higher rational cohomology. Leray then gives \(H^2(Y,\mathbb Q)=0\). The review itself needs only nonvanishing. Also, the projective cubic is the **projectivized** tangent cone. Torsion is a sufficient correction, and this example disproves the unrestricted theorem. It does not establish a necessary condition on each individual \(K\).
+
+I checked the chart and fibre arguments, the sheaf maps, the signs and the spectral-sequence deductions mathematically. I accepted the supplied Gröbner output without rerunning it. Apart from the citation qualifications above, the pasted lemmas support their uses. The section-level references, the two other Lean attributes, and the claims about earlier screens were not independently verifiable from the excerpts.

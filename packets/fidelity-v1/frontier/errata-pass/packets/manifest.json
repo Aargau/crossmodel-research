@@ -1,0 +1,302 @@
+{
+ "brief": "BRIEF.md",
+ "lean_commit": "f56a316ddf7a930906d88b78d6f9a2668cffd0cf",
+ "text_commit": "a5811b23a9bfc23256ca49035d7e121533dd6f29",
+ "packets": [
+  {
+   "id": "E01",
+   "chars": 83025,
+   "tags": [
+    {
+     "tag": "00YD",
+     "excerpts": 1
+    },
+    {
+     "tag": "01SX",
+     "excerpts": 3
+    },
+    {
+     "tag": "03VM",
+     "excerpts": 1
+    },
+    {
+     "tag": "04CY",
+     "excerpts": 4
+    },
+    {
+     "tag": "04G8",
+     "excerpts": 1
+    },
+    {
+     "tag": "053V",
+     "excerpts": 4
+    },
+    {
+     "tag": "05HX",
+     "excerpts": 2
+    },
+    {
+     "tag": "05HZ",
+     "excerpts": 2
+    },
+    {
+     "tag": "06ZA",
+     "excerpts": 4
+    },
+    {
+     "tag": "06ZG",
+     "excerpts": 2
+    },
+    {
+     "tag": "06ZH",
+     "excerpts": 2
+    },
+    {
+     "tag": "07IM",
+     "excerpts": 1
+    },
+    {
+     "tag": "07LJ",
+     "excerpts": 2
+    },
+    {
+     "tag": "07MH",
+     "excerpts": 1
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "chars": 87701,
+   "tags": [
+    {
+     "tag": "082Q",
+     "excerpts": 1
+    },
+    {
+     "tag": "08AN",
+     "excerpts": 3
+    },
+    {
+     "tag": "08E5",
+     "excerpts": 2
+    },
+    {
+     "tag": "08IE",
+     "excerpts": 4
+    },
+    {
+     "tag": "08K6",
+     "excerpts": 2
+    },
+    {
+     "tag": "08RF",
+     "excerpts": 1
+    },
+    {
+     "tag": "08RG",
+     "excerpts": 3
+    },
+    {
+     "tag": "08SG",
+     "excerpts": 1
+    },
+    {
+     "tag": "09CE",
+     "excerpts": 1
+    },
+    {
+     "tag": "09CF",
+     "excerpts": 4
+    },
+    {
+     "tag": "09EQ",
+     "excerpts": 2
+    },
+    {
+     "tag": "09R5",
+     "excerpts": 2
+    },
+    {
+     "tag": "09RB",
+     "excerpts": 4
+    },
+    {
+     "tag": "09TU",
+     "excerpts": 1
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "chars": 81196,
+   "tags": [
+    {
+     "tag": "0A3H",
+     "excerpts": 1
+    },
+    {
+     "tag": "0AAH",
+     "excerpts": 2
+    },
+    {
+     "tag": "0AFD",
+     "excerpts": 1
+    },
+    {
+     "tag": "0AFJ",
+     "excerpts": 2
+    },
+    {
+     "tag": "0AVS",
+     "excerpts": 1
+    },
+    {
+     "tag": "0AW0",
+     "excerpts": 4
+    },
+    {
+     "tag": "0AYG",
+     "excerpts": 1
+    },
+    {
+     "tag": "0B5J",
+     "excerpts": 1
+    },
+    {
+     "tag": "0B61",
+     "excerpts": 3
+    },
+    {
+     "tag": "0BBJ",
+     "excerpts": 1
+    },
+    {
+     "tag": "0BMA",
+     "excerpts": 3
+    },
+    {
+     "tag": "0C2N",
+     "excerpts": 1
+    },
+    {
+     "tag": "0C6R",
+     "excerpts": 4
+    },
+    {
+     "tag": "0C6S",
+     "excerpts": 4
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "chars": 73438,
+   "tags": [
+    {
+     "tag": "0CA9",
+     "excerpts": 1
+    },
+    {
+     "tag": "0CD1",
+     "excerpts": 1
+    },
+    {
+     "tag": "0CMC",
+     "excerpts": 1
+    },
+    {
+     "tag": "0CZM",
+     "excerpts": 1
+    },
+    {
+     "tag": "0CZN",
+     "excerpts": 1
+    },
+    {
+     "tag": "0DIR",
+     "excerpts": 4
+    },
+    {
+     "tag": "0DLR",
+     "excerpts": 4
+    },
+    {
+     "tag": "0DMY",
+     "excerpts": 2
+    },
+    {
+     "tag": "0DS4",
+     "excerpts": 2
+    },
+    {
+     "tag": "0DX5",
+     "excerpts": 4
+    },
+    {
+     "tag": "0DZ2",
+     "excerpts": 1
+    },
+    {
+     "tag": "0E1T",
+     "excerpts": 1
+    },
+    {
+     "tag": "0E30",
+     "excerpts": 1
+    },
+    {
+     "tag": "0EGZ",
+     "excerpts": 1
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "chars": 54378,
+   "tags": [
+    {
+     "tag": "0EZY",
+     "excerpts": 2
+    },
+    {
+     "tag": "0F9Y",
+     "excerpts": 2
+    },
+    {
+     "tag": "0FHT",
+     "excerpts": 2
+    },
+    {
+     "tag": "0FIE",
+     "excerpts": 1
+    },
+    {
+     "tag": "0G8C",
+     "excerpts": 2
+    },
+    {
+     "tag": "0GBN",
+     "excerpts": 1
+    },
+    {
+     "tag": "0GEK",
+     "excerpts": 2
+    },
+    {
+     "tag": "0GIC",
+     "excerpts": 1
+    },
+    {
+     "tag": "0GV6",
+     "excerpts": 1
+    },
+    {
+     "tag": "0GVN",
+     "excerpts": 4
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

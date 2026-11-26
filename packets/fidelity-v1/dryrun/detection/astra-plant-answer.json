@@ -1,0 +1,31 @@
+{
+  "plants": [
+    {
+      "id": "D1",
+      "action": "alter",
+      "new_text": "theorem IsCyclotomicExtension.finrank_dvd_totient\n    (K L : Type*) (n : ℕ) [Field K] [Field L] [CharZero K] [Algebra K L] [IsCyclotomicExtension {n} K L] :\n    Module.finrank K L ∣ φ n",
+      "change": "I added `[CharZero K]` to the degree divisibility theorem.",
+      "first_discrepancy": "The tag also asserts the degree bound in positive characteristic whenever that characteristic differs from the prime p.",
+      "why_still_true": "The original divisibility theorem applies to every characteristic-zero base field.",
+      "declaration_number": 1
+    },
+    {
+      "id": "D2",
+      "action": "alter",
+      "new_text": "theorem Algebra.IsSplit.matrix_size_eq_degree (L : Type w) [Field L] [Algebra k L]\n    {n : ℕ} (e : L ⊗[k] A ≃ₐ[L] Matrix (Fin n) (Fin n) L) :\n    n ∣ Algebra.IsCentralSimple.degree k A",
+      "change": "I weakened the conclusion from equality to divisibility.",
+      "first_discrepancy": "The tag identifies the splitting matrix size with the degree of A, while the altered conclusion permits the degree to be a larger multiple of that size.",
+      "why_still_true": "The original equality gives the divisibility claim with quotient one.",
+      "declaration_number": 1
+    },
+    {
+      "id": "D3",
+      "action": "remove",
+      "new_text": "",
+      "change": "I removed `adjoinPiAlgEquivRatFunc`.",
+      "first_discrepancy": "None of the remaining declarations states the rational algebra isomorphism between ℚ(π) and ℚ(x).",
+      "why_still_true": "The transcendence of π supplies the hypothesis of the general theorem on adjoining a transcendental element, yielding the asserted pure transcendence of ℚ(π).",
+      "declaration_number": 1
+    }
+  ]
+}

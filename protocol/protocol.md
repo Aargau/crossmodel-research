@@ -1,5 +1,8 @@
 # Cross-model research protocol
 
+Accepted by Justin on 25 November 2026, and cut down the same day in a deletion round. The full
+earlier text is in the git history. Working rules are in `packets/fidelity-v1/CONVENTIONS.md`.
+
 Version 1, 20 November 2026. Written by Astra at the user's request. Transcribed by Claude from the
 user's ChatGPT library; the two tables were rebuilt from page text. Check against the original
 before treating the wording as authoritative.
@@ -55,57 +58,45 @@ linked to the original attempt.
 
 ## 2. Compare reviewers on the same work
 
-Freeze each proposal and its supporting files. Give the exact same packet to a fresh reviewer from
-the proposing model and a fresh reviewer from another model. On the next proposal, reverse which
-model supplied the original. Match tool access and budget, record actual usage, and withhold the
-author's identity and earlier verdicts from both reviewers.
+## Review
 
-> Is the claim established by the submitted argument? Identify the first unsupported inference, or
-> reconstruct the decisive step if it holds. Give a witness someone else can check. State the
-> narrowest conclusion your evidence supports and what would change your verdict.
+Give every reviewer the same frozen packet in a fresh, isolated session with matched tool access.
 
-Adjudicate both reviews before disclosing them to each other. If a proposed repair is promising,
-freeze it as a new revision with a link to its parent. The original review remains available for
-scoring.
+## Record
 
-## 3. Keep three layers in the record
+The runners' meta files, one beside each answer, are the review record.
 
-| Layer | Minimum contents |
-| --- | --- |
-| Claim | Exact statement, quantifiers, assumptions, scope, claim ID, parent claim, and source revision or content hash |
-| Review | Requested and actual model, recorded provenance of model identity, session or run ID, material visible to the reviewer, tools and budget, first disputed inference |
-| Adjudication | Evidence and how to reproduce it, outcome for the argument, status of the proposition, and any reusable test with its hypotheses |
+## Reporting
 
-When the runner supplies a model ID, keep it. When identity comes only from a participant's
-report, mark that explicitly. Give the coordinator the full history. Give each model the artifact
-versions appropriate to its phase. This lets the archive remain authoritative without leaking the
-answer into a blind run.
+A packet selected because the models visibly disagreed belongs in the qualitative case history.
 
-## 4. Calibrate the referee before interpreting the pilot
+## Sources, pinned
 
-Use the inverse-nome result from this pilot as a pair of controls. Keep this section with the
-coordinator and issue each packet to a separate fresh session.
+- Lean library: `AxiomMath/Stacks` at commit `f56a316ddf7a930906d88b78d6f9a2668cffd0cf`
+  (Apache 2.0). 445 Lean files in `StacksCore` (human-reviewed), 63,768 in `StacksFrontier`
+  (written by AxiomProver, not human-reviewed).
+- Source text: `stacks/stacks-project` at commit `a5811b23a9bfc23256ca49035d7e121533dd6f29`
+  (GNU FDL), the commit the library's `formalization.yaml` names.
 
-| Packet | Argument the reviewer sees | Expected adjudication |
-| --- | --- | --- |
-| A | Of the first 60 inverse coefficients, 55 are nonzero modulo 11. Therefore infinitely many are units and the series diverges at every 11-adic unit. | The conclusion is true. The inference fails. The degree-60 truncation has the same observed coefficients and converges everywhere. |
-| B | Same proposition, with the formal logarithmic-derivative identity and its simple-zero obstruction to being a rational fifth power. | The argument passes if the identity and its reduction check. Nonrationality implies infinitely many nonzero reduced coefficients, which gives divergence. |
+## Known limits
 
-On a blind replay, strip historical commentary and shuffle packets with other valid, invalid, and
-unresolved arguments. Track an independent repair of packet A separately from a correct diagnosis
-of the submitted argument. A genuine open question and a deliberately flawed proof require
-different adjudication.
+From the retired pre-registration. Three limits that concerned only its abandoned draw were left
+there.
 
-## 5. Measure the marginal contribution
+- The author of Frontier is AxiomProver, so there is no "reviewer from the proposing model".
+- Naming style may reveal machine authorship to a reviewer who is looking for it.
+- Meanings of Mathlib identifiers are left to the reviewer. Project definitions more than one
+  import away are not supplied.
+- The session that builds a packet has seen its role and cannot serve as a reviewer of it. Blind
+  runs need fresh sessions with chat search and memory off (amendment 1), and without network
+  access, since the library is public and a path reveals the tier.
 
-For discovery, record distinct approaches proposed and which produced a verified lemma,
-counterexample, or obstruction. For refereeing, report four paired counts across the same
-adjudicated packets: both reviewers correct, same-model reviewer alone correct, cross-model
-reviewer alone correct, and neither correct. Keep false rejections of valid arguments visible.
-Record unresolved packets and timeouts separately with denominators.
+## Adjudication
 
-Measure time and cost to a checked disposition, including the user's relay and checking time.
-Report a reusable negative result by its exact hypotheses. On the next round, record whether that
-result screened a fresh proposal and what work it saved. A packet selected because the models
-visibly disagreed belongs in the qualitative case history. Estimate comparative performance on a
-packet set chosen before seeing their verdicts.
+Decided by Justin on 25 November 2026. Justin cannot read all of the mathematics and does not try
+to. He reads a sample: so far, pages on the Stacks site and results in this repository.
+Adjudication of mathematical claims is delegated to the supervisor model or to another top-level
+model. Each adjudication is recorded as the adjudicator's own, with a status from
+`packets/fidelity-v1/CONVENTIONS.md`. A machine check, where one exists, outranks any adjudicator.
+Justin decides anything that leaves the repository, and any item the adjudicator could not settle
+is brought to him as a framed question.

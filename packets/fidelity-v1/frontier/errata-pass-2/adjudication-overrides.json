@@ -1,0 +1,181 @@
+{
+ "_note": "The supervisor's own decisions for the second errata pass, written by hand on 25 November 2026. fidelity_errata_adjudicate2.py merges these over the defaults it takes from the readers, the resolution answers and the helper notes. A tag not listed here is adjudicated by the default rule in that script's docstring.",
+ "05ZT": {
+  "verdict_error": "fails",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "The library says the lemma is false on a site of fixed size (a square-zero extension by an oversized module) and proves it after enlarging the site. The chapter's own Conventions section restricts every ring considered to one whose spectrum is in the site, and that excludes the example. The same kind of artifact as 08K6.",
+  "own_checks": [
+   "(read: spaces-more-morphisms.tex, section-conventions, at a5811b23, by the supervisor) 'all rings A considered have the property that Spec(A) is (isomorphic) to an object of this big site'"
+  ],
+  "note": "The readers cited the convention from memory in the first round. The resolution packet pasted it and both readers kept the verdict (refereed, not agreed). 'natural' means only that the enlarged-site statement is a sound formalization; nothing in the source needs repair."
+ },
+ "07SR": {
+  "verdict_error": "fails",
+  "verdict_correction": "weaker",
+  "shape": "false",
+  "sentence": "The library labels a bound on the size of the index set a 'Correction' and says the statement is false without it. Its counterexample is a tower of fields whose colimit is too large for the site; the chapter's Conventions section already excludes such rings. The bound is stronger than that convention.",
+  "own_checks": [
+   "(read: spaces-limits.tex, section-conventions, at a5811b23, by the supervisor) same sentence as in 05ZT"
+  ],
+  "note": "The helper reports that the library also proves 07SR under the source's convention with no index bound (SchemeStageSiteSmall.lean); the supervisor did not read that file. 'weaker' applies to the bounded declaration the packet quoted."
+ },
+ "081V": {
+  "verdict_error": "fails",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "The library calls its size-bounded anti-equivalence the 'corrected form' and says the unrestricted one is refuted in its development. The oversized algebra it uses is excluded by the chapter's Conventions section, and the library's own text says the bound is implicit in the Stacks Project's conventions.",
+  "own_checks": [
+   "(read: spaces-morphisms.tex, section-conventions, at a5811b23, by the supervisor) same sentence as in 05ZT"
+  ],
+  "note": "The library's parenthetical ('the same bound is implicit in the set-theoretic conventions of the Stacks project') concedes the point. Recorded as fails, not as not-a-claim, because the documentation still presents its statement as a correction of the tag; see the framed question in RESULTS.md."
+ },
+ "0FIF": {
+  "verdict_error": "fails",
+  "verdict_correction": "natural",
+  "shape": "reading",
+  "sentence": "The library says the printed formula ch^H(alpha) = gamma(ch(alpha)) 'does not typecheck' and calls its restatement the corrected form. The printed proof itself spells the formula out as gamma applied to ch(alpha) cap [X] with rational coefficients, and the two statements are equivalent because the target is a vector space over a field of characteristic zero.",
+  "own_checks": [
+   "(read: weil.tex, statement and proof of lemma-cycle-classes, at a5811b23, by the supervisor) the proof writes alpha |-> ch(alpha) cap [X] and works in CH^*(X) tensor Q"
+  ],
+  "note": "A notational shorthand, not an error. The helper reports the library also proves the printed integral form."
+ },
+ "0GKK": {
+  "verdict_error": "fails",
+  "verdict_correction": "natural",
+  "shape": "reading",
+  "sentence": "The library says the printed Mayer-Vietoris triangle has a sign wrong and registers the signed version as the corrected form. The printed statement asserts only that a distinguished triangle with those vertices exists, and neither it nor its proof names the maps; with the usual sign the triangle exists for every coefficient ring.",
+  "own_checks": [
+   "(read: more-etale.tex, statement and proof of lemma-mayer-vietoris-shriek, at a5811b23, by the supervisor) 'There is a distinguished triangle ... with obvious notation'; the proof displays the short sequence with unlabelled arrows"
+  ],
+  "note": "The library's arithmetic is right (unsigned maps compose to multiplication by 2; computed: check_0GKK.py). What fails is attributing unsigned maps to the source."
+ },
+ "0GQ1": {
+  "verdict_error": "not-a-claim",
+  "verdict_correction": "none",
+  "shape": "not-a-claim",
+  "own_checks": [
+   "(read: defos.tex, proof of lemma-extensions-of-relative-ringed-spaces-functorial and the end of the remark after it, at a5811b23, by the supervisor) the proof says the compatibility is one 'whose statement and proof we omit. (See remark below for a direct argument.)'"
+  ],
+  "note": "Both first-round readers were undecided, and both first-round resolution readers said 'stands, proof gap'. Their packet did not carry the remark the printed proof points to (0GQ2). With it pasted, both said not-a-claim (round 2). The library's words 'whose statement and proof the source omits' repeat the source's own sentence. The helper had said 'fails, or not-a-claim'. Separate from the verdict: the two declarations the packet quoted assume the omitted compatibility as hypotheses (e, hcompat), so they prove less than the printed lemma; the helper reports a third declaration without those hypotheses, which the supervisor did not read."
+ },
+ "0ENK": {
+  "verdict_error": "not-a-claim",
+  "verdict_correction": "none",
+  "shape": "not-a-claim",
+  "note": "Both first-round readers were undecided for want of the printed proof. With it pasted both said not-a-claim: the printed proof says in so many words that it omits the check that the map does not depend on the chart, and the library supplies that check. The helper quotes the sentence ('We omit the verification that the map is independent of the choice')."
+ },
+ "07FH": {
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "step",
+  "sentence": "The statement is true. The printed proof picks elements of Lambda that map into the chosen ring A and have prescribed differentials or are regular parameters, for an A that is an arbitrary member of the family of Lemma 07FG; for some members no such elements exist (Lambda = k[x,y], q = 0, A = k(x/y)).",
+  "note": "Both first-round readers were undecided for want of the printed proof; with it pasted both said the proof has a gap and the statement holds. The helper found the sentence and two cases, with the finite parts scripted (check_07FH.py)."
+ },
+ "07MG": {
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "The printed square is called a diagram of ringed topoi. The structure morphism is defined in 07IE by (U, T, delta) -> U, so its inverse image of the structure sheaf evaluates to functions on U, and a map of ringed topoi would need a ring map F_p -> Z/p^2. The square commutes as a square of topoi only.",
+  "note": "First round: Opus undecided (07IE not pasted), Astra stands. With 07IE, 07IM and 07MH pasted both said stands. The same fault is in 07IE, a live item of this pass that both readers and the helper also found to stand. Not the same slip as 07MH (wrong corners), which the first pass recorded."
+ },
+ "0AIU": {
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "For a directed set too large for the site, the colimit of thickenings does not meet the set-theoretic condition that the source's own definition of a formal algebraic space (0AIM, Remark 0AIS) imposes; the printed proof does not address it. A size proviso of the same kind as 0GVN, not a geometric error.",
+  "note": "First round: Opus stands, Astra undecided (0AIM and 0AIS not pasted). With them pasted both said stands. Astra's first objection (a disjoint union of all atlases would surject) needs that union to be an object of the site, which 0AIS(1) grants only for countable index sets (read: by the helper)."
+ },
+ "0CCS": {
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "The source's definition of a linear series (0CCN) allows d = 0 and r = 0, so (O_X, k) on a curve of genus one is a g^0_0 with equality in the printed inequality, and the equality clause would force genus zero. Adding d > 0 repairs it.",
+  "own_checks": [
+   "(read: curves.tex, 0CCN and 0CCS, at a5811b23, by the supervisor) the definition says 'Let d >= 0 and r >= 0' and asks V of dimension r + 1",
+   "(on paper: supervisor) (O_X, k) is then a linear series with r = d = 0, equality holds in r <= d, and on a curve of genus one H^1(X, O_X) is not zero"
+  ],
+  "note": "First round: Opus stands from a remembered definition, Astra undecided. With 0CCN pasted both said stands; the helper quotes the definition ('Let d >= 0 and r >= 0')."
+ },
+ "0E65": {
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "Over the real numbers the conic C = V(T0^2 + T1^2) in the cubic V(T2 (T0^2 + T1^2)) meets every clause of the source's definition of a rational bridge (0E3M), which has no geometric-integrality clause. Over the complex numbers C becomes two lines through one point, so it is not a disjoint union of rational bridges.",
+  "own_checks": [
+   "(read: curves.tex, statement of 0E65, at a5811b23, by the supervisor; the definition 0E3M was read by the helper, not by the supervisor)",
+   "(on paper: supervisor) T0^2 + T1^2 is irreducible over R and factors over C as (T0 + i T1)(T0 - i T1), two lines meeting at (0:0:1)"
+  ],
+  "note": "First round: Opus stands from a remembered definition, Astra undecided. With 0E3M pasted both said stands. The helper checked each clause by script (check_0E65.py)."
+ },
+ "0EJA": {
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "The 'if' direction is false when A/I is not catenary: in a pinched semilocal ring with I = (x1), every dimension-one test passes while the (2,3)-inequalities fail at the point P = (x1, x4, x5), where the distance function is 2 and the closure has dimension 3. The printed proof identifies the two through 0EIY(5), which is stated for catenary rings. Not worked by hand by the supervisor.",
+  "note": "The hardest item of the pass. First round: both undecided. First resolution round: Astra stands on an example of its own making ('I could not check the library's particular A''), Opus undecided for want of the construction and two definitions. Second round, with the library's construction and the source's sections on the distance function and on completion pasted: both stands, each going through every hypothesis. The helper reached the same result from the library's files with the ideal arithmetic scripted (check_0EJA.py). All of these read the same described construction, and the later ones had seen earlier answers: refereed, not agreed. Taken from memory by the readers: that the pinched ring is Noetherian (Eakin-Nagata), and that cd = 0 only if V(I) is open. Whether the library's hypothesis (4) is needed is open by the library's own account. One run is not a clean no-tool run: Astra's first-round resolution run on this tag shows two tool calls, list_mcp_resources and list_mcp_resource_templates, both of which returned empty lists (read: its meta file and event stream, by the supervisor). Nothing came back through them, so the answer rests on the packet; the runner does not reject such a run and should.",
+  "own_checks": [
+   "(read: algebraization.tex at a5811b23, by the supervisor) the statement of 0EJA and Situation 0EHC ask only that A be Noetherian local with cd(A, I) = 1; the printed proof says 'Note that delta^Y_Z(y) = dim(closure of y) by Lemma' 0EIY, and 0EIY(5) is stated for 'the spectrum of a catenary Noetherian local ring'. So the step is unjustified as printed; that the statement is false as well rests on the counterexample, which the supervisor did not work"
+  ]
+ },
+ "02R8": {
+  "own_checks": [
+   "(on paper: supervisor) Y = Spec k disjoint union A^1, X the first summand, f the open immersion, Z = Y: f is flat of relative dimension 0, f^{-1}(Z) = Spec k is nonempty of dimension 0, and dim Z + 0 = 1"
+  ]
+ },
+ "0B5B": {
+  "own_checks": [
+   "(on paper: supervisor) on X = Spec k every invertible module is trivial and ample, and deg(L) = chi(L) - chi(O_X) = 0, which is not positive"
+  ]
+ },
+ "01YI": {
+  "own_checks": [
+   "(read: coherent.tex, lemma-property, at a5811b23, by the supervisor; on paper: supervisor) on the empty scheme there is no integral closed subscheme, so (2) is vacuous; the property that never holds satisfies (1); the zero sheaf is coherent and the conclusion fails for it"
+  ]
+ },
+ "0AIV": {
+  "note": "Stands on the literal reading of 'ideal sheaf' (any sheaf of ideals), which is what the remark prints. If the remark is read as about ideal sheaves of the form I(U)^Delta, as in EGA, its locality sentence is true. See the framed question in RESULTS.md. The second part of the library's claim (the twisted-double example) was not checked by anyone here.",
+  "sentence": "On the literal reading of 'ideal sheaf' (any sheaf of ideals), the sentence 'it suffices to check the condition on the members of an affine open covering' is false for weak ideals of definition (R = Z_(2)[e]/(e^2), the ideal sheaf of sections vanishing at the closed point). It is true for ideal sheaves cut out by an ideal, as in EGA. The verdict depends on that reading."
+ },
+ "0AIW": {
+  "note": "As 0AIV: stands on the literal reading of 'ideal sheaf'. See the framed question in RESULTS.md. The twisted-double example was not checked by anyone here.",
+  "sentence": "As 0AIV, for ideals of definition: on the literal reading of 'ideal sheaf' the affine-covering sentence, and 'I_lambda is an ideal of definition for lambda sufficiently large', are false (R = Z[X_0, X_1, ...]/(X_k^{k+1})). The verdict depends on that reading."
+ },
+ "053I": {
+  "note": "No declaration in the library carries this tag. The claim is made in a module docstring filed under 0BBJ, and what the library records is a predicate, not a theorem. Added to this pass as a claim found on the way; it is not in the 105.",
+  "sentence": "The printed conclusion cannot hold when R is a field (the maximal ideal has no nonzero element a), and clause (4), 'flat over R', is false as printed: the printed proof ends with a lemma that gives flatness over the blowup chart R[I/a] (R = k[u,v] localized at the origin, a valuation with w(u) = 1, w(v) = 2). The library records the corrected conclusion as a predicate, not as a theorem."
+ },
+ "0EH0": {
+  "note": "Both readers classed this as a typo. The helper shows it is more: 'A-modules' should read 'finite B-modules', and finiteness carries weight (Astra's example A = B = N = Z, I = (2), M = Z[1/3]; computed: check_0EH0.py). Recorded as a false statement with a missing hypothesis."
+ },
+ "0GAA": {
+  "note": "A misprint whose literal reading is false: 'I^q M' where the proof gives the tensor product I^q tensor_A M (A = Z, I = (2), M = Z/2, q = 1; computed: check_0GAA.py)."
+ },
+ "0EF6": {
+  "note": "Misprint: the inner index p should be q. The statement also says 'Let A be a ring' where the section's standing 'Noetherian' is needed for the objects to be defined; the helper reads that as an omitted standing assumption, not a separate error."
+ },
+ "0DHL": {
+  "control": true,
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "",
+  "note": "Used as a genuine-erratum control (batch F07). Already at level A (../REVIEW-0DHL.md). Both readers of this pass: stands."
+ },
+ "0DHM": {
+  "control": true,
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "",
+  "note": "Used as a genuine-erratum control (batch F08). Covered by the level-A review of 0DHL. Both readers of this pass: stands."
+ },
+ "0DHP": {
+  "control": true,
+  "verdict_error": "stands",
+  "verdict_correction": "natural",
+  "shape": "false",
+  "sentence": "",
+  "note": "Used as a genuine-erratum control (batch F06). Covered by the level-A review of 0DHL. Both readers of this pass: stands."
+ }
+}

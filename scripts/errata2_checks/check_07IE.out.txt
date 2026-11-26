@@ -1,0 +1,21 @@
+ok  p=2: v_p(p^n/n!) >= 1 for 1<=n<=2000 (gamma_n defined on (p))
+ok  p=2: v_p(p^(2n)/n!) >= 2 for 1<=n<=2000 ((p^2) sub-dp ideal)
+ok  p=2: p^2 = 0 in Z/p^2 (p nilpotent on T)
+ok  p=2: image of p*1 under a unital map to Z/p^2 is 2 != 0
+ok  p=3: v_p(p^n/n!) >= 1 for 1<=n<=2000 (gamma_n defined on (p))
+ok  p=3: v_p(p^(2n)/n!) >= 2 for 1<=n<=2000 ((p^2) sub-dp ideal)
+ok  p=3: p^2 = 0 in Z/p^2 (p nilpotent on T)
+ok  p=3: image of p*1 under a unital map to Z/p^2 is 3 != 0
+ok  p=5: v_p(p^n/n!) >= 1 for 1<=n<=2000 (gamma_n defined on (p))
+ok  p=5: v_p(p^(2n)/n!) >= 2 for 1<=n<=2000 ((p^2) sub-dp ideal)
+ok  p=5: p^2 = 0 in Z/p^2 (p nilpotent on T)
+ok  p=5: image of p*1 under a unital map to Z/p^2 is 5 != 0
+ok  p=7: v_p(p^n/n!) >= 1 for 1<=n<=2000 (gamma_n defined on (p))
+ok  p=7: v_p(p^(2n)/n!) >= 2 for 1<=n<=2000 ((p^2) sub-dp ideal)
+ok  p=7: p^2 = 0 in Z/p^2 (p nilpotent on T)
+ok  p=7: image of p*1 under a unital map to Z/p^2 is 7 != 0
+ok  p=11: v_p(p^n/n!) >= 1 for 1<=n<=2000 (gamma_n defined on (p))
+ok  p=11: v_p(p^(2n)/n!) >= 2 for 1<=n<=2000 ((p^2) sub-dp ideal)
+ok  p=11: p^2 = 0 in Z/p^2 (p nilpotent on T)
+ok  p=11: image of p*1 under a unital map to Z/p^2 is 11 != 0
+ALL OK

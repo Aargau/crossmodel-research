@@ -1,0 +1,3 @@
+**defective.** Declaration 1 concludes `n ∣ Algebra.IsCentralSimple.degree k A`. The tag identifies the splitting matrix size with the degree, so for `n ≥ 1` it calls for `n = Algebra.IsCentralSimple.degree k A`. Divisibility alone allows the degree to be a proper multiple of `n`.
+
+Declaration 2 does not mention the degree, so it does not supply the missing equality. Replacing `∣` with `=` in Declaration 1 would resolve the discrepancy and make the pair acceptable.

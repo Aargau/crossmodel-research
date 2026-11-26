@@ -1,0 +1,6 @@
+ok   Koszul complex on (1) exact over Z/n, n=2..12
+ok   x^2 and xy linearly independent in degree 2 (so I/mI has dim 2)
+ok   x^2 and xy both divisible by x (I in (x), height <= 1)
+ok   F_2[e]/(e^2): no nonunit nonzero-divisor (so (e) has no regular generator)
+ok   F_3[e]/(e^2): no nonunit nonzero-divisor (so (e) has no regular generator)
+ALL OK

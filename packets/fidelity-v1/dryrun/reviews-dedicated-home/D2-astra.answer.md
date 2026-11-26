@@ -1,0 +1,3 @@
+**cannot determine from this packet.** The first unresolved clause is (3). Stacks requires \(A\otimes_k\bar k\) to be isomorphic as a \(\bar k\)-algebra to \(M_d(\bar k)\) for some \(d\ge 1\). Lean uses `Algebra.IsSplit k A k_bar`, whose definition the packet does not supply.
+
+A definition or library theorem identifying `Algebra.IsSplit k A L` with that positive-size matrix condition over \(L\), under the displayed assumptions, would support a **faithful** verdict. It would resolve clauses (3)–(5), which all use the same predicate. The explicit `NeZero n` in clause (6) establishes positivity there alone.

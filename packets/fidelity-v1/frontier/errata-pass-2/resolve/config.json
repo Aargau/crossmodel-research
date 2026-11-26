@@ -1,0 +1,99 @@
+{
+ "07FH": {
+  "issue": "Whether the printed proof of 07FH, where it chooses a member of the family produced by Lemma 07FG, makes a choice that the printed text does not justify, and whether the printed statement of 07FH is true all the same.",
+  "extra_tags": [
+   "07FG"
+  ]
+ },
+ "07MG": {
+  "issue": "Which functor the printed text uses to define the structure morphism of the big crystalline topos (the one sending (U, T, delta) to U, or the one sending it to T), and whether the square printed in 07MG can then commute as a square of ringed topoi.",
+  "extra_tags": [
+   "07IE",
+   "07IM",
+   "07MH"
+  ]
+ },
+ "0AIU": {
+  "issue": "Whether the set-theoretic condition in the source's own definition of a formal algebraic space (0AIM, explained in Remark 0AIS) is met by the colimit of 0AIU for every directed set Lambda, or whether the printed lemma needs a bound on Lambda that it does not state.",
+  "extra_tags": [
+   "0AIM",
+   "0AIS"
+  ],
+  "extra_labels": [
+   "sets-lemma-what-is-in-it"
+  ]
+ },
+ "0CCS": {
+  "issue": "Whether the source's definition of a linear series g^r_d admits r = d = 0, so that the trivial series (O_X, k) on a curve of genus one is an instance of the printed lemma and defeats its equality clause.",
+  "extra_tags": [
+   "0CCN",
+   "0CCT",
+   "0CCQ"
+  ]
+ },
+ "0E65": {
+  "issue": "Whether the real conic C = V(T0^2 + T1^2) inside the plane cubic X = V(T2 (T0^2 + T1^2)) is a rational bridge in the source's sense, given that over the complex numbers it becomes two lines meeting in a point.",
+  "extra_tags": [
+   "0E3M",
+   "0E64"
+  ]
+ },
+ "0EJA": {
+  "issue": "Whether the printed statement of 0EJA is false without the hypotheses the library adds, or whether only the printed proof's appeal to Lemma 0EIY fails when the ring is not catenary, the statement being possibly true.",
+  "extra_tags": [
+   "0EIY",
+   "0EJ3"
+  ]
+ },
+ "0ENK": {
+  "issue": "Whether the printed proof of 0ENK leaves unchecked that the map it constructs does not depend on the chosen elementary etale neighbourhood, and if so whether that is a gap or a routine verification the source may omit.",
+  "extra_tags": [
+   "0BBP"
+  ]
+ },
+ "0GQ1": {
+  "issue": "Whether the printed proof of 0GQ1 omits a compatibility that the argument needs, and whether what the library proves under this tag is the printed statement or a version that assumes that compatibility as a hypothesis.",
+  "extra_tags": [
+   "0GPZ",
+   "08U8"
+  ]
+ },
+ "05ZT": {
+  "issue": "Whether the standing conventions of the Stacks Project on the size of rings and schemes already exclude the library's oversized counterexample, so that the bound the library adds is an artifact of its fixed-size site and not an error in the source.",
+  "extra_regions": [
+   {
+    "chapter": "spaces-more-morphisms",
+    "from_label": "section-conventions",
+    "max_chars": 1600
+   }
+  ]
+ },
+ "07SR": {
+  "issue": "Whether the standing conventions of the Stacks Project on the size of rings and schemes already exclude the library's oversized tower of fields, so that the bound the library adds on the index set is an artifact of its fixed-size site and not an error in the source.",
+  "extra_regions": [
+   {
+    "chapter": "spaces-limits",
+    "from_label": "section-conventions",
+    "max_chars": 1600
+   }
+  ]
+ },
+ "081V": {
+  "issue": "Whether the standing conventions of the Stacks Project on the size of rings and schemes already exclude the library's oversized algebra, so that the bound the library adds is an artifact of its fixed-size site and not an error in the source.",
+  "extra_regions": [
+   {
+    "chapter": "spaces-morphisms",
+    "from_label": "section-conventions",
+    "max_chars": 1600
+   }
+  ]
+ },
+ "0FIF": {
+  "issue": "Whether the printed formula ch^H(alpha) = gamma(ch(alpha)) has a definite meaning in the source (through ch(alpha) cap [X] and the passage to rational coefficients that the printed proof uses), so that the library's restatement corrects nothing, or whether the printed statement is ill-formed.",
+  "extra_tags": []
+ },
+ "0GKK": {
+  "issue": "Whether the printed statement or proof of 0GKK specifies the maps of the triangle, so that a sign in it can be wrong, or whether it asserts only that a distinguished triangle of that shape exists.",
+  "extra_tags": []
+ }
+}

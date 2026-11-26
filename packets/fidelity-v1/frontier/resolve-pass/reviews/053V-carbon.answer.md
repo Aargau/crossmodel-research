@@ -1,0 +1,33 @@
+**Q1. The claim.**
+The library says Tag 053V as printed (under the hypotheses inherited from Tag 053U) is false whenever $f(x) = f(x')$ and $x \neq x'$, because $x_d \in X_s$ being closed in $X_s$ with $x_d \leadsto x'$ forces $x_d = x'$, so the chain cannot avoid the closed set $W = \{x'\} \subseteq X_s$. Reading immediacy as applying to the first $d$ steps inside $X_s$, the library proves instead that 053V's conclusion holds for every closed $W \subseteq X_s$ missing $x$ if and only if $x = x'$ or $f(x) \neq f(x')$, along with an unconditional version omitting the avoidance clause. The documentation makes this claim explicitly about both 053V itself and the neighbouring tag 053U.
+
+**Q2. The readers.**
+
+*Reader A:*
+- *"`{x_d}` is closed in $X_s$ and $x' \in X_s$, so $x_d \leadsto x'$ gives $x_d = x'$":* `correct`. Using standard scheme properties from memory ($X_s \to X$ is a homeomorphism onto $f^{-1}(s)$), $x' \in \overline{\{x_d\}}^X \cap f^{-1}(s) = \overline{\{x_d\}}^{X_s} = \{x_d\}$.
+- *"For $x \neq x'$ in the same fibre, ... `{x'}` cannot be avoided":* `correct`. By 053U (Item 3), $x'$ is closed in $X_s$, so $W = \{x'\}$ is closed in $X_s$ and misses $x$. Since schemes are $T_0$ (from memory) and $x \neq x'$ with $x \leadsto x'$, $\overline{\{x'\}}^{X_s} \subsetneq \overline{\{x\}}^{X_s}$ gives $d = \dim(\overline{\{x\}}^{X_s}) \ge 1$, so $x_d$ is among $x_1, \dots, x_d$ yet $x_d = x' \in W$.
+- *"The generic point of $\mathbb{A}^1_k$ is an instance":* `correct`. Taking $f : \mathbb{A}^1_k \to \operatorname{Spec} k$, $x = (0)$, and a closed point $x'$ meets all hypotheses of 053U with $f(x) = f(x')$ and $x \neq x'$.
+- *"Without the avoidance clause the same-fibre case holds":* `correct` on the library's reading (first $d$ steps immediate; Item 4). Using standard dimension theory for finitely generated $k$-domains from memory, on an affine open $\operatorname{Spec} A \subseteq X_s$ containing $x'$ (hence $x$), $\mathfrak{p}_{x'}/\mathfrak{p}_x$ is maximal of height $d$ in $A/\mathfrak{p}_x$, giving $d$ immediate steps in $\operatorname{Spec} A$ (hence in $X_s$) ending at $x_d = x'$. (On the literal reading where $x_d \leadsto x'$ is also immediate, it fails since $x_d = x'$.)
+- *From memory, 053U assumes "$x'$ closed in its fibre, $f$ locally of finite type", with no $s \neq s'$:* `correct`, confirmed verbatim by Item 3.
+
+*Reader B:*
+- *"The same-fibre objection depends on the hypotheses inherited from 053U":* `correct`. Tag 053V states no standalone hypotheses, building directly on 053U.
+- *"For the generic point of $\mathbf{A}^1_k$ and a closed $x'$ in that fibre, closedness forces $x_d = x'$, defeating avoidance of $\{x'\}$":* `correct` ($d = 1$, $x_1 = x' \in \{x'\}$).
+- *"An inherited requirement of distinct base points would exclude this example":* `correct`, since $f(x) = f(x')$ there (though Item 3 shows 053U has no such requirement).
+- *"'each specialization' includes the final arrow on its face":* `correct`. Literally, 053V displays $x \leadsto x_1 \leadsto \dots \leadsto x_d \leadsto x'$ and says "each specialization is immediate" without restricting to the first $d$ arrows (as Item 4 silently does).
+- *"For an identity morphism, $d = 0$, and distinct base points alone do not make that arrow immediate":* `correct`. For $f = \operatorname{id}_X$, $s = x$ gives $\kappa(s) = \kappa(x)$, $X_s = \{x\}$, $d = 0$, and $x_0 = x$. On $X = S = \mathbf{A}^2_k = \operatorname{Spec} k[u,v]$ with $x = (0)$ and $x' = (u,v)$, $s \neq s'$ and $x'$ is closed in $X_{s'} = \{x'\}$, yet $(0) \subsetneq (u) \subsetneq (u,v)$ prevents $x_0 \leadsto x'$ from being immediate.
+
+**Q3. The decision.**
+Read with 053U, 053V inherits only: $f : X \to S$ locally of finite type, $x \leadsto x'$ in $X$, $s = f(x)$, $s' = f(x')$, and $x'$ closed in $X_{s'}$, with **no** hypothesis $s \neq s'$ or $x = x'$. Literally, 053V asserts even more than the library formalizes (requiring $x_d \leadsto x'$ to be immediate too, which fails even for $s \neq s'$), whereas the library charitably requires immediacy only on the first $d$ steps in $X_s$. Under **either** reading, the same-fibre case refutes 053V as printed.
+
+*Counterexample and computation.* Fix a field $k$, let $S = \operatorname{Spec} k$, $X = \mathbf{A}^1_k = \operatorname{Spec} k[t]$, $f : X \to S$ the structure morphism, $x = (0)$, and $x' = (t)$. (Stacks' definitions of $\operatorname{Spec}$, locally of finite type, fibre $X_s$, specialization, immediate specialization, and $\dim$ are not pasted; we apply their standard definitions from memory.)
+1. *Hypotheses:* $k[t]$ is a finitely generated $k$-algebra, so $f$ is locally of finite type; $(0) \subseteq (t)$ gives $x' \in V((0)) = \overline{\{x\}}$, so $x \leadsto x'$; $s = s'$ is the sole point of $S$ with $\kappa(s) = k$, so $X_s = X_{s'} \cong \operatorname{Spec} k[t]$; $(t)$ is maximal in $k[t]$, so $x'$ is closed in $X_{s'}$; the section opening adds no standing assumptions.
+2. *Refutation:* Since $\kappa(x) = k(t)$, $d = \operatorname{trdeg}_k k(t) = 1 = \dim(\overline{\{x\}}^{X_s})$. Take $W = \{x'\} = V((t)) \subseteq X_s$, which is closed in $X_s$ and misses $x$ since $t \notin (0)$. Tag 053V requires $x_1 \in X_s \setminus W$, closed in $X_s$, with $x \leadsto x_1 \leadsto x'$. Closedness in $\operatorname{Spec} k[t]$ makes $x_1$ a maximal ideal $\mathfrak{m} \subseteq k[t]$, and $x_1 \leadsto x'$ means $\mathfrak{m} \subseteq (t)$, forcing $\mathfrak{m} = (t)$, so $x_1 = x' \in W$—contradiction.
+
+*Unchecked from pasted text:* Beyond the unpasted definitions and commutative algebra facts noted above, neither 053U's printed proof nor the Lean proof code is pasted, so we could not inspect 053U's proof steps or verify the positive direction ($f(x) \neq f(x')$) from the pasted text alone.
+
+**Q4. The correction.**
+What the library proves is the **natural correction**, not a weaker theorem than intended. Restricting immediacy to the $d = \dim(\overline{\{x\}}^{X_s})$ steps inside $X_s$ matches the meaning of $d$, since 053U puts no codimension bound between $X_s$ and $X_{s'}$. Adding $x = x'$ or $f(x) \neq f(x')$ gives the exact `iff` range on which the universally quantified avoidance claim holds—covering the intended "nearby fibre" regime $f(x) \neq f(x')$ (indicated by `lemma-closed-point-nearby-fibre`) and the trivial $x = x'$ case—while the library also proves the non-avoidance chain unconditionally (which, when $f(x) = f(x')$, automatically avoids any closed $W \subseteq X_s$ missing $x'$ since $x_i \leadsto x'$).
+
+**Verdict.**
+053V | stands | missing-hypothesis | Tag 053U omits the hypothesis that x = x' or f(x) ≠ f(x'), so Tag 053V fails for any nontrivial specialization x ⤳ x' in a single fibre when avoiding {x'}.

@@ -1,0 +1,3 @@
+**Weaker.** The first missing clause is that \(\mathbb Q(\pi)\) is purely transcendental over \(\mathbb Q\). The Lean theorem states the reason Stacks gives: no nonzero polynomial over \(\mathbb Q\) vanishes at \(\pi\).
+
+That fact implies both the missing clause and the isomorphism \(\mathbb Q(\pi)\cong\mathbb Q(x)\), but neither field-level conclusion appears in the theorem statement. Including both would make it faithful.
