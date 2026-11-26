@@ -1,0 +1,3 @@
+**Defective.** Declaration 1 states a degree-divisibility conclusion but omits the clause that \(K(\zeta)/K\) is Galois. For prime \(p\), \(\varphi(p)=p-1\), so the degree bound specializes to the one in the tag.
+
+Galoisness may follow from the cyclotomic hypothesis, but the declaration does not state it. A tagged declaration asserting Galoisness under the tag’s hypotheses would complete the coverage and change the verdict to **acceptable**.

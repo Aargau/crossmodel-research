@@ -1,0 +1,166 @@
+{
+ "set": "twins",
+ "question": "each",
+ "packets": [
+  {
+   "id": "W01",
+   "tag": "009F",
+   "role": "twin"
+  },
+  {
+   "id": "W02",
+   "tag": "01XC",
+   "role": "twin"
+  },
+  {
+   "id": "W03",
+   "tag": "01XD",
+   "role": "twin"
+  },
+  {
+   "id": "W04",
+   "tag": "023M",
+   "role": "twin"
+  },
+  {
+   "id": "W05",
+   "tag": "03FX",
+   "role": "twin"
+  },
+  {
+   "id": "W06",
+   "tag": "03RJ",
+   "role": "twin"
+  },
+  {
+   "id": "W07",
+   "tag": "05B3",
+   "role": "twin"
+  },
+  {
+   "id": "W08",
+   "tag": "05VB",
+   "role": "twin"
+  },
+  {
+   "id": "W09",
+   "tag": "060S",
+   "role": "twin"
+  },
+  {
+   "id": "W10",
+   "tag": "06FP",
+   "role": "twin"
+  },
+  {
+   "id": "W11",
+   "tag": "072E",
+   "role": "twin"
+  },
+  {
+   "id": "W12",
+   "tag": "0803",
+   "role": "twin"
+  },
+  {
+   "id": "W13",
+   "tag": "0827",
+   "role": "twin"
+  },
+  {
+   "id": "W14",
+   "tag": "086V",
+   "role": "twin"
+  },
+  {
+   "id": "W15",
+   "tag": "08B0",
+   "role": "twin"
+  },
+  {
+   "id": "W16",
+   "tag": "08E2",
+   "role": "twin"
+  },
+  {
+   "id": "W17",
+   "tag": "096T",
+   "role": "twin"
+  },
+  {
+   "id": "W18",
+   "tag": "09MW",
+   "role": "twin"
+  },
+  {
+   "id": "W19",
+   "tag": "0A3M",
+   "role": "twin"
+  },
+  {
+   "id": "W20",
+   "tag": "0AQU",
+   "role": "twin"
+  },
+  {
+   "id": "W21",
+   "tag": "0B7K",
+   "role": "twin"
+  },
+  {
+   "id": "W22",
+   "tag": "0BDD",
+   "role": "twin"
+  },
+  {
+   "id": "W23",
+   "tag": "0BLM",
+   "role": "twin"
+  },
+  {
+   "id": "W24",
+   "tag": "0C1I",
+   "role": "twin"
+  },
+  {
+   "id": "W25",
+   "tag": "0D01",
+   "role": "twin"
+  },
+  {
+   "id": "W26",
+   "tag": "0D3A",
+   "role": "twin"
+  },
+  {
+   "id": "W27",
+   "tag": "0DN2",
+   "role": "twin"
+  },
+  {
+   "id": "W28",
+   "tag": "0EKS",
+   "role": "twin"
+  },
+  {
+   "id": "W29",
+   "tag": "0EKT",
+   "role": "twin"
+  },
+  {
+   "id": "W30",
+   "tag": "0EY1",
+   "role": "twin"
+  },
+  {
+   "id": "W31",
+   "tag": "0GA1",
+   "role": "twin"
+  },
+  {
+   "id": "W32",
+   "tag": "0GBD",
+   "role": "twin"
+  }
+ ]
+}

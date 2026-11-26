@@ -1,0 +1,6 @@
+ok   (1) a + b e unit in R iff a unit in Z_(2) (grid of 13*3 values per coordinate)
+ok   (2) 2 is not a unit of R (2 in m), so D(2) misses m
+ok   (2') e is not a unit of R (e in m)
+ok   (3) 1 not nilpotent in Q[e]/(e^2) (powers up to 10 nonzero)
+ok   (3') e != 0 in R[1/2]; 2^n e != 0 for n <= 30
+note (4): ker(R -> R_m) = 0 because R is local so R = R_m; this is on paper, not computed

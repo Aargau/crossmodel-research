@@ -1,0 +1,4 @@
+ok   every t in Z/m (2 <= m <= 40) admits t^j = t^(j+1) b
+ok   in particular fields F_p, p in [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]
+ok   t = 2 in Z: 2^(j+1) does not divide 2^j for j <= 30, so no b in Z
+ok   field case: D(t) is empty or Y, localization commutes with the product  [on paper]

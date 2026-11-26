@@ -1,0 +1,3 @@
+**Cannot determine from this packet.** Declaration 1 states clause (1) by requiring the underlying cochain map of \(f\) to be a quasi-isomorphism. For clause (2), it gives \(I\) a `PropertyIFiltration`, but the packet omits the Stacks Project definition of “property (I).”
+
+If every \(I\) admitting such a filtration has property (I) in the Stacks sense, the declaration is acceptable. If the definition requires a condition that the filtration data do not imply, Declaration 1 is defective in clause (2).

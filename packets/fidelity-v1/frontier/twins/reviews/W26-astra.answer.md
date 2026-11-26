@@ -1,0 +1,7 @@
+1. **Declaration 1 — states it on the standard geometric reading.** Its `hy` asks for relative ampleness over \(\operatorname{Spec}\kappa(y)\) in every pullback presentation of the fibre. Those presentations are uniquely isomorphic. To obtain `hy` from the tag, take the scheme fibre \(X_y\) with its ample \(\mathcal L_y\). For any scheme \(T\) over \(\kappa(y)\) and affine open \(A\subset T\), the projection \(X_y\times_{\kappa(y)}A\to X_y\) is affine, so the pullback of \(\mathcal L_y\) is ample there. Properness supplies quasi-compactness. This gives the required relative ampleness. Conversely, representability over the residue field makes the fibre a scheme, and testing on the residue field itself gives ordinary ampleness.
+
+2. **Declaration 2 — states it directly.** The pullback square `hsq` says that the scheme \(U\) represents \(X_y\). The hypothesis `hamp` says that the pullback of \(\mathcal L\) to this scheme is ample. The conclusion gives an open \(V\) containing \(y\) and relative ampleness on \(X\times_Y V\to V\).
+
+The qualification for Declaration 1 concerns the exact Lean predicates. Its geometric comparison uses compatibility of `modulePullback` and `baseChangeModule` with ordinary scheme pullback and the usual scheme-level definition of relative ampleness. The packet does not show that comparison. A failure of either identification would change the verdict for that reformulation.
+
+**Taken together, yes.** Declaration 2 states tag 0D3A directly.

@@ -1,0 +1,30 @@
+0EZY | not-a-claim | missing-hypothesis | The library's own docstring says the quasi-compact, quasi-separated hypothesis on g is the section's standing convention and that this "is not an erratum", so no error is alleged.
+0F9Y | stands | false-statement | Clause (9) fails as printed on an infinite disjoint union with M = O[n] on the n-th piece, where b is forced to be an isomorphism and Q is unbounded; "locally bounded" is the one-word repair.
+0FHT | stands | false-statement | Identity and complex conjugation on C over R satisfy every hypothesis (all m_i = 0) with σ ≠ σ', and σ' = θ∘σ is exactly what the trace relation yields.
+0FIE | stands | proof-gap | With Z-graded H^* and nothing in (A1)–(A4) killing negative degrees, (A3) gives only injectivity of the bundle formula on A = ⊕_{i≥0} H^{2i}(i), so the cited proposition's bijectivity condition is unverified; the statement is kept.
+0G8C | stands | false-statement | Under the Koszul sign rule, moving the shift by c on the second cup factor past a degree-q class forces (−1)^{qc}, so the unsigned formula fails for qc odd, granted the source's identifications are as the library describes.
+0GBN | stands | typo | The remark defines the cancellation property but cites the label lemma-composition-property-morphisms, a lemma about a different property, so the cross-reference is a slip.
+0GEK | stands | false-statement | For A = k[x], f = x, E = O_X, a = 0, condition (2) holds and (1) fails; the true statement is the printed one with (1) and (2) interchanged.
+0GIC | not-a-claim | proof-gap | The excerpt only records that the quasi-separated extension rests on outside literature and is deferred, which the remark itself says; nothing is called wrong.
+0GV6 | stands | typo | For the printed decreasing chain, Z_i ∖ Z_{i−1} is empty and Z_{−1} is undefined, making the clause vacuous, so Z_i ∖ Z_{i+1} must be meant.
+0GVN | stands | missing-hypothesis | The definition of formal algebraic space includes the set-theoretic condition, and a directed system indexed by a set larger than the site gives a colimit violating it, so a size proviso on Λ is needed.
+
+**0EZY.** The section opening restricts to g quasi-compact and quasi-separated, and the library adopts that reading. I checked the βℕ counterexample: the stalk of f⁻¹g_*F is {0,1}^ℕ, and the binary-digit sequence is not a germ of constants at a free ultrafilter. So the hypothesis is needed. Whether the opening sentence binds each lemma is a reading question the library resolves in the source's favour.
+
+**0F9Y.** On X = ∐ A¹ with M = O[n] on the n-th copy, M is perfect and has a locally bounded finite locally free representative. Then W = X, so clause (2) forces b to be an isomorphism and clause (4) fixes Q as an invertible module in degree −n on the n-th copy. No bounded complex represents that. No quasi-compactness is printed. Not checked: the wording of 0GU0.
+
+**0FHT.** I did the algebra over an algebraic closure. Each trace is a sum of distinct characters, with coefficients 0 or 1 by surjectivity. A difference with entries in {−1, 0, 1} divisible by n > 1 vanishes, so the character sets agree and ker σ = ker σ'. Nothing more follows: swapping the factors of F × F is invisible to the trace. The correction is sharp. Not checked: the claimed common section in 0FHU.
+
+**0FIE.** I checked that H^* ⊗ F[t, t⁻¹] with t in degree −2 satisfies (A1)–(A4). There ξ ∪ p^*t lies in A⁰(P) but, by uniqueness in (A3), outside the image of A(X)^r. The coefficients of ξ^r lie in degrees 2(r−i) > 0, so the weak-form repair is plausible. From memory, not the packet: the chapter's Z-grading, the word "bijective" in the cited condition (4), and the source's one-line proof.
+
+**0G8C.** With d(x⊗y) = dx⊗y + (−1)^{|x|} x⊗dy and cup product [x⊗y], naturality forces K ⊗ N[−c] ≅ (K⊗N)[−c] to be (−1)^{qc} on K^q. Hence α ∪ γ^{0,0}(1) = (−1)^{qc} γ^{p,q}(α|_Z) if Remark 0G8A's shift is the tautological one. It bites for a line in P² with q = c = 1 in characteristic ≠ 2. Not pasted: 0G8A, 0FKU, 0FNH. The verdict depends on those conventions.
+
+**0GBN.** A variant of a composition lemma would conclude g∘f from f and g and need stability under composition. The remark instead introduces P(C→A) ∧ P(C→B) ⇒ P(B→A), which yields f from g∘f and g. Its own label says "permanence". The library's statement is the natural intended one. Not checked: that tags 0GBI and 0GBM are the lemmas the library says; I inferred this from the label names.
+
+**0GEK.** Let N be the cone-shift of E → Rj_*(E|_U). Since K lies in degrees ≤ 0 with H⁰(K) = A/I, (2) at a is equivalent to H^i(N) = 0 for i ≤ a. Condition (1) at a is that plus injectivity of H^{a+1}(N) → H^{a+1}(E). So (1)_a ⇒ (2)_a and (2)_{a+1} ⇒ (1)_a, and both counterexamples check. This assumes the Koszul complex sits in degrees [−r, 0]; in [0, r] the other printed half fails for r ≥ 2. The unbounded-N case of the equivalence is from memory.
+
+**0GIC.** The source says the existence of x′ follows "using results in the literature" and promises a careful proof only "if we ever need this". The library notes exactly that and proves the conditional versions. Read as a proof-gap claim it would fail, since a remark that openly defers to the literature is not an erratum. Not checked: the content of Remark 0GHK.
+
+**0GV6.** An ∅-admissible blowing up is any blowing up. Blowing up Z_i in itself gives ∅, which trivially has the resolution property, so the printed clause carries no content for i ≥ 1. The strata Z_i ∖ Z_{i+1} are the only reading that makes the lemma say something. Not checked: the library's report that the source's proof uses Z_{1,i} ∖ Z_{1,i+1}.
+
+**0GVN.** I checked a counterexample. Take T larger than the site, Λ its finite subsets, and A_λ = k ⊕ ⊕_{t∈λ} k·x_t with x_s x_t = 0. Any representable U → colim factors through fewer than |T| stages, so it misses the point x_t ↦ ε for an unused t. From memory, Remark 0AIS(1) secures the condition only when ∐X_λ is representable. This is purely set-theoretic, so its weight as an erratum is a judgment call.

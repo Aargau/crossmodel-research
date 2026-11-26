@@ -1,0 +1,3 @@
+**Weaker as stated.** `Transcendental ℚ π` says that no nonzero polynomial over ℚ vanishes at π. That is the reason Stacks gives. The first missing clause is that ℚ(π) is purely transcendental over ℚ. The Lean statement also omits the explicit conclusion ℚ(π) ≅ ℚ(x).
+
+Both field claims follow from the Lean theorem. If the comparison counts standard mathematical consequences as covering the stated clauses, the verdict changes to **faithful**.

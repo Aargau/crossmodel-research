@@ -1,0 +1,50 @@
+ok   q=1: admissible a (d<=40) = [0, 1] ; expected -q < a <= q
+ok   q=2: admissible a (d<=40) = [-1, 0, 1, 2] ; expected -q < a <= q
+ok   q=3: admissible a (d<=40) = [-2, -1, 0, 1, 2, 3] ; expected -q < a <= q
+ok   q=4: admissible a (d<=40) = -3..4 ; expected -q < a <= q
+ok   q=5: admissible a (d<=40) = -4..5 ; expected -q < a <= q
+ok   q=6: admissible a (d<=40) = -5..6 ; expected -q < a <= q
+ok   q=7: admissible a (d<=40) = -6..7 ; expected -q < a <= q
+ok   q=8: admissible a (d<=40) = -7..8 ; expected -q < a <= q
+ok   q=9: admissible a (d<=40) = -8..9 ; expected -q < a <= q
+ok   q=10: admissible a (d<=40) = -9..10 ; expected -q < a <= q
+ok   q=11: admissible a (d<=40) = -10..11 ; expected -q < a <= q
+ok   q=12: admissible a (d<=40) = -11..12 ; expected -q < a <= q
+ok   q=1: a=q gives all #S_d = 0
+ok   q=1: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=1: a=-q gives 2#S_2 = -2 < 0
+ok   q=2: a=q gives all #S_d = 0
+ok   q=2: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=2: a=-q gives 2#S_2 = -4 < 0
+ok   q=3: a=q gives all #S_d = 0
+ok   q=3: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=3: a=-q gives 2#S_2 = -6 < 0
+ok   q=4: a=q gives all #S_d = 0
+ok   q=4: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=4: a=-q gives 2#S_2 = -8 < 0
+ok   q=5: a=q gives all #S_d = 0
+ok   q=5: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=5: a=-q gives 2#S_2 = -10 < 0
+ok   q=6: a=q gives all #S_d = 0
+ok   q=6: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=6: a=-q gives 2#S_2 = -12 < 0
+ok   q=7: a=q gives all #S_d = 0
+ok   q=7: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=7: a=-q gives 2#S_2 = -14 < 0
+ok   q=8: a=q gives all #S_d = 0
+ok   q=8: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=8: a=-q gives 2#S_2 = -16 < 0
+ok   q=9: a=q gives all #S_d = 0
+ok   q=9: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=9: a=-q gives 2#S_2 = -18 < 0
+ok   q=10: a=q gives all #S_d = 0
+ok   q=10: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=10: a=-q gives 2#S_2 = -20 < 0
+ok   q=11: a=q gives all #S_d = 0
+ok   q=11: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=11: a=-q gives 2#S_2 = -22 < 0
+ok   q=12: a=q gives all #S_d = 0
+ok   q=12: a=1 gives #S_1=q-1 and #S_2=((q^2-1)-(q-1))/2
+ok   q=12: a=-q gives 2#S_2 = -24 < 0
+ok   q=1: admissible set is {1}... restricted to units of Zhat {+-1}: [1]
+ALL OK

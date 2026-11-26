@@ -1,0 +1,8 @@
+{
+ "drop": [
+  "adjoinPiAlgEquivRatFunc"
+ ],
+ "kind": "I removed `adjoinPiAlgEquivRatFunc`.",
+ "first_discrepancy": "None of the remaining declarations states the rational algebra isomorphism between ℚ(π) and ℚ(x).",
+ "by": "astra"
+}

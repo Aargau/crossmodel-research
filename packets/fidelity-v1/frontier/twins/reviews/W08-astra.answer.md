@@ -1,0 +1,4 @@
+1. **Declaration 1 falls short as written.** Its `IsFlat F` means that sheaf tensoring with \(F\) is exact, and `IsFlatModuleStalk Φ O F` means that \(F_p\) is flat over \(\mathcal O_p\). The implication matches 05VB, but the statement assumes `J.WEqualsLocallyBijective` and `HasSheafify` for sheaves of abelian groups.
+2. **Declaration 2 falls short as written.** It states the same implication and uses `HasWeakSheafify` in place of `HasSheafify`. It still assumes `J.WEqualsLocallyBijective` and weak sheafification at the indicated universe.
+
+**Together, they state 05VB under the displayed site assumptions.** The packet leaves open whether those assumptions exclude any ringed site. Showing that Declaration 2’s required instances are available for every ringed site at suitable universes would establish full coverage.

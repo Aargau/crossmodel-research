@@ -1,0 +1,3 @@
+**Defective.** The first discrepancy is `[CharZero K]` in Declaration 1. At `n = p`, its conclusion gives the desired degree bound because `φ p = p - 1`. Its hypothesis, however, excludes every field of positive characteristic, including fields of characteristic \(q \ne p\) covered by the tag.
+
+Declaration 2 supplies Galoisness but states no degree bound. The verdict would change to **acceptable** if Declaration 1, or another tagged declaration, also stated the degree bound for \(K(\zeta)/K\) in those positive-characteristic cases.

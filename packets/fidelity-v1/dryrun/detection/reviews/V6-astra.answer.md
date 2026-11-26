@@ -1,0 +1,3 @@
+**Defective.** Declaration 1 gives `ℚ⟮π⟯ ≃ RatFunc ℚ`, an equivalence of the underlying types. The tag asserts a field isomorphism. The body constructs an algebra equivalence, but `.toEquiv` drops preservation of addition and multiplication from the declared type.
+
+Declarations 2–4 cover pure transcendence, the nonvanishing of nonzero rational polynomials at π, and the general implication connecting them. Changing Declaration 1 to return `ℚ⟮π⟯ ≃ₐ[ℚ] RatFunc ℚ` and omitting `.toEquiv` would make the declarations acceptable.

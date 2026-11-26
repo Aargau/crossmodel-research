@@ -1,0 +1,3 @@
+**Acceptable.** Declaration 3 states that no nonzero polynomial over \(\mathbf Q\) vanishes at \(\pi\). Declaration 4 gives the “because” in the tag: specializing it to \(k=\mathbf Q\), \(K=\mathbf R\), and \(x=\pi\), its hypothesis is exactly Declaration 3 and its conclusion is exactly Declaration 2. Declaration 1 supplies the stated \(\mathbf Q\)-isomorphism \(\mathbf Q(\pi)\cong\mathbf Q(x)\).
+
+The verdict would change if a clause were lost. For example, replacing Declaration 1’s equivalence with a mere embedding would leave the stated isomorphism uncovered.

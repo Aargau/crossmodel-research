@@ -1,0 +1,3 @@
+**Cannot determine from this packet.** Declaration 1 ends at `let c`, before the definition of `c` or the theorem’s conclusion. Its visible hypotheses match the flat ring map and finite family of generators in tag 05EN.
+
+The rest of the theorem type would settle the verdict. It is acceptable if it states, under those hypotheses or weaker ones, that the gluing category is abelian and that `Can` is exact and preserves arbitrary colimits. An added restriction or a missing or weakened clause would make it defective.

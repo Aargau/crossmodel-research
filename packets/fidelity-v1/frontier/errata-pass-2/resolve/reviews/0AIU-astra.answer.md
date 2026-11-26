@@ -1,0 +1,20 @@
+**Q1. The claim.** The library says 0AIU itself is false because the colimit on the fixed fppf site can fail the set-theoretic condition in 0AIM. It proves that a sheaf isomorphic to the colimit is a formal algebraic space if it satisfies 0AIS, with the same hypotheses on the stages and transitions.
+
+**Q2. The readers.**
+
+- **Reader A.** `correct` that the finite-subset system gives at least \(|I|\) sections over the dual numbers, and `correct` that pairs of site arrows bound the number of sections that lift locally to a fixed \(U\). The crucial detail is that the test scheme has just one topological point, so one nonempty member of a lifting cover suffices. The description of 0AIS as requiring a surjection from one object is `correct` as a necessary condition and `wrong` as a full definition. It also requires a surjection onto \(U\times_X U\). Failure of the first requirement settles the example. The missing-hypothesis verdict and the sharpness claim are `correct`.
+- **Reader B.** `correct` that if the disjoint union of scheme atlases for all stages belongs to the site, it surjects onto the colimit. Sections of the sheaf colimit locally come from stages and then locally lift to their atlases. This defeats the proposed obstruction for those systems. `correct` that the initial excerpts omit the detailed size convention and counterexample. The mathematical verdict `undecided` is `wrong` on the fuller material. The fixed site bounds the available schemes, and 0AIU quantifies over directed **sets** without imposing that bound on them. B’s conditional assessment of the repair is `correct`.
+
+**Q3. The decision.** Fix a big fppf site containing \(S=\operatorname{Spec}\mathbf F_2\), and write \(k=\mathbf F_2\). Use the set-sized scheme category \(\mathrm{Sch}_\alpha\) referenced in 0AIS and 000R. Let \(M\) be the set of arrows of its site over \(S\). Choose an ambient set \(I\) with \(|I|>|M\times M|\). Its finite subsets, ordered by inclusion, form a nonempty directed set since union gives upper bounds.
+
+Put \(X_F=\operatorname{Spec} k[x_i\mid i\in F]/(x_ix_j\mid i,j\in F)\). These finite-type \(S\)-schemes belong to the site up to isomorphism by 000R(5), as does \(T=\operatorname{Spec}k[t]/(t^2)\). For \(F\subseteq G\), killing the extra variables gives a surjective ring map with square-zero kernel. The resulting maps are compatible thickenings of schemes, hence of algebraic spaces over \(S\).
+
+Let \(X\) be their fppf sheaf colimit. Each singleton stage gives a section \(s_i:T\to X\) by \(x_i\mapsto t\). To distinguish them **after sheafification**, define \(p_i:X\to T\) by the compatible ring maps on stages sending \(t\) to \(x_i\) when \(i\in F\) and to zero otherwise. Then \(p_i s_i\) is the identity, while \(p_i s_j\) sends \(t\) to zero for \(j\ne i\). Thus \(|X(T)|\ge |I|\).
+
+If a site object \(U\) surjected onto \(X\), each section over \(T\) would lift on an fppf cover. Any nonempty member \(T'\to T\) of that cover is itself a cover because \(T\) has one point. The pair \(T'\to T,\ T'\to U\) determines at most one section over \(T\) by sheaf separatedness. Hence \(|X(T)|\le |M\times M|<|I|\), a contradiction.
+
+The printed proof already fails at “Then \(X_i\) is an affine formal algebraic space.” Choose the empty-subset stage and its identity chart. Its transported charts are the identity charts at every stage, so their colimit is \(X\) itself, which fails 0AIS.
+
+**Q4. The correction.** Requiring 0AIS is natural. Every formal algebraic space must satisfy it, and under that hypothesis the library constructs the required étale charts. A bound on the cardinality of the index would give up valid cases, including arbitrarily large constant systems. The Lean proof itself is unavailable for inspection in the pasted documentation.
+
+0AIU | stands | missing-hypothesis | natural | A directed system of square-zero thickenings can have a colimit with too many dual-number sections to admit the site-object surjection required by 0AIS.

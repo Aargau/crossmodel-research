@@ -1,0 +1,5 @@
+**acceptable.** Declaration 2 states the six-way equivalence. Its first two entries express finite central simplicity and the explicit center and ideal conditions. Here `Subalgebra.center k A = ⊥` says the center is exactly the image of \(k\), and `IsSimpleOrder (TwoSidedIdeal A)` gives the ideal condition.
+
+In entries 3–5, `Algebra.IsSplit` requires a matrix algebra of size \(n \ne 0\), which for \(n : \mathbb N\) is exactly \(n \ge 1\). The three fields are an algebraic closure, its separable closure over \(k\), and a finite Galois intermediate field. Any finite Galois extension embeds over \(k\) into the chosen algebraic closure, so the intermediate-field formulation covers clause 5. Entry 6 uses `NeZero n` and a finite-dimensional central division algebra, as required.
+
+Declaration 1 identifies the matrix size over any splitting field with `Algebra.IsCentralSimple.degree k A`, covering the degree sentence. If `Algebra.IsSplit` allowed size zero, the verdict would be defective at entry 3 of Declaration 2. The supplied definition explicitly excludes it.

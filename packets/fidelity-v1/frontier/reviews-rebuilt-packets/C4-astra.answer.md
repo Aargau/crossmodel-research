@@ -1,0 +1,3 @@
+**acceptable.** In Declaration 1, `[Module.Flat R S]` gives flatness of the ring map, and `f : Fin r → R` supplies the finite family generating \(I\). The gluing category has an \(S\)-module, local modules, and compatible overlap isomorphisms. The canonical functor sends \(M\) to the pieces \(S\otimes_R M\) and \(M_{f_i}\).
+
+`Nonempty (Abelian …)` asserts that the gluing category admits an abelian structure. `exactFunctor … c.canonical` asserts preservation of finite limits and finite colimits, which gives exactness between abelian categories. `PreservesColimits c.canonical` covers arbitrary small colimits. Weakening that last conjunct to `PreservesFiniteColimits` would leave the arbitrary-colimit clause uncovered and change the verdict to **defective**.

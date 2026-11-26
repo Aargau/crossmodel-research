@@ -1,0 +1,7 @@
+{
+ "by": "GPT-6.2 Astra through Codex CLI 0.169.1, 24 November 2026 Pacific. Runner-reported model `gpt-6.2-astra`, session 01a210af-5fc3-7b53-9ae1-cfdd85745386, reasoning effort none, user configuration off, ephemeral.",
+ "type": "I strengthened the separation assumption from `T0Space X` to `T1Space X`.",
+ "signature": "theorem isCompact_closedPoints (X : Type*) [TopologicalSpace X] [CompactSpace X] [T1Space X] :\n    IsCompact (closedPoints X)",
+ "first_discrepancy": "The tag covers every quasi-compact Kolmogorov space, including spaces with nonclosed singletons that `T1Space X` excludes.",
+ "why_still_true": "In a T1 space every singleton is closed, so `closedPoints X` is the whole space, which is compact by assumption."
+}

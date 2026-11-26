@@ -1,0 +1,25 @@
+ok   Z.T = 0 (distinct lines of one ruling are disjoint)
+ok   Z.Z = 0, line self-intersection on quadric
+ok   proper intersection bound d + d' - n = 0 >= dim(empty)
+ok   dim C = d + N - n = 2 (C is a surface in P^3, hence a hypersurface)
+ok   e=1: residual class (0, 1), residual.T = 1 > 0 so some Z_j meets T
+ok   e=2: residual class (1, 2), residual.T = 2 > 0 so some Z_j meets T
+ok   e=3: residual class (2, 3), residual.T = 3 > 0 so some Z_j meets T
+ok   e=4: residual class (3, 4), residual.T = 4 > 0 so some Z_j meets T
+ok   e=5: residual class (4, 5), residual.T = 5 > 0 so some Z_j meets T
+ok   e=6: residual class (5, 6), residual.T = 6 > 0 so some Z_j meets T
+ok   e=7: residual class (6, 7), residual.T = 7 > 0 so some Z_j meets T
+ok   e=8: residual class (7, 8), residual.T = 8 > 0 so some Z_j meets T
+ok   e=9: residual class (8, 9), residual.T = 9 > 0 so some Z_j meets T
+ok   e=10: residual class (9, 10), residual.T = 10 > 0 so some Z_j meets T
+ok   e=11: residual class (10, 11), residual.T = 11 > 0 so some Z_j meets T
+ok   e=12: residual class (11, 12), residual.T = 12 > 0 so some Z_j meets T
+ok   e=13: residual class (12, 13), residual.T = 13 > 0 so some Z_j meets T
+ok   e=14: residual class (13, 14), residual.T = 14 > 0 so some Z_j meets T
+ok   e=15: residual class (14, 15), residual.T = 15 > 0 so some Z_j meets T
+ok   e=16: residual class (15, 16), residual.T = 16 > 0 so some Z_j meets T
+ok   e=17: residual class (16, 17), residual.T = 17 > 0 so some Z_j meets T
+ok   e=18: residual class (17, 18), residual.T = 18 > 0 so some Z_j meets T
+ok   e=19: residual class (18, 19), residual.T = 19 > 0 so some Z_j meets T
+ok   e=20: residual class (19, 20), residual.T = 20 > 0 so some Z_j meets T
+note: if every Z_j were disjoint from T, sum m_j (Z_j.T) = 0, contradicting residual.T = e

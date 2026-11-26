@@ -1,0 +1,8 @@
+ok   Z/4 self-injective: every hom (2) -> Z/4 is restriction of x |-> b x
+ok   |H^i Hom_R(P,R)| for i=0..6 = [2, 1, 1, 1, 1, 1, 1] (Z/2 in degree 0, 0 elsewhere)
+ok   |Tor_i(Z/2,Z/2)| = |H^-i(P (x) F_2)| for i=0..6 = [2, 2, 2, 2, 2, 2, 2] (all F_2)
+ok   source Lg^*RHom(E,R) = F_2 (x)^L F_2 has no cohomology in degree +1 (P in degrees <= 0)
+ok   |H^i target| for i=0..6 = [2, 2, 2, 2, 2, 2, 2]; H^1 = F_2 != 0
+ok   source H^1 = 0 vs target H^1 = F_2: base change map not an iso
+ok   Tor_i nonzero for all i computed: g = Spec Z/2 -> Spec Z/4 has infinite Tor dimension
+ALL OK
