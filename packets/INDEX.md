@@ -17,6 +17,8 @@ Reviewer copies live in `crossmodel-packets/<id>/`. IDs are opaque on purpose.
 | W4 | C011 | Last two eleven-node orderings | Two exact multiplicative interval arguments | [Complete eleven-node result](../adjudications/W4.md) |
 | W5 | C011 | Consequences of a hypothetical rational unit ideal | Taylor reduction and its branch proofs | [Conditional review](../reviews/raw/R008-W5-Opus.json) |
 | W6 | C011 | From a finite-field Taylor unit ideal to an integer degree bound | Rational reconstruction and positive-characteristic case analysis | [F4 results and scope](../adjudications/taylor-f4/README.md) |
+| W7 | C011 | Universal Taylor proof assuming the chart product | Full case split with characteristic-zero checks | [Independent mathematical review](../reviews/raw/R008-W7-Opus.json) |
+| W8 | C011 | Original-ring cofactor circuit and chart gluing | Explicit algebraic transport through both charts and saturation | [Certificate and checks](../adjudications/rational-certificate/README.md) |
 
 ## Planned, not yet written
 

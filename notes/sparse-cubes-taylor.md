@@ -1,8 +1,10 @@
-# Partial obstructions for contact of order ten
+# Taylor obstructions for contact of order ten
+
+The distinct-mean case is now closed in characteristic zero. This note records the original reduction and the complementary cases needed for the full theorem. [Complete certificate and proof](../adjudications/rational-certificate/README.md)
 
 The compact generators subsequently gave the unit ideal over two prime fields. The specialization proof now covers input degrees through 715,827,882. [F4 run and characteristic-zero status](../adjudications/taylor-f4/README.md)
 
-The open case in these calculations is three binomials nonzero at the root, with distinct logarithmic derivatives, without reflection symmetry. None of the arguments below settles that case. They allow real exponents, so the negative results apply in particular to ordinary polynomials. The symbolic identities in the four cases were checked in Python and SymPy. [Taylor verification script](../scripts/check_sparse_cube_taylor.py) The case splits and interpretation of the identities are mathematical arguments in this document.
+The case left open by the calculations in this note was three binomials nonzero at the root, with distinct logarithmic derivatives, without reflection symmetry. None of the arguments below settles that case. They allow real exponents, so the negative results apply in particular to ordinary polynomials. The symbolic identities in the four cases were checked in Python and SymPy. [Taylor verification script](../scripts/check_sparse_cube_taylor.py) The case splits and interpretation of the identities are mathematical arguments in this document.
 
 Absorb each outer sign into its real cube root; rescale the positive root to x=1 and write x=exp(t). This local analytic coordinate preserves multiplicity. Identically zero terms can be discarded. With only two nonzero cubes the polynomial is a sum of at most eight distinct monomials and cannot have multiplicity ten unless zero (invertible Vandermonde on the distinct exponents). A single monomial among the three also leaves at most nine terms after expansion. A sharp cut between the four cases below is the number of individual binomials vanishing at t=0. Exactly two cannot vanish, by the constant term.
 

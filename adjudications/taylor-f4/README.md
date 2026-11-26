@@ -1,5 +1,7 @@
 # CPU F4 comparison and degree bound
 
+The subsequent rational computation supplies a single characteristic-zero cofactor identity for these original nine generators and proves the multiplicity bound in all degrees. This page records the earlier finite-field experiments. [Rational certificate and proof](../rational-certificate/README.md)
+
 msolve 0.11.0 returned the reduced grevlex basis `[1]` for the nine Taylor generators over GF(32003). On a one-thread replay the process completed in 2.09 seconds wall time and peaked at 35,072 KiB of resident memory (34.25 MiB). Its basis matched the original run byte for byte. SymPy's instrumented Buchberger run had reached its 30-minute limit on the same input. The unit ideal excludes solutions of these nine equations over the algebraic closure of the prime field. [Original input and baseline](../compact-taylor-30m/README.md) · [Basis](basis-32003.ms) · [F4 log](f4-32003.log) · [Resource record](f4-32003-summary.json)
 
 The solver reduced 5,808 pairs. Its largest reported matrix was 10,024 by 13,295 with 2.237% nonzero entries. In the replay it spent 1.22 seconds in linear algebra, 60.3% of its internal F4 time. These are statistics for the entire matrix. The log does not isolate its dense subblocks. This size of single-prime calculation offers little end-to-end time to recover with a GPU. [50 ms resource samples](f4-32003-resources.jsonl) · [Replay log](f4-32003.log)
