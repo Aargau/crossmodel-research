@@ -1,4 +1,7 @@
 """Emit Lean recurrence bridges for the two cubic-interpolation charts."""
+import argparse
+from pathlib import Path
+
 from sympy import ZZ
 from sympy.polys.rings import ring
 from generate_lean_sparse_cube_certificates import horner, VARS, emit, OUT, lean_tower
@@ -38,7 +41,7 @@ def representatives(w):
     return rec,ms
 
 
-def generate(w):
+def generate(w, *, out=OUT, share_moments=False):
     rec,ms=representatives(w)
     prefix=f"Chart{w}"
     names="b c d e j"
@@ -47,13 +50,23 @@ def generate(w):
             "set_option maxHeartbeats 0","set_option maxRecDepth 100000","",
             "variable (b c d e j : ℝ)",""]
     forms=header.copy()
+    if share_moments:
+        forms.insert(1, "import SparseCubes.CertificateKernel")
+        forms += ["open SparseCubes.Certificate", "", "namespace Reflection", ""]
+        for i, (constant, linear, _) in enumerate(ms[4:], 4):
+            for coord, value in [('u', constant), ('l', linear)]:
+                forms += [f"def pm{i}{coord} : Tower 5 := " + lean_tower(value, 5), ""]
+        forms += ["end Reflection", ""]
     for tag,values in [('r',rec),('m',ms)]:
         for i,rep in enumerate(values):
             expr=[horner(q,VARS) for q in rep]
             if tag=='m' and i>=4:
                 expr[-1]=f"9*(Certificate.w{w}G{i-4} b c d e j)"
+                if share_moments:
+                    expr[:2] = [f"interp 5 Reflection.pm{i}{coord} (point {names})"
+                                for coord in "ul"]
             forms += [f"def {tag}{i} (b c d e j : ℝ) : Rep :=", "  ⟨"+",".join(expr)+"⟩",""]
-    emit(OUT/f"Chart{w}Reps.lean",forms+[f"end {ns}"])
+    emit(out/f"Chart{w}Reps.lean",forms+[f"end {ns}"])
     imports = ([f"import SparseCubes.Chart1Order{i}" for i in range(4,10)] if w == 1 else ["import SparseCubes.Chart0Reps"])
     proofs=[*imports,"",f"namespace {ns}","",
             "set_option maxHeartbeats 0","set_option maxRecDepth 100000","",
@@ -71,7 +84,7 @@ def generate(w):
             proofs += [f"theorem step{n} : m{n} {names} = linear4 b c "+" ".join(terms)+" := by",
                 "  apply rep_ext <;> simp only ["+",".join(simpdefs)+"] <;> ring",""]
     # Separate checked normalization identities from the short scalar evaluation proof.
-    emit(OUT/f"Chart{w}Steps.lean",proofs+[f"end {ns}"])
+    emit(out/f"Chart{w}Steps.lean",proofs+[f"end {ns}"])
     body=[f"import SparseCubes.Chart{w}Steps",f"import SparseCubes.Certificate{w}","",f"namespace {ns}","","variable (b c d e j z : ℝ)",""]
     for n in range(10):
         body += [f"theorem ev{n} (hz : z^3=b*z+c) : (m{n} {names}).eval b z = rawMoment z (variance b d e z) (skew b d e j {w} z) {n} := by"]
@@ -96,7 +109,7 @@ def generate(w):
                  "    have hk0 := (mul_eq_zero.mp h).resolve_right hk",
                  f"    change 9*Certificate.w{w}G{n-4} b c d e j = 0 at hk0",
                  "    exact (mul_eq_zero.mp hk0).resolve_left (by norm_num)"]
-    emit(OUT/f"Chart{w}Case.lean",body+["",f"end {ns}"])
+    emit(out/f"Chart{w}Case.lean",body+["",f"end {ns}"])
     print(w,[sum(len(x) for x in a) for a in ms])
 
 # Each entry gives left component, right component and coefficient for multiplication
@@ -120,7 +133,7 @@ def poly(a):
         return f"(mul 5 pnine p{a})"
     return "p"+a
 
-def data():
+def data(*, out=OUT, share_moments=False):
     rec,ms=representatives(1)
     one=ms[0][0]
     b,c,*_=one.ring.gens
@@ -141,6 +154,10 @@ def data():
               'def pnine : Tower 5 := [[[[[9]]]]]',
               'theorem eval_nine (b c d e j : ℝ) : interp 5 pnine (point b c d e j)=9 := by simp [pnine,interp,value]','']
     for a,p in atoms.items():
+        if share_moments and a.startswith("m") and a[-1] in "ul" and int(a[1:-1]) >= 4:
+            lines += [f'theorem eval_{a} ({NAMES} : ℝ) : interp 5 p{a} (point {NAMES}) = '
+                      f'({a[:-1]} {NAMES}).{a[-1]} := rfl', '']
+            continue
         scaled=scaled_generator(a)
         raw=p.exquo(9*one) if scaled else p
         lines += [f'def p{a} : Tower 5 := '+lean_tower(raw,5)]
@@ -159,7 +176,7 @@ def data():
             lines += [f'theorem eval_{a} (b c d e j : ℝ) : interp 5 {poly(a)} (point {NAMES}) = ({a[:-1]} {NAMES}).k := by',
                       f'  rw [interp_mul,eval_nine,eval_{a}_unscaled]; rfl']
         lines.append('')
-    emit(OUT/'Chart1Coefficients.lean',lines+['end SparseCubes.Chart.Chart1.Reflection'])
+    emit(out/'Chart1Coefficients.lean',lines+['end SparseCubes.Chart.Chart1.Reflection'])
 
 def order(n):
     lines=['import SparseCubes.Chart1Coefficients','','namespace SparseCubes.Chart.Chart1',
@@ -199,8 +216,17 @@ def order(n):
 
 
 if __name__=="__main__":
-    for w in (0,1):
-        generate(w)
-    data()
-    for n in range(4,10):
-        order(n)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shared-moment-output", type=Path,
+                        help="emit the curved-chart variant that shares twelve moment polynomials")
+    destination = parser.parse_args().shared_moment_output
+    if destination is not None:
+        destination.mkdir(parents=True, exist_ok=True)
+        generate(1, out=destination, share_moments=True)
+        data(out=destination, share_moments=True)
+    else:
+        for w in (0,1):
+            generate(w)
+        data()
+        for n in range(4,10):
+            order(n)
