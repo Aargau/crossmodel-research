@@ -1,0 +1,12 @@
+11 KLa1MNO2b3c 1 24 39 excluded
+11 KaL1O2Mb3cN 5 24 24 excluded
+11 aK1LOM2Nb3c 3 54 54 excluded
+11 a1KOL2b3McN 13 114 168 excluded
+11 a1OKL2bMN3c 5 54 84 excluded
+11 a1OKL2bM3cN 1 24 27 excluded
+11 a1O2KLb3MNc 1 0 0 excluded
+11 a1O2bKL3cMN 1 24 24 excluded
+11 KLa1O2M3bNc 1 0 0 excluded
+11 KaL1O2M3Nbc 1 24 24 excluded
+11 aK1LOM23bNc 1 24 24 excluded
+11 orders checked 11 unresolved 0

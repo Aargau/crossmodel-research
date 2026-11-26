@@ -1,0 +1,9 @@
+All coefficient, cumulant, coprimality and divided-difference identities verified exactly.
+Reflection-symmetric nonzero case resultant gcd also verified exactly.
+Three vanishing sixth discrepancies: [-64/21, -64/21, 1/42]
+One vanishing nonzero-h fourth discrepancy: 359559/5600000
+One vanishing zero-h resultant factors: {2: 10, 3: 4, 5: 8, 7: 1, 29: 1}
+Equal means seventh and eighth residuals: 36*(1764*a**3 - 11*c)/49 -824256*a**4/77
+Excluded prime characteristics in the bridge: [2, 3, 5, 7, 11, 13, 23, 29, 53, 193]
+Prime 32003: each displayed obstruction survives reduction.
+Prime 2147483647: each displayed obstruction survives reduction.

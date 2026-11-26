@@ -1,0 +1,30 @@
+{
+  "fast-singular-2147483647": {
+    "exit": 124,
+    "wall": 220.61322736740112,
+    "seconds_limit": 200,
+    "bytes_limit": 2000000000,
+    "completed_result": false
+  },
+  "std-2147483647": {
+    "exit": 124,
+    "wall": 141.78960490226746,
+    "seconds_limit": 130,
+    "bytes_limit": 1900000000,
+    "completed_result": false
+  },
+  "qq-unsat": {
+    "exit": 124,
+    "wall": 362.6532518863678,
+    "seconds_limit": 330,
+    "bytes_limit": 4000000000,
+    "completed_result": false
+  },
+  "liftstd-modular-32003": {
+    "exit": 124,
+    "wall": 60.90000820159912,
+    "seconds_limit": 55,
+    "bytes_limit": 1400000000,
+    "completed_result": false
+  }
+}

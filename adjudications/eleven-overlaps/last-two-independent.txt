@@ -1,0 +1,11 @@
+boundary product lower bound 279968092772225526319680285071055534765205687154331191862498637620473983897520118172609686658950889472/5460117190286799274557898374245191357552404135730728505062065904301983260191400932138813427578125
+certified cell 0 {'charts': 24, 'ordinary': 97, 'ratio': 46}
+certified cell 1 {'charts': 48, 'ordinary': 138, 'ratio': 54}
+certified cell 2 {'charts': 54, 'ordinary': 147, 'ratio': 55}
+excluded aOK1L2b3McN {'charts': 54, 'ordinary': 147, 'ratio': 55}
+independent interval audit aOK1L2b3McN {'charts using ratios': 8, 'symbolic product identities': 128, 'all interval calls': 203, 'distance terminals': 55, 'terminals touching open lower': 55, 'terminals touching tie': 10}
+certified cell 0 {'charts': 24, 'ordinary': 55, 'ratio': 9}
+certified cell 1 {'charts': 30, 'ordinary': 61, 'ratio': 9}
+certified cell 2 {'charts': 54, 'ordinary': 113, 'ratio': 26}
+excluded aO1Kb2LM3cN {'charts': 54, 'ordinary': 113, 'ratio': 26}
+independent interval audit aO1Kb2LM3cN {'charts using ratios': 7, 'symbolic product identities': 139, 'all interval calls': 111, 'distance terminals': 26, 'terminals touching open lower': 26, 'terminals touching tie': 7}

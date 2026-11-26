@@ -1,0 +1,8 @@
+{
+  "return_code": 124,
+  "wall": 930.2393357753754,
+  "cpu": 927.740913,
+  "peak_kib": 2832296,
+  "seconds_limit": 850,
+  "bytes_limit": 8000000000
+}

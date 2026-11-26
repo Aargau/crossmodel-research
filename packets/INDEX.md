@@ -7,6 +7,19 @@ Reviewer copies live in `crossmodel-packets/<id>/`. IDs are opaque on purpose.
 | K7 | C006 | A | Claude Fable 5.2, 20 Nov 2026 (inference made in a referee report) | `adjudications/K7.md` |
 | Q2 | C006 | B | Astra, 20 Nov 2026 | `adjudications/Q2.md` |
 | M4 | C007 | new control: plausible claim that is false | Constructed by Claude Mythos 5.2 from a pilot discussion | `adjudications/M4.md` |
+| V8 | C011 | degree-24 and separated-hull bounds | Astra lead | [V8](../adjudications/V8.md) |
+| N6 | C011 | Taylor-moment subcases | Astra witness agent | [N6 disposition](../adjudications/J4.md) |
+| J4 | C011 | sharp integer-exponent vanishing case | Astra witness agent and lead | [J4](../adjudications/J4.md) |
+| H3 | C011 | equal exponent gaps | Astra lead and Astra referee | [common-gap result](../notes/sparse-cubes-common-gap.md) |
+| T9 | C011 | degree-340 modular exclusion | Astra eleven-node agent and Astra lead | [sieve and scope](../notes/sparse-cubes-modular.md) |
+| W2 | C011 | Eleven-node shared-minimum and shared-maximum bound | Parallel same-minimum research | [Certificate and scope](../notes/sparse-cubes-same-minimum.md) |
+| W3 | C011 | Four other eleven-node overlap types | Generalization of the W2 argument | [Adjudication and transcripts](../adjudications/W3.md) |
+| W4 | C011 | Last two eleven-node orderings | Two exact multiplicative interval arguments | [Complete eleven-node result](../adjudications/W4.md) |
+| W5 | C011 | Consequences of a hypothetical rational unit ideal | Taylor reduction and its branch proofs | [Conditional review](../reviews/raw/R008-W5-Opus.json) |
+| W6 | C011 | From a finite-field Taylor unit ideal to an integer degree bound | Rational reconstruction and positive-characteristic case analysis | [F4 results and scope](../adjudications/taylor-f4/README.md) |
+| W7 | C011 | Universal Taylor proof assuming the chart product | Full case split with characteristic-zero checks | [Independent mathematical review](../reviews/raw/R008-W7-Opus.json) |
+| W8 | C011 | Original-ring cofactor circuit and chart gluing | Explicit algebraic transport through both charts and saturation | [Certificate and checks](../adjudications/rational-certificate/README.md) |
+| W9 | C011 | Lean statement and certificate checker | Review by inspection of the mathematical signature and verification plan | [External review](../reviews/raw/R008-W9-Opus.json) |
 
 ## Contamination
 

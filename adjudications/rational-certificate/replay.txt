@@ -1,0 +1,42 @@
+Python 3.14.7, SymPy 1.14.0. Coordinator replay, 2026-11-25 Pacific.
+
+Verified the w=1 identity for H by expansion over ZZ.
+Generator terms [16, 49, 112, 254, 490, 856]
+Cofactor terms [3119, 1291, 666, 372, 214, 88]
+Target terms 16
+
+Verified the w=0 identity for H by expansion over ZZ.
+Generator terms [7, 16, 29, 51, 84, 125]
+Cofactor terms [308, 119, 68, 37, 19, 0]
+Target terms 16
+
+Verified the w=0 identity for D2 by expansion over ZZ.
+Generator terms [7, 16, 29, 51, 84, 125]
+Cofactor terms [321, 119, 68, 37, 19, 0]
+Target terms 3
+
+Verified all six general-w residuals coefficient by coefficient [16, 49, 112, 254, 490, 856] and the weight-12 open-set polynomial.
+Verified the w=0 H identity with 551 cofactor terms.
+Verified the w=0 D2 identity with 564 cofactor terms.
+The affine-skew branch is empty over characteristic zero.
+
+All coefficient, cumulant, coprimality and divided-difference identities verified exactly.
+Reflection-symmetric nonzero case resultant gcd also verified exactly.
+
+Nine original generators verified by exact symbolic comparison.
+Circuit SHA256 588ecd94fe067fe48d0f693472bf164657ffa9e482b0f7b8814859724e895865
+Division-free circuit nodes 36948
+Identity holds at 8 points over Q and 96 points over three prime fields.
+Omitting any one cofactor failed at each of the 12 generic control points.
+
+All six integer generators and the integer target match the chart recurrence.
+Verified the full cofactor identity modulo 32003.
+Multiplier terms [73414, 55487, 40690, 26113, 17740, 2005]
+Distinct monomials accumulated before cancellation 122329
+
+The two raw-cube recurrences agree symbolically through order nine.
+Both divided differences hold at all ten orders over the integer polynomial ring.
+The norm correction and the gluing and saturation identities hold symbolically.
+All ten translated moments equal the binomial shifts of the archived F2 through F9.
+Verified the delta row, the eta row at all three nodes, and projected orders two and three.
+Rebuilt original circuit SHA256 588ecd94fe067fe48d0f693472bf164657ffa9e482b0f7b8814859724e895865

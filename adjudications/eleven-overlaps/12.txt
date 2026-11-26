@@ -1,0 +1,13 @@
+12 KL1aMbOc2N3 5 0 0 excluded
+12 K1LaMbOcN23 5 0 0 excluded
+12 1abKOLcM2N3 7 72 72 excluded
+12 KaL1bOc2M3N 5 24 24 excluded
+12 Ka1bLOMc23N 5 84 356 excluded
+12 a1KbOcL2M3N 1 24 36 excluded
+12 KaLbM1O2Nc3 1 24 36 excluded
+12 KaLb1O2cM3N 5 24 24 excluded
+12 Kab1LOM2c3N 5 84 356 excluded
+12 aKbL1MON23c 7 72 72 excluded
+12 aKb1O2L3cMN 5 0 0 excluded
+12 abK1O2L3McN 5 0 0 excluded
+12 orders checked 12 unresolved 0

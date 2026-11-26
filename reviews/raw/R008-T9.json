@@ -1,0 +1,24 @@
+{
+  "session_id": "deda12e8-4c29-48ef-ad74-1d95a081182f",
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 15067,
+      "cacheReadInputTokens": 1526,
+      "cacheCreationInputTokens": 10746,
+      "webSearchRequests": 0,
+      "costUSD": 0.3553832,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13636,
+      "cacheCreationEphemeral5mInputTokens": 10746,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 154641,
+  "total_cost_usd": 0.3553832,
+  "result": "# Review: does the exclusion through degree 340 hold?\n\n**Verdict:** Yes, conditional on the reported zero outputs. I found no mathematical or coding gap that breaks the degree-340 claim. The remaining limits concern evidence and scope, not logic.\n\n## Reduction from real coefficients\n- **Moment equations.** At an order-10 root moved to 1, Σc_e e^j = 0 for j ≤ 9. This forces the kernel to be K·w (11 nodes) or w(B+Ae) (12 nodes). Both forms count raw nodes, so cancellations are included.\n- **12-node rationality.** I re-derived f_i(z−t_i)² = −3w_{i−1}w_{i+1}h² from d₁² = 3d₀d₂ applied to w(t−z). Subtracting the i=1 and i=2 cases gives a rational z. The cube identities are homogeneous, so the real solution's projective class has a primitive integer representative (B,A).\n- **Reduction mod p.** With distinct residues and p > 11, the w_e are p-adic units and L = B+Ax is nonzero mod p. L vanishes at no more than one node. A zero in a block would force a second zero in that block, using that 3 is invertible. So z ∈ {0,…,3} can be skipped, and z ∈ F_p ∪ {∞} covers every case.\n- **Degree bound.** Inputs of degree ≤ 340 put all raw nodes in [0,1020]. Distinct integers there stay distinct mod 1021, and 1021 is prime. Dividing by the gcd is harmless but unnecessary, since the moment conditions are affine-invariant.\n\n## Eleven-slot degeneracies\n- Exactly one collision occurs, between two genuine cubes. Supports that coincide or share two nodes leave at most 10 nodes.\n- The kernel w has no zeros, so the shared coefficient cannot cancel.\n- The recovery from consecutive pure pairs is correct: (2,3) when omit ≤ 1, otherwise (0,1). Its ratios are rational p-units.\n- The 16 (i,j) overlap pairs fall into six orbits under swap plus simultaneous reversal, matching the six listed classes. Independent reversals would reduce this to three, so the six are redundant but sufficient.\n- The C test (h₀h₂ = h₁², h₁h₃ = h₂²) is correct, as is the `table` wraparound. No overflow occurs for P < 32768.\n\n## 12-node key and coverage\n- The base-block factors are (−6, 2, −2, 6) = −6·(−1)^k·C(3,k), so the condition is R_k(H_B)·R_k(H_C) = R_k(L), and the complementary key is exact.\n- R depends only on the block's set, so orientation does not matter. Gaps 1…(p−1)/2 plus reversal invariance cover every progression.\n- The head-linked chains run in decreasing index order, so `j > i` visits every partner once.\n- The cross-multiplied `check` is equivalent because every h value is nonzero. If z hits a node, the check fails, which is correct.\n- No overflow occurs, since p² < 2³¹.\n\n## Gaps and limits\n1. **Unverified outputs.** Zero survivors and the count 126,520,480 are unverified here. The conclusion depends entirely on them and on correct compilation.\n2. **Coverage cross-check is incomplete.** The small Python check only asserts its own hard-coded counts (8, 22, 90). Matching indexed candidate counts at p = 17, 19, 23 are never reported. The key logic is correct analytically, but the claimed empirical coverage check is unproven.\n3. **Thin eleven-node cross-check.** It uses the same normalization and covers only p = 17.\n4. **Scope.** The claim covers positive roots only, though negative roots reduce similarly via x → −y. The 1021 test alone carries the degree-340 claim; 257 and 521 add nothing to it. Larger supports with congruences mod 1021 remain open.\n5. **Document inconsistency.** `sparse-cubes-eleven-mod.md` assumes no cancellation, while the modular argument uses raw nodes. This is harmless, since w has no zeros."
+}

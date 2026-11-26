@@ -1,0 +1,18 @@
+prime 17 candidate triples and projective numerators 8 survivors 0
+prime 19 candidate triples and projective numerators 22 survivors 0
+prime 23 candidate triples and projective numerators 90 survivors 0
+17 (8, 0)
+19 (22, 0)
+23 (90, 0)
+17 0 0 190 4 0
+17 0 1 164 0 0
+17 0 2 164 0 0
+17 0 3 190 4 0
+17 1 1 208 0 0
+17 1 2 208 0 0
+17 0 0 190 4 0
+17 0 1 164 0 0
+17 0 2 164 0 0
+17 0 3 190 4 0
+17 1 1 208 0 0
+17 1 2 208 0 0

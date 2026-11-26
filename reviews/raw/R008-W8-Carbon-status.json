@@ -1,0 +1,18 @@
+[
+  {
+    "request": "W8 proof and builder",
+    "model": "gemini-4-carbon-high",
+    "status": "ERROR",
+    "error": "print timeout after 5m0s with the turn still in progress; the response is partial",
+    "response": "",
+    "output_tokens": 0
+  },
+  {
+    "request": "short chart-gluing identity",
+    "model": "gemini-4-carbon-high",
+    "status": "ERROR",
+    "error": "print timeout after 1m30s with the turn still in progress; the response is partial",
+    "response": "",
+    "output_tokens": 0
+  }
+]

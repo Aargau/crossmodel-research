@@ -1,0 +1,157 @@
+Board comparison benchmark on an AMD Ryzen Threadripper 3960X.
+The Linux run used Ubuntu 24.04.3 under WSL2. Times are synchronous.
+
+Ubuntu fixture and affinity
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+pid 411's current affinity list: 0,1
+cdbaf31a6c95c02a509faa15ddde320645e76f12e6e923d92b6d64bd8b788829  FullDivision.lean
+
+time: 3941ms
+'division1' depends on axioms: [propext]
+time: 3598ms
+'bounds1' does not depend on any axioms
+time: 3040ms
+'division2' depends on axioms: [propext]
+time: 3387ms
+'bounds2' does not depend on any axioms
+time: 2891ms
+'division3' depends on axioms: [propext]
+time: 2877ms
+'bounds3' does not depend on any axioms
+time: 2268ms
+'division4' depends on axioms: [propext]
+time: 2255ms
+'bounds4' does not depend on any axioms
+Command being timed: "taskset -c 0,1 timeout 1200s /var/tmp/cramer-division-KqPLkw/lean-4.36.0-linux/bin/lean -j3 -o FullDivision.olean FullDivision.lean"
+	User time (seconds): 45.07
+	System time (seconds): 2.18
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1310548
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6508
+	Minor (reclaiming a frame) page faults: 150671
+	Voluntary context switches: 8624
+	Involuntary context switches: 685
+	Swaps: 0
+	File system inputs: 750800
+	File system outputs: 100912
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+Windows cross-check
+time: 3629ms
+'division1' depends on axioms: [propext]
+time: 3464ms
+'bounds1' does not depend on any axioms
+time: 3093ms
+'division2' depends on axioms: [propext]
+time: 3143ms
+'bounds2' does not depend on any axioms
+time: 2998ms
+'division3' depends on axioms: [propext]
+time: 2866ms
+'bounds3' does not depend on any axioms
+time: 2443ms
+'division4' depends on axioms: [propext]
+time: 2415ms
+'bounds4' does not depend on any axioms
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "platform": "nt",
+  "affinity": [
+    4,
+    6
+  ],
+  "lean_threads": 3,
+  "coordinates": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "perturbed": false,
+  "operands_sha256": "0eb996ee167c421b9757086aa572493fd0adcbb97379c4c1259b31d5ed004330",
+  "source_bytes": 4184016,
+  "source_sha256": "cdbaf31a6c95c02a509faa15ddde320645e76f12e6e923d92b6d64bd8b788829",
+  "wall_seconds": 49.818,
+  "peak_working_set_bytes": 1031970816,
+  "exit_code": 0,
+  "timed_out": false
+}
+
+Negative control, largest dividend plus one
+time: 2116ms
+'rejects1' depends on axioms: [propext]
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "platform": "nt",
+  "affinity": [
+    16,
+    18
+  ],
+  "lean_threads": 3,
+  "coordinates": [
+    1
+  ],
+  "perturbed": true,
+  "operands_sha256": "0eb996ee167c421b9757086aa572493fd0adcbb97379c4c1259b31d5ed004330",
+  "source_bytes": 1196625,
+  "source_sha256": "06ace0e036b49e8b4903c585f49efc90ed909dcac54467ac01596366a4385175",
+  "wall_seconds": 10.576,
+  "peak_working_set_bytes": 811581440,
+  "theorem_ms": {
+    "rejects1": 2116
+  },
+  "proofs_ok": true,
+  "exit_code": 0,
+  "timed_out": false
+}
+
+Ubuntu fresh module replay
+replaying FullDivision
+Command being timed: "taskset -c 0,1 timeout 1200s /var/tmp/cramer-division-KqPLkw/lean-4.36.0-linux/bin/leanchecker -v FullDivision"
+	User time (seconds): 12.88
+	System time (seconds): 0.71
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 818028
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 93
+	Minor (reclaiming a frame) page faults: 61469
+	Voluntary context switches: 67
+	Involuntary context switches: 43
+	Swaps: 0
+	File system inputs: 12064
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+Independent full polynomial products, separate concurrent processes
+Tensor1
+time: 150750ms
+'tensorProductExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tensor2
+time: 103307ms
+'tensorProductExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tensor3
+time: 82300ms
+'tensorProductExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tensor4
+time: 47041ms
+'tensorProductExact' depends on axioms: [propext, Classical.choice, Quot.sound]

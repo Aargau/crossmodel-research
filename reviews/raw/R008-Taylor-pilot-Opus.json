@@ -1,0 +1,27 @@
+{
+  "session_id": "79977287-b777-4fd9-9555-635e6e63d524",
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 12457,
+      "cacheReadInputTokens": 649,
+      "cacheCreationInputTokens": 3456,
+      "webSearchRequests": 0,
+      "costUSD": 0.2665578,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11697,
+      "cacheCreationEphemeral5mInputTokens": 3456,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "num_turns": 1,
+  "result": "**Verdict: the generator and control are correct. There is no mathematical defect, but there is one certification gap.**\n\n- **V and W.** The order-2 mixture moment is pq + 3(pv₁ + qv₂) = 3V. The order-3 moment is pq(q−p) + 9pq(v₁−v₂) + 3(pv₁s₁ + qv₂s₂) = 3W. Both match the code.\n- **Clearing powers.** Every monomial sⁱvᵏ of M_n (n ≥ 2) has k ≥ 1 and i = n−2k. So V^{n−3}·Wⁱ·V^{k−i} has V-exponent 3k−3 ≥ 0. The 3s^{n−2}v term shows V^{n−3} is the minimal power.\n- **Division by pq.** Each residual vanishes identically at p = 0 and at p = 1, so `exquo(pq)` is exact.\n- **Saturation.** The variable u removes only p ∈ {0,1}, v_i = 0 (v = 0 forces F ≡ 1), and V = 0 (needed for s = W/V). Genuine real witnesses have p ∈ (0,1), distinct real roots and integer exponents, so none lie on that locus.\n  - A unit ideal over ℚ therefore excludes all such witnesses.\n  - A non-unit ideal is not a witness: realness, discriminants and integrality are unchecked.\n- **Control.** It independently verifies V, W and orders 4–9 at an asymmetric point.\n\n**Gap:** a unit ideal over GF(32003) is not a proof over ℚ. A bad prime can collapse the ideal, as in 32003x − 1. The denominator and content asserts do not address this. A rational certificate or a bad-prime bound is needed. SymPy's Buchberger will likely time out; an F4 solver (msolve, Singular) is more realistic.\n\n**Sparse variant: equivalent.** Mass and mean differences vanish identically. The shifted residuals are therefore a unitriangular combination of the originals and generate the same ideal. Order 2 gives v₃ = V, and s₃v₃ = W with v₃ invertible recovers s₃ = W/V. The result is the same saturated variety in 8 variables.",
+  "prompt_sha256": "47d17a40d9770f802fe964aeda6ba0d8f4dcba510b2e3eb8997c0658ab0f0bac",
+  "prompt_request": "Give a brief check of a proposed finite-field computation for three nonvanishing binomial cubes. For a centered binomial F with F(0)=1,F'(0)=0 and F''=sF'+vF, let M_j(s,v) be the jth derivative of F^3 at zero. Two components with cube means 1-p and -p and weights p and 1-p are to match a target of cube mean zero through order 9. Review the generator, control and Groebner call below. Derive V and W, check powers used to clear denominators, and what removing factors/saturating means for witnesses with real integer exponents. Identify any actual defect. Separately, is keeping the target variables v3,s3 and shifting all cube means by +p to 1,0,p an equivalent sparse presentation if orders 2 through 9 and u*p*(1-p)*v1*v2*v3=1 are retained? Do not perform a full basis computation. No tools. Return a verdict in 200 words; a timeout of the actual solver would give no mathematical conclusion.",
+  "input_scope": "Prompt contained the centered cube recurrence and the three new pilot functions, through the entry point.",
+  "session_settings": "High effort, safe mode, no tools, no session persistence."
+}
