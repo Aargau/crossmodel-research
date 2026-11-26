@@ -53,4 +53,38 @@ The rest of the existing theorem sources with that change total 294,729 bytes, e
 | Seeds | 429,376 | 94,912 |
 | Three cofactors | 502,986 | 21,302 |
 
-The next benchmark is a pinned Lean kernel replay of an actual Cramer division and of the normal-form arithmetic on the curved chart. The existing proof and the two packet declarations elaborate separately. The board's base checker gives this row 20 minutes on two cores by default. [Checker time budget](https://github.com/open-goat/pequalnp-proofs/blob/782aae22da0a706b952b9667985ac1f59e85da70/.github/workflows/authoritative.yml#L336-L341)
+## Full trivariate division
+
+**Building and replaying the four-coordinate benchmark took 61.83 seconds on Ubuntu, or 5.15% of the 20-minute allowance.** After the 48.25-second build, a second process ran `leanchecker -v FullDivision` on the compiled module. It sent the module's declarations back through the kernel over their base imports and exited successfully in 13.58 seconds. The board also replays project declarations. The measured stages leave 18 minutes 58 seconds by subtraction for the rest of the workflow on this machine. [Board kernel replay](https://github.com/open-goat/pequalnp-proofs/blob/dfd0f6c305842ad8bde298be229fa1d1a2598e29/lean/CheckLemma.lean#L379-L392)
+
+The complete Ubuntu 24.04 benchmark process took **48.25 seconds**, 4.02% of the board's 1,200-second allowance. The four synchronous quotient recovery and comparison theorems accounted for 12.140 seconds and the four coefficient-bound checks for 12.117 seconds. Peak resident memory was 1.25 GiB. Windows checked the identical source in 49.818 seconds. Both runs used a fresh Lean 4.36.0 process, two logical CPUs, and three Lean threads on a Threadripper 3960X. The Linux run used WSL2. These runs measure the division stage locally. The board’s clock covers the complete checker. [Timing transcripts](full-division-timing.txt) · [Board time limit](https://github.com/open-goat/pequalnp-proofs/blob/dfd0f6c305842ad8bde298be229fa1d1a2598e29/.github/workflows/authoritative.yml#L413-L421) · [Board CPU settings](https://github.com/open-goat/pequalnp-proofs/blob/dfd0f6c305842ad8bde298be229fa1d1a2598e29/.github/workflows/authoritative.yml#L473-L489)
+
+Lean 4.36.0 recovered all four quotient polynomials from the common determinant and the four modified determinants over $\mathbb Z[b,e,j]$. The ordered basis is $1,d,c,cd$. All four remainders were zero, and every returned coefficient matched the independent reference quotient. The inputs have unit denominator scales and retain all three indeterminates. [Lean implementation](CramerBlockDivision.lean) · [Operand exporter](../../../scripts/export_sparse_cube_cramer_operands.py) · [Benchmark runner](../../../scripts/benchmark_sparse_cube_block_division.py)
+
+| Basis coordinate | Dividend terms | Quotient terms | Quotient degrees in $b,e,j$ |
+| --- | ---: | ---: | --- |
+| $1$ | 3,744 | 236 | 5, 9, 11 |
+| $d$ | 3,322 | 172 | 4, 8, 11 |
+| $c$ | 3,087 | 142 | 4, 8, 10 |
+| $cd$ | 2,563 | 81 | 3, 7, 8 |
+
+Division proceeds in descending powers of $b$. Within a layer, signed integer coefficients are packed with 1,280 bits per digit and 32 powers of $j$ per power of $e$. Lean checks the leading division at each step and the entire residual at termination. It derives the quotient degree bounds from the two operands, unpacks the signed coefficients, and compares the returned nested polynomial lists. The reference quotient occurs only on the comparison side and in a separate bound check. Lean verifies that the $j$ extent fits the stride and that the magnitude of every possible residual coefficient is smaller than the digit base. The implementation also proves bounded-zero injectivity and proves that successful outer division reconstructs the packed numerator. Incrementing the constant coefficient of the largest dividend made the kernel confirm that recovery returns `none`.
+
+The fixture generator uses Singular to compute the five determinants from the three supplied cofactor blocks. It independently multiplies each exported divisor and quotient over the integers and checks the result against its separately computed modified determinant. The benchmark starts from those determinants. An integrated one-file proof still needs to derive them in Lean, carry out the normal-form reductions and connect the arithmetic to the public theorem. The expanded benchmark source includes independently derived reference data and is 4,184,016 bytes.
+
+For an independent cross-check, four further Lean proofs multiplied out the trivariate polynomials using ordinary coefficient convolution and compared the entire results. The synchronous theorem times were 150.750, 103.307, 82.300 and 47.041 seconds respectively. These checks ran in separate processes on distinct CPU sets and are additional to the 61.83-second division measurement. A one-unit change to the fourth dividend's coefficient of $e^4j$ made its comparison fail. [Independent product benchmark](../../../scripts/benchmark_sparse_cube_symbolic_products.py)
+
+From the repository root, with Python, SymPy, psutil, Singular and the pinned Lean toolchain installed, use two logical CPU IDs available on the local machine.
+
+```sh
+python -B scripts/export_sparse_cube_cramer_operands.py adjudications/rational-certificate/packing/W1Suffix.lean operands.json
+python -B scripts/benchmark_sparse_cube_block_division.py operands.json division-run --cpus 0 1
+python -B scripts/benchmark_sparse_cube_block_division.py operands.json division-control --cpus 0 1 --coordinates 1 --perturb
+```
+
+On Linux, with the pinned Lean binaries on PATH, replay the generated module in a second process.
+
+```sh
+cd division-run
+LEAN_PATH=. LEAN_NUM_THREADS=3 taskset -c 0,1 leanchecker -v FullDivision
+```
