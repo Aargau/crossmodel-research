@@ -14,7 +14,12 @@ static_assert(P>7 && P<32768);
 constexpr int mod(int x) { return (x%P+P)%P; }
 constexpr int mul(int a,int b) { return a*b%P; }
 int main() {
-    for (int d=2; d*d<=P; ++d) assert(P%d!=0);
+    for (int divisor = 2; divisor * divisor <= P; ++divisor) {
+        if (P % divisor == 0) {
+            std::cerr << "The modulus must be prime.\n";
+            return 2;
+        }
+    }
     std::array<int,P> inv{},sq{};
     for (int k=1; k<P; ++k) {
         inv[k]=k==1?1:mod(-mul(P/k,inv[P%k]));

@@ -1,6 +1,8 @@
 # An exact test on prescribed supports
 
-Normalize the root to one by replacing X with rX. The proof of the ten moment conditions and the interpolation weights w_e=1/∏_{f≠e}(e−f) is in [V8](https://github.com/Aargau/crossmodel-packets/blob/6be0a12b01c399bd1971ebd13376ecd142bf060c/V8/argument.md). All exponents are integers. With at most ten distinct raw exponents there is no witness.
+The prescribed supports are three pairs of input exponents 0 ≤ a < b, all integers. Each expanded block has t_k = 3a+k(b−a), so its endpoints are 3a and 3b. When starting instead from four equally spaced integer nodes, recovering a polynomial binomial cube requires both endpoints to be nonnegative multiples of three in the original exponent coordinates.
+
+Normalize the positive root to one by replacing X with rX. Applying the Euler operator X d/dX through order nine shows that order at least ten is equivalent to ∑_e c_e e^j = 0 for j = 0,…,9. Write E for the raw nodes, m = |E| and P(T) = ∏_{e∈E}(T−e). At m ≤ 10 the Vandermonde matrix has full column rank, hence only the zero polynomial can satisfy the moments. For m = 11 or 12 take any polynomial Q of degree at most m−11. The partial fractions of Q(T)/P(T) have residues c_e = Q(e)/P′(e). Since Q/P is O(T⁻¹¹) at infinity, the coefficients of T⁻¹ through T⁻¹⁰ in ∑_e c_e/(T−e) vanish. These are the ten moments. The map from Q is injective by evaluation at m distinct nodes, and its dimension m−10 equals the Vandermonde nullity. This gives the full kernel with weights w_e = 1/P′(e). [Frozen interpolation argument](https://github.com/Aargau/crossmodel-packets/blob/6be0a12b01c399bd1971ebd13376ecd142bf060c/V8/argument.md)
 
 With twelve distinct exponents, coefficients c_e=w_e(B+Ae) up to scale are the full moment kernel. At A=0, c is rational up to scale. For A nonzero put z=−B/A. Within a block t_i=t_0+ih define f_i=w_i²−3w_{i−1}w_{i+1} for i=1,2. The cube identities imply
 ```
