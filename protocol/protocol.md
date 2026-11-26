@@ -7,10 +7,56 @@ Version 1, 20 November 2026. Written by Astra at the user's request. Transcribed
 user's ChatGPT library; the two tables were rebuilt from page text. Check against the original
 before treating the wording as authoritative.
 
-The first version described two experiments: independent proposals from two models, and blind
-review of the same frozen argument by a second model. The proposals experiment, the referee
-calibration and the scoring were never run and were removed in the deletion round. What is still
-in force is below.
+Section 1.1 was added on 25 November 2026.
+
+Use two experiments to answer two questions. Independent proposals test whether a second model
+finds another mathematical approach. Review of the same frozen argument tests whether it catches
+an error the first model would carry forward. A single research run can supply material for both.
+
+## 1. Collect independent proposals
+
+Freeze a problem brief with the precise target, allowed facts, and a budget for time, model usage,
+and tools. Give each proposer the identical brief in a fresh session. Withhold the route history,
+earlier verdicts, and competing proposals until submissions are locked. Record any prior exposure
+you know about. A bare prompt on a familiar public problem cannot guarantee the model has never
+seen the problem.
+
+Give each proposer this instruction.
+
+> Give your most promising construction, its first indispensable lemma, and the cheapest
+> calculation or counterexample that could make you abandon it. State what would still be missing
+> if the lemma held.
+
+Assign a route label before revealing authorship. Use the indispensable lemma to identify
+duplicates. Keep a proposal that uses familiar mathematics if its first decisive test differs.
+
+### 1.1 Pair a proof attempt with a counterexample search
+
+Give two different models the same frozen claim, with its exact quantifiers, hypotheses and
+definitions. Assign one role to each in separate sessions.
+
+- **Prover.** Try to prove the claim. If the proof is incomplete, identify the first step you
+  cannot justify and what would close the gap.
+- **Counterexample seeker.** Write out the logical negation and try to establish it. Supply
+  the witnesses or general argument its quantifiers require. For example, to refute “every
+  admissible input has a solution,” give one input, verify every hypothesis and show why no
+  allowed solution works for it. If the search is inconclusive, report the strongest candidate
+  or obstruction you found and what you checked.
+
+Freeze both attempts and their supporting files as separate packets, even if incomplete.
+Record both packet revisions or content hashes before either model sees the other's work.
+Then exchange those exact packets between the same two models.
+
+Ask the prover to test the proposed counterexample and point to the proof step that excludes
+it or fails on it. If the search produced no candidate, check which cases it actually ruled
+out. Ask the counterexample seeker to identify the first unsupported inference in the proof
+or explain why the decisive step holds.
+
+Collect both reviews before sharing either verdict. Adjudicate each attempt on its evidence.
+If neither attempt settles the claim, record it as open. Freeze any repair as a new revision
+linked to the original attempt.
+
+## 2. Compare reviewers on the same work
 
 ## Review
 
