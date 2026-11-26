@@ -68,3 +68,87 @@ def symmetric_constraint(n):
 s4,s6,s8=[symmetric_constraint(n) for n in [4,6,8]]
 same(S.gcd(S.resultant(s4,s6,v),S.resultant(s4,s8,v)),36)
 print("Reflection-symmetric nonzero case resultant gcd also verified exactly.")
+
+
+def unequal_mean_equations():
+    """The six cleared Taylor residuals and the open-set equation, over Q."""
+    from math import comb
+    from sympy.polys.rings import ring
+
+    symbols = S.symbols("p v1 v2 s1 s2 u")
+    ring_q, p, v1, v2, s1, s2, u = ring(symbols, S.QQ)
+    q = 1 - p
+    # Orders 2 and 3 determine the target's v and v*s respectively.
+    V = p*v1 + q*v2 + p*q/3
+    W = p*v1*s1 + q*v2*s2 + 3*p*q*(v1-v2) + p*q*(q-p)/3
+    moments = [S.Poly(moment, s, v).terms() for moment in cube]
+
+    def shifted(n, mean, skew, variance):
+        return sum(comb(n, j) * mean**(n-j) * int(coef) * skew**i * variance**k
+                   for j in range(n+1) for (i, k), coef in moments[j])
+
+    residuals = []
+    for n in range(4, 10):
+        mixture = p*shifted(n, q, s1, v1) + q*shifted(n, -p, s2, v2)
+        # V^(n-3) times the target moment evaluated at (s,v) = (W/V,V).
+        target = sum(int(coef) * W**i * V**(n-3+k-i)
+                     for (i, k), coef in moments[n])
+        cleared = (V**(n-3)*mixture - target).exquo(p*q)
+        residuals.append(cleared)
+    residuals.append(u*p*q*v1*v2*V - ring_q.one)
+    return symbols, [S.Poly.from_dict(dict(f), symbols, domain=S.QQ) for f in residuals]
+
+
+def check_unequal_mean_equations(symbols, equations):
+    """Compare the generators to direct four-node expansions at an asymmetric point."""
+    from math import comb
+
+    p, q = S.Rational(2, 5), S.Rational(3, 5)
+    V, target_s = S.Rational(49, 50), S.Rational(-941, 245)
+    parameters = dict(zip(symbols, (p, S.Rational(-3, 4), 2, 2, -1, S.Rational(-1250, 441))))
+    gap = S.sqrt(target_s**2 + 4*V)
+    target_roots = ((target_s-gap)/2, (target_s+gap)/2)
+
+    def direct(n, mean, a, b):
+        # Centered two-node coefficients have mass one and first moment zero.
+        left, right = b/(b-a), -a/(b-a)
+        return S.expand(sum(comb(3, k)*left**(3-k)*right**k
+                            * (mean + (3-k)*a + k*b)**n for k in range(4)))
+
+    for n in range(10):
+        discrepancy = (p*direct(n, q, S.Rational(1, 2), S.Rational(3, 2))
+                       + q*direct(n, -p, S.Integer(-2), S.Integer(1))
+                       - direct(n, 0, *target_roots))
+        if n < 4:
+            assert discrepancy == 0
+        else:
+            assert equations[n-4].eval(parameters) == V**(n-3)*discrepancy/(p*q)
+    assert equations[-1].eval(parameters) == 0
+
+
+def probe_groebner():
+    prime = 32003
+    symbols, equations = unequal_mean_equations()
+    check_unequal_mean_equations(symbols, equations)
+    print("Exact expansion control passed for orders 0 through 9.", flush=True)
+    generators = []
+    for label, equation in zip((*range(4, 10), "saturation"), equations):
+        denominator, integer_poly = equation.clear_denoms(convert=True)
+        content, primitive = integer_poly.primitive()
+        assert denominator % prime and content % prime
+        reduced = primitive.set_modulus(prime)
+        generators.append(reduced)
+        print(f"{label}: degree {reduced.total_degree()}, {len(reduced.terms())} terms", flush=True)
+    print(f"Starting SymPy {S.__version__} Buchberger, grevlex, GF({prime}).", flush=True)
+    basis = S.groebner(generators, *symbols, order="grevlex", modulus=prime, method="buchberger")
+    print("Basis size:", len(basis), "unit ideal:", basis.polys == [S.Poly(1, *symbols, modulus=prime)])
+    print("Leading monomials:", [poly.LM(order=basis.order).exponents for poly in basis.polys])
+
+
+if __name__ == "__main__":
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--groebner", action="store_true", help="run the unequal-means finite-field pilot")
+    if parser.parse_args().groebner:
+        probe_groebner()
