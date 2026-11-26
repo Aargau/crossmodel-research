@@ -1,0 +1,10 @@
+{
+  "timeout": true,
+  "exit_code": -15,
+  "seconds_limit": 1800,
+  "bytes_limit": 32000000000,
+  "wall_s": 1800.022,
+  "monotonic_s": 1670.872,
+  "cpu_s": 1789.133,
+  "peak_rss_kib": 86464
+}
