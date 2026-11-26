@@ -1,5 +1,7 @@
 # Other shared-knot positions among eleven exponent nodes
 
+The two orders left by the five-equation Bernstein test below were subsequently excluded by multiplying ratios of pure-knot identities. [Completion of the eleven-node case](../adjudications/W4.md)
+
 Write the two meeting progressions as A_k = (k−i)a and B_k = (k−j)b after translating their shared exponent to zero. All arms are ascending, with a,b positive. The disjoint progression C_k = s+kr has r positive. The earlier index cases (0,0) and (0,3) have separate proofs. Exchanging the two arms interchanges i and j; reflecting the exponent axis sends (i,j) to (3−i,3−j). These operations preserve the ten moment conditions and the class of cube coefficients. The remaining representatives are (0,1), (0,2), (1,1) and (1,2). [Same endpoints](sparse-cubes-same-minimum.md) · [Opposite endpoints](sparse-cubes-opposite-endpoints.md)
 
 ## Necessary identities

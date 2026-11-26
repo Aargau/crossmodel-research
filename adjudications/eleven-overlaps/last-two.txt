@@ -1,0 +1,8 @@
+certified cell 0 {'charts': 24, 'ordinary': 97, 'ratio': 46}
+certified cell 1 {'charts': 48, 'ordinary': 138, 'ratio': 54}
+certified cell 2 {'charts': 54, 'ordinary': 147, 'ratio': 55}
+excluded aOK1L2b3McN {'charts': 54, 'ordinary': 147, 'ratio': 55}
+certified cell 0 {'charts': 24, 'ordinary': 55, 'ratio': 9}
+certified cell 1 {'charts': 30, 'ordinary': 61, 'ratio': 9}
+certified cell 2 {'charts': 54, 'ordinary': 113, 'ratio': 26}
+excluded aO1Kb2LM3cN {'charts': 54, 'ordinary': 113, 'ratio': 26}
