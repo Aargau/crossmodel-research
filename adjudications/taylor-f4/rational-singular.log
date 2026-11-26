@@ -1,0 +1,4 @@
+// ** Could not find dynamic library: p_Procs_FieldIndep.so (path )
+// ** Singular will work properly, but much slower.
+// ** See the INSTALL section in the Singular manual for details.
+3M[1,1](8)4M[2,2](9)4M[3,2](10)5M[5,4](13)5M[6,b5](24)6M[21,eeb13](45)6M[14,bb10](68)6M[6,5](82)7M[75,eeeeb32](119)7M[29,bbbbbbbbe16](167)7M[29,bbbbbbeeb21](252)7M[5,b4](268)8M[100,eeeee57](444)8M[100,bbbbbb38](550)4M[12,eee6](588)5M[27,eebebbbeeb10](620)6M[59,bebebb17](674)7M[100,bbbbbbb35](783)7M[15,3](785)8M[100,bbbb41](914)8M[100,bb14](907)8M[60,b11](830)7M[7,bb7](874)8M[51,bbbbbb29](989)8M[48,bbbbbb31](1123)8M[22,20](1231)9M[100,eeeee59](1408)5M[6,bbb6](1445)5M[5,b2](1454)6M[42,bbbb17](1536)7M[100,bbbb27](1605)7M[10,2](1606)8M[100,bbbebe42](1767)8M[98,ebbbbbbbbb11](1734)9M[100,eebe46](1885)9M[100,eeeebebbbbb40](1905)9M[100,eeebbbb75](2215)6M[13,bbbbbebb9](2263)6M[24,bbbb12](2326)7M[100,bbbbebbbbeb39](2500)7M[38,bb16](2576)8M[100,bbbbbbbbebbbbbbbbbeebb

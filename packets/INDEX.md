@@ -14,6 +14,9 @@ Reviewer copies live in `crossmodel-packets/<id>/`. IDs are opaque on purpose.
 | T9 | C011 | degree-340 modular exclusion | Astra eleven-node agent and Astra lead | [sieve and scope](../notes/sparse-cubes-modular.md) |
 | W2 | C011 | Eleven-node shared-minimum and shared-maximum bound | Parallel same-minimum research | [Certificate and scope](../notes/sparse-cubes-same-minimum.md) |
 | W3 | C011 | Four other eleven-node overlap types | Generalization of the W2 argument | [Adjudication and transcripts](../adjudications/W3.md) |
+| W4 | C011 | Last two eleven-node orderings | Two exact multiplicative interval arguments | [Complete eleven-node result](../adjudications/W4.md) |
+| W5 | C011 | Consequences of a hypothetical rational unit ideal | Taylor reduction and its branch proofs | [Conditional review](../reviews/raw/R008-W5-Opus.json) |
+| W6 | C011 | From a finite-field Taylor unit ideal to an integer degree bound | Rational reconstruction and positive-characteristic case analysis | [F4 results and scope](../adjudications/taylor-f4/README.md) |
 
 ## Planned, not yet written
 

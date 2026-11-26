@@ -8,8 +8,8 @@ import sys
 import sympy as S
 
 
-def compact_system():
-    """Return generators in Taylor order 2 through 9, followed by saturation."""
+def integer_system():
+    """Return the original integer generators in Taylor order, then saturation."""
     # The existing script validates its centered cube moments as it builds them.
     with redirect_stdout(sys.stderr):
         taylor = run_path(str(Path(__file__).with_name("check_sparse_cube_taylor.py")))
@@ -37,6 +37,12 @@ def compact_system():
         else:
             equations.append(residual)
     equations.append(u*p*q*v1*v2*v3 - 1)
-    generators = [S.Poly(expr, *symbols, modulus=32003) for expr in equations]
+    return symbols, [S.Poly(expr, *symbols, domain=S.ZZ) for expr in equations]
+
+
+def compact_system():
+    """Reduce the integer equations into the field of the comparison run."""
+    symbols, equations = integer_system()
+    generators = [equation.set_modulus(32003) for equation in equations]
     assert [len(g.terms()) for g in generators] == [6, 8, 14, 18, 26, 32, 42, 50, 3]
     return symbols, generators
