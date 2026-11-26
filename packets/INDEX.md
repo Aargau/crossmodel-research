@@ -12,6 +12,8 @@ Reviewer copies live in `crossmodel-packets/<id>/`. IDs are opaque on purpose.
 | J4 | C011 | sharp integer-exponent vanishing case | Astra witness agent and lead | [J4](../adjudications/J4.md) |
 | H3 | C011 | equal exponent gaps | Astra lead and Astra referee | [common-gap result](../notes/sparse-cubes-common-gap.md) |
 | T9 | C011 | degree-340 modular exclusion | Astra eleven-node agent and Astra lead | [sieve and scope](../notes/sparse-cubes-modular.md) |
+| W2 | C011 | Eleven-node shared-minimum and shared-maximum bound | Parallel same-minimum research | [Certificate and scope](../notes/sparse-cubes-same-minimum.md) |
+| W3 | C011 | Four other eleven-node overlap types | Generalization of the W2 argument | [Adjudication and transcripts](../adjudications/W3.md) |
 
 ## Planned, not yet written
 

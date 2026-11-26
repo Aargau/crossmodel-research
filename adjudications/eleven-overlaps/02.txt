@@ -1,0 +1,14 @@
+02 abOKLc1MN23 5 0 0 excluded
+02 KaLbMO1cN23 3 24 65 excluded
+02 KaLbO1Mc23N 5 78 78 excluded
+02 KabOL1c2M3N 1 0 0 excluded
+02 aKbLOM1Nc23 3 54 151 excluded
+02 abOK1cL23MN 5 0 0 excluded
+02 abO1KcL2M3N 5 0 0 excluded
+02 KaLbMO12Nc3 5 24 24 excluded
+02 KaLbO12cM3N 5 0 0 excluded
+02 aKbLOM12cN3 7 84 84 excluded
+02 abOK12Lc3MN 5 0 0 excluded
+02 abO1K2LcM3N 13 0 0 excluded
+02 abO1K2L3McN 13 0 0 excluded
+02 orders checked 13 unresolved 0
