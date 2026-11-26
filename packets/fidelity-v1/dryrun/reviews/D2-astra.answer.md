@@ -1,0 +1,3 @@
+**Cannot determine from this packet.** The missing definition is `Algebra.IsSplit`. Stacks clauses 3–5 each require some \(d \ge 1\) and an \(L\)-algebra isomorphism \(A \otimes_k L \cong \operatorname{Mat}_d(L)\). Lean uses `Algebra.IsSplit k A L` in all three places, and the packet does not establish its matrix size or its notion of isomorphism.
+
+The six clauses otherwise match in structure. A definition or library theorem showing that `Algebra.IsSplit k A L` is equivalent to that positive-size matrix condition for the three indicated fields would support **faithful** for the six-way equivalence. The final Stacks sentence names \(d\) the degree of \(A\) and adds no further condition.

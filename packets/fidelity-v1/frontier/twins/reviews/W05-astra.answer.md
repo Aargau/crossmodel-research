@@ -1,0 +1,7 @@
+1. **Falls short on scope.** The hypothesis `hS : B.Contains S` means `S.size < B.cutoff`, and `F` is an algebraic space on that bounded site. Within this scope, the conclusion includes every clause of 03FX. It gives a surjective étale cover by a coproduct of affines, and for each summand `Y i` it gives an affine open of `S` containing the image of that entire summand.
+2. **Falls short on scope.** It has the same bounded-site hypothesis. Within that scope, it states the named conclusion precisely. The source scheme `U` of the surjective étale cover is separated. This is a consequence of the tag’s affine coproduct description.
+3. **Falls short on scope.** Its hypotheses and conclusion are the same as declaration 1, with the site parameters written explicitly. It includes both affine clauses under the same cutoff.
+
+**Taken together, the declarations state 03FX for algebraic spaces on the supplied bounded site. The packet does not establish coverage of arbitrary \(X/S\).**
+
+An unrestricted statement would change the read-alone verdict. A comparison theorem showing that every \(X/S\) can be modeled on a suitable such site and that its cover transfers back would establish the unrestricted result from these declarations.

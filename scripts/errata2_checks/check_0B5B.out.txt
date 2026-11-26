@@ -1,0 +1,21 @@
+ok   Spec k: deg(L) = chi(L) - chi(O) = 0
+ok   Spec k: (L . X) as coefficient of n = 0
+ok   Spec k: the integer is not positive (value 0), against the printed sentence
+ok   Spec k: deg_L(X) per 0BEW = (L^0.X) = chi(O_X) = 1 > 0, differs from deg(L)
+ok   Spec k[e]/e^2: deg(L) = chi(L) - chi(O) = 0
+ok   Spec k[e]/e^2: (L . X) as coefficient of n = 0
+ok   Spec k[e]/e^2: the integer is not positive (value 0), against the printed sentence
+ok   Spec k[e]/e^2: deg_L(X) per 0BEW = (L^0.X) = chi(O_X) = 2 > 0, differs from deg(L)
+ok   Spec k x k: deg(L) = chi(L) - chi(O) = 0
+ok   Spec k x k: (L . X) as coefficient of n = 0
+ok   Spec k x k: the integer is not positive (value 0), against the printed sentence
+ok   Spec k x k: deg_L(X) per 0BEW = (L^0.X) = chi(O_X) = 2 > 0, differs from deg(L)
+ok   Spec k[x,y]/(x,y)^2: deg(L) = chi(L) - chi(O) = 0
+ok   Spec k[x,y]/(x,y)^2: (L . X) as coefficient of n = 0
+ok   Spec k[x,y]/(x,y)^2: the integer is not positive (value 0), against the printed sentence
+ok   Spec k[x,y]/(x,y)^2: deg_L(X) per 0BEW = (L^0.X) = chi(O_X) = 3 > 0, differs from deg(L)
+ok   Spec l, [l:k]=3: deg(L) = chi(L) - chi(O) = 0
+ok   Spec l, [l:k]=3: (L . X) as coefficient of n = 0
+ok   Spec l, [l:k]=3: the integer is not positive (value 0), against the printed sentence
+ok   Spec l, [l:k]=3: deg_L(X) per 0BEW = (L^0.X) = chi(O_X) = 3 > 0, differs from deg(L)
+ok   P^1, O(1): deg = 1 > 0 (dimension-one case positive)

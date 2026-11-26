@@ -1,0 +1,3 @@
+**Defective.** Declaration 1 adds `[CharZero K]` to the degree-divisibility claim. For prime \(p\), \(\varphi(p)=p-1\), so its conclusion gives the required bound in characteristic zero. The tag also requires that bound when \(K\) has positive characteristic different from \(p\). Declaration 2 supplies Galoisness but gives no degree bound in those cases.
+
+A degree-divisibility statement covering the remaining positive-characteristic cases would make the pair acceptable.

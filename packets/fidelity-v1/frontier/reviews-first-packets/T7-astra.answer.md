@@ -1,0 +1,1 @@
+**acceptable.** Declaration 1 states the whole tag. For a Noetherian local domain `R` with `2 ≤ ringKrullDim R`, it concludes `U.Infinite` for every nonempty open subset `U` of `PrimeSpectrum R`. A strict bound `2 < ringKrullDim R` would omit the dimension-two case and change the verdict to defective.

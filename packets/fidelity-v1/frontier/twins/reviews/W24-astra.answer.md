@@ -1,0 +1,5 @@
+1. **Declaration 1 — states it.** `Nat.card (Subalgebra k A) = 2` says that \(A\) has exactly two \(k\)-subalgebras. An infinite type has `Nat.card` zero, so no separate finiteness hypothesis is needed. The conclusion gives a \(k\)-algebra isomorphism to either \(k \times k\) or the dual numbers \(k[\epsilon]/(\epsilon^2)\).
+
+2. **Declaration 2 — states it.** If the subalgebra lattice has exactly two elements, its bottom and top are distinct and exhaust the lattice. Conversely, `h_ne` makes bottom and top distinct, and `h` says every subalgebra is one of them. Together these hypotheses express exactly the tag’s counting condition. The conclusion gives the same two isomorphism alternatives.
+
+**Together, yes.** Each declaration independently states the whole tag under the Stacks Project’s commutative-ring convention. If the tag also required coverage of noncommutative rings, `[CommRing A]` would make both declarations fall short.

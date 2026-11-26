@@ -1,0 +1,3 @@
+**Acceptable.** Declaration 1 states tag 05DG. Its local ring, finite presentation, and flatness hypotheses match assumptions (1)–(5). In `hspec`, the quotient is \(N/\mathfrak m_RN\), and the colon of zero by the span of \(m\) is the annihilator of \(m\). Thus `hspec` says exactly that each associated prime of this quotient lying over \(\mathfrak m_R\) is the contraction of a prime of \(S'\).
+
+The map in the conclusion sends \(n\) to \(n\otimes 1\), viewed as an \(R\)-linear map. `UniversallyInjectivePoly` asserts that it stays injective after tensoring with any \(R\)-module \(Q\), which is the tag’s conclusion. Restricting \(Q\) to flat modules, for example, would weaken that conclusion and change the verdict to **defective**.

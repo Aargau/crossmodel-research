@@ -1,0 +1,7 @@
+ok  y2*(2*y1) - y1*(2*y2) == 0 in Z[y1,y2]
+ok  elements of J=(2y1,2y2) have even coefficients (200 random samples; true by linearity)
+ok  y2 has coefficient 1 (odd), so y2 not in J and (y2,-y1) != 0 in C^2
+ok  dim_F2 C_+/mC_+ = 2 (so H_1(K(x)C -> C^2) = C_+^2 needs 4 generators): got 2
+ok  ker(2: C -> C) = C_+ (degree-0 part is Z, torsion-free)
+ok  relation y2*g1 = y1*g2 in J/J^2 holds, so H_1(NL) has <= 3 generators < 4
+ALL OK

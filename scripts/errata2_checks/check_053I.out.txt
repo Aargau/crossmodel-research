@@ -1,0 +1,9 @@
+ok  field case: I subset m = 0 has no nonzero element a
+ok  (a) v - u*(v/u) == 0
+ok  A: w(u)=1>0, w(v)=2>0 (A dominates R), w(v/u)=1>=0 (v/u in A, in m_A)
+ok  (c) R/uR = k[v]_(v) is a domain and v != 0 there (subs u=0 leaves v)
+ok  v/u not in R: v*g in (u) with deg g<=0 forces g(0,0)=0
+ok  v/u not in R: v*g in (u) with deg g<=1 forces g(0,0)=0
+ok  v/u not in R: v*g in (u) with deg g<=2 forces g(0,0)=0
+ok  v/u not in R: v*g in (u) with deg g<=3 forces g(0,0)=0
+ALL OK

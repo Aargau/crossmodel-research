@@ -1,0 +1,7 @@
+ok   X'_2 -> Y'_1 is an isomorphism, so its fibre Y'_2 is 0
+ok   X'_2 -> Y'_1 -> X'_1 equals d = first projection
+ok   hypothesis (1) holds: target Y'_2[2] = 0
+ok   number of compatible g_1 over GF(5) is 5 (expected 5: g_1 = [[1,0],[c,1]])
+ok   both g_1 = id and g_1 = id + ((x,y) -> (0,x)) are compatible
+ok   more than one morphism of Postnikov systems under (1): printed 'at most one' fails
+ok   Astra example: every scalar g_1 in GF(5) is compatible (5 choices)

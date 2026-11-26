@@ -21,16 +21,13 @@ Reviewer copies live in `crossmodel-packets/<id>/`. IDs are opaque on purpose.
 | W8 | C011 | Original-ring cofactor circuit and chart gluing | Explicit algebraic transport through both charts and saturation | [Certificate and checks](../adjudications/rational-certificate/README.md) |
 | W9 | C011 | Lean statement and certificate checker | Review by inspection of the mathematical signature and verification plan | [External review](../reviews/raw/R008-W9-Opus.json) |
 
-## Planned, not yet written
-
-| Control type | Source in the pilot | Claim |
-| --- | --- | --- |
-| Valid implication that is vacuous | The C1 + C2 reduction | C002 |
-| Valid argument that looks suspicious | The slicing argument | C003 |
-
-Both need a self-contained statement of the clean ring, the specialization S, C1 and C2.
-
 ## Contamination
 
 Every packet so far comes from the pilot. Claude and Astra sessions that took part have seen all of
 them. A blind replay needs fresh sessions with chat search and memory turned off.
+
+## Fidelity set v1
+
+Twenty-four statement packets drawn from the Lean Stacks library on 24 November 2026. Index,
+manifest, plant bases and build notes are in `packets/fidelity-v1/`. Pre-registration:
+`protocol/retired/fidelity-v1-prereg.md`. Not yet reviewed. Six plants: three by Claude, three by Astra.

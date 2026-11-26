@@ -1,0 +1,9 @@
+1. **Declaration 1 — cannot determine from this packet.** Its `hP` includes both `PropertyIsLocal P` and the completed-tensor-product base-change rule. It also requires invariance under source isomorphisms (`hsrc`) and target isomorphisms (`htgt`). The packet does not establish whether Stacks locality implies both. Using condition (1) as `hf` is sufficient under the cited equivalence, and the conclusion gives all three conditions for `pullback.snd f g`.
+
+2. **Declaration 2 — cannot determine from this packet.** It has the same input condition on `f` and the same conclusion. Alongside `hP`, it requires `PropertyIsLocalUpToIso P`, whose fields concern localization, faithfully flat descent, and finite products. The Stacks excerpt refers to three locality axioms without stating them, so the packet does not show whether they supply `hloc`.
+
+3. **Declaration 3 — cannot determine from this packet.** It matches the logical form named in its attribute. The disjunction accepts any one of the three conditions on `f`, and the conclusion asserts both their equivalence and the truth of each one for the second projection. The same question about `hloc` as in declaration 2 remains.
+
+A positive verdict would follow from a comparison deriving the relevant Lean hypotheses from the Stacks assumptions and identifying the chart predicates. In particular, `HasPropertyOnAffineChartMap` tests every ring presentation of a chart map, so the identification uses existence of such presentations. A Stacks-admissible property violating a required Lean hypothesis would establish that the corresponding declaration falls short.
+
+**Taken together — cannot determine from this packet whether the declarations cover every property allowed by tag 0GBD.**

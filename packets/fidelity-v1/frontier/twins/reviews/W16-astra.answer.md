@@ -1,0 +1,7 @@
+1. **Declaration 1 — states it.** `hcoh` gives coherence of every \(H^j(E)\), and `hGE` and `hLE` give the two bounds on \(E\). These are exactly the data of \(E\in D^b_{\mathrm{Coh}}(\mathcal O_X)\). `hsupp` imposes properness over \(S\) on each cohomology support, with closedness supplied by coherence. The conclusion gives both boundedness of \(Rf_*E\) and coherence of every \(H^j(Rf_*E)\).
+2. **Declaration 2 — states it.** It has the same hypotheses and conclusion as declaration 1. The integers `a` and `b` may be any witnesses to the boundedness assumed in the tag.
+3. **Declaration 3 — states it.** The same comparison applies. The unused section variable `F` and its instances add no hypothesis to the statement. Local Noetherianity of \(S\) already follows from the stated Noetherianity.
+
+An elaborated theorem type requiring the caller to supply `QuasiCompact f` would change that declaration’s verdict to **falls short**. The section variables shown near the `derivedPushforwardModules` abbreviation do not establish such a requirement. A resolved definition giving the functor a meaning different from \(Rf_*\) would also change the verdict.
+
+**Taken together, yes. Each displayed declaration states the whole tag on its own.**

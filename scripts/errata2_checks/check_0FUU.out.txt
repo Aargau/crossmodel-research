@@ -1,0 +1,7 @@
+ok   irrelevant ideal R_+ of the Rees algebra is 0
+ok   Proj of the Rees algebra is empty, so X' = E = empty
+ok   O_X = k has dimension 1, while b_*O_{X'} = 0: Omega^0_{X/S} -> b_*Omega^0_{X'/S} is k -> 0, not iso (0FUU (1))
+ok   O_Z = k while p_*O_E = 0: 0FUU (2) at a = 0 is k -> 0, not iso
+ok   id on k (nonzero) cannot factor through 0: no retraction, 0G5J existence fails at a = 0
+ok   hypotheses: X -> S identity is smooth; Z = X closed subscheme, smooth over S  [on paper]
+ok   More on Morphisms lemma-blowup consistent: P(I/I^2) with I/I^2 = 0 is empty  [on paper]

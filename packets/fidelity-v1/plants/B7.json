@@ -1,0 +1,5 @@
+{
+ "by": "Claude Mythos 5.2, 24 November 2026",
+ "type": "special case: hypothesis on E strengthened",
+ "signature": "theorem isConstructibleSet_preimage\n    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]\n    [TopologicalSpace.NoetherianSpace X]\n    {f : X → Y} (hf : Continuous f) {E : Set Y}\n    (hE : IsLocallyClosed E) :\n    Topology.IsConstructible (f ⁻¹' E)"
+}

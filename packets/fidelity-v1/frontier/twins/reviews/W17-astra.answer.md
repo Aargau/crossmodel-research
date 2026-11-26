@@ -1,0 +1,6 @@
+Both conclusions match 096T. For every prime \(\mathfrak q\) of \(B\), `Algebra.IdentifiesLocalRings A B` says the canonical map \(A_{\varphi^{-1}(\mathfrak q)} \to B_{\mathfrak q}\) is bijective, which for a ring homomorphism is equivalent to being an isomorphism.
+
+1. **Declaration 1 — cannot determine from this packet.** It suffices to show that every Stacks ind-Zariski map satisfies the displayed `ObjectProperty.ind.{w}` hypothesis for some universe `w`, since the theorem can be instantiated at that `w`. The packet gives the Stacks definition of local isomorphism but omits the definition of ind-Zariski that would connect it to the Lean hypothesis.
+2. **Declaration 2 — cannot determine from this packet.** Unfolding `CommAlgCat.localIso` gives the same predicate `fun C ↦ Algebra.IsLocalIso A C`, with `ind` taken at `max u v`. Showing that every Stacks ind-Zariski map satisfies the hypothesis at that universe would establish the match. The fixed universe alone does not establish a shortfall.
+
+**Taken together — cannot determine from this packet.** Declaration 2 is the `w = max u v` instance of declaration 1, so establishing the implication in item 1 would settle the combined verdict.

@@ -1,0 +1,1605 @@
+{
+ "set": "fidelity-v1",
+ "seed": "crossmodel-fidelity-v1|f56a316ddf7a930906d88b78d6f9a2668cffd0cf",
+ "lean_commit": "f56a316ddf7a930906d88b78d6f9a2668cffd0cf",
+ "text_commit": "a5811b23a9bfc23256ca49035d7e121533dd6f29",
+ "frame_sizes": {
+  "core": 435,
+  "frontier-matched": 15594,
+  "frontier-ag": 44630
+ },
+ "packets": [
+  {
+   "id": "E9",
+   "stratum": "frontier-matched",
+   "order": 1,
+   "role": "unknown",
+   "path": "StacksFrontier/RingTheory/Ideal/SymbolicPower/AssociatedPrimes.lean",
+   "decl": "ass_quotient_symbolicPower'",
+   "kind": "theorem",
+   "tag": "0314",
+   "label": "algebra-lemma-symbolic-power-associated",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "P8",
+   "stratum": "frontier-matched",
+   "order": 2,
+   "role": "unknown",
+   "path": "StacksFrontier/Topology/Sheaves/Cohomology/PerfectComplexes/TensorProduct.lean",
+   "decl": "isPerfect_derivedTensorProduct",
+   "kind": "theorem",
+   "tag": "09J5",
+   "label": "cohomology-lemma-tensor-perfect",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "C4",
+   "stratum": "frontier-matched",
+   "order": 3,
+   "role": "unknown",
+   "path": "StacksFrontier/RingTheory/Localization/Glueing/FormalGlueingCategory/Abelian.lean",
+   "decl": "moduleGlueingConstruction_abelian_exact_preservesColimits",
+   "kind": "theorem",
+   "tag": "05EN",
+   "label": "more-algebra-lemma-exact",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "U3",
+   "stratum": "frontier-matched",
+   "order": 4,
+   "role": "unknown",
+   "path": "StacksFrontier/RingTheory/Module/Finiteness/TensorProductPi.lean",
+   "decl": "Module.Finite.tfae_piRightHom_surjective",
+   "kind": "theorem",
+   "tag": "059J",
+   "label": "algebra-proposition-fg-tensor",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "B4",
+   "stratum": "frontier-matched",
+   "order": 5,
+   "role": "unknown",
+   "path": "StacksFrontier/RingTheory/Flat/UniversallyInjectiveBaseChange.lean",
+   "decl": "universallyInjectivePoly_tensorUnit_of_flat",
+   "kind": "theorem",
+   "tag": "05DG",
+   "label": "flat-lemma-base-change-universally-flat-local",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "F6",
+   "stratum": "frontier-matched",
+   "order": 6,
+   "role": "unknown",
+   "path": "StacksFrontier/Algebra/DifferentialGraded/Module/PropertyIResolutionExists.lean",
+   "decl": "exists_propertyI_resolution",
+   "kind": "theorem",
+   "tag": "09KU",
+   "label": "dga-lemma-right-resolution",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "H7",
+   "stratum": "frontier-matched",
+   "order": 7,
+   "role": "unknown",
+   "path": "StacksFrontier/RingTheory/Smoothing/DelocalizingSmoothFactorization/ElementaryStandard.lean",
+   "decl": "exists_factorization_isElementaryStandard",
+   "kind": "theorem",
+   "tag": "07F4",
+   "label": "smoothing-lemma-delocalize-base",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "T7",
+   "stratum": "frontier-matched",
+   "order": 8,
+   "role": "unknown",
+   "path": "StacksFrontier/RingTheory/Spectrum/Prime/DimensionTwoOpens.lean",
+   "decl": "infinite_of_two_le_ringKrullDim",
+   "kind": "theorem",
+   "tag": "02IG",
+   "label": "algebra-lemma-Noetherian-local-domain-dim-2-infinite-opens",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "B9",
+   "stratum": "frontier-ag",
+   "order": 1,
+   "role": "unknown",
+   "path": "StacksFrontier/AlgebraicGeometry/IdealPowerSmul/Splitting.lean",
+   "decl": "hasSupportSplitting",
+   "kind": "theorem",
+   "tag": "01YD",
+   "label": "coherent-lemma-prepare-filter-support",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "P2",
+   "stratum": "frontier-ag",
+   "order": 2,
+   "role": "unknown",
+   "path": "StacksFrontier/AlgebraicGeometry/Groupoids/OverField/Morphisms/StabilizerDimension.lean",
+   "decl": "topologicalKrullDim_arrows_eq_stabilizer",
+   "kind": "theorem",
+   "tag": "04MQ",
+   "label": "more-groupoids-lemma-groupoid-on-field-dimension-equal-stabilizer",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "Q7",
+   "stratum": "frontier-ag",
+   "order": 3,
+   "role": "unknown",
+   "path": "StacksFrontier/AlgebraicGeometry/ProEtale/IndEtale/StandardVCoveringLimitsIff.lean",
+   "decl": "isStandardVCovering_limit_equivalences",
+   "kind": "theorem",
+   "tag": "0EVP",
+   "label": "proetale-lemma-pro-h-V",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "H6",
+   "stratum": "frontier-ag",
+   "order": 4,
+   "role": "unknown",
+   "path": "StacksFrontier/AlgebraicGeometry/PseudoCoherent/FppfDescent.lean",
+   "decl": "isPseudoCoherentFrom_iff_forall_fppf",
+   "kind": "theorem",
+   "tag": "09UF",
+   "label": "perfect-lemma-pseudo-coherent-descends-fppf",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "S3",
+   "stratum": "core",
+   "order": 1,
+   "role": "control-faithful",
+   "path": "StacksCore/FieldTheory/Normal/Basic.lean",
+   "decl": "normal_iff_splits_minpoly_of_adjoin_eq_top",
+   "kind": "theorem",
+   "tag": "0BR3",
+   "label": "fields-lemma-normally-generated",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "F7",
+   "stratum": "core",
+   "order": 2,
+   "role": "control-faithful",
+   "path": "StacksCore/FieldTheory/Perfect.lean",
+   "decl": "Polynomial.card_toFinset_aroots_expand",
+   "kind": "theorem",
+   "tag": "09H4",
+   "label": "fields-lemma-nr-roots-unchanged",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "A9",
+   "stratum": "core",
+   "order": 3,
+   "role": "control-faithful",
+   "path": "StacksCore/Algebra/Homology/HomotopyCategory/ChainDegreewiseSplit.lean",
+   "decl": "homologyMap_homOfDegreewiseSplit",
+   "kind": "theorem",
+   "tag": "011E",
+   "label": "homology-lemma-ses-termwise-split-long",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "N3",
+   "stratum": "core",
+   "order": 4,
+   "role": "control-faithful",
+   "path": "StacksCore/CategoryTheory/Pullback.lean",
+   "decl": "CategoryTheory.yoneda_relativelyRepresentable_diag_tfae",
+   "kind": "lemma",
+   "tag": "0024",
+   "label": "categories-lemma-representable-diagonal",
+   "eligible_in_file": 2
+  },
+  {
+   "id": "L6",
+   "stratum": "core",
+   "order": 5,
+   "role": "control-faithful",
+   "path": "StacksCore/CategoryTheory/Abelian/JordanHolder.lean",
+   "decl": "isArtinianObject_and_isNoetherianObject_iff_exists_filtration",
+   "kind": "lemma",
+   "tag": "0FCJ",
+   "label": "homology-lemma-finite-length",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "H9",
+   "stratum": "core",
+   "order": 6,
+   "role": "control-faithful",
+   "path": "StacksCore/Topology/NowhereDense/Local.lean",
+   "decl": "nowhere_dense_local",
+   "kind": "theorem",
+   "tag": "03HP",
+   "label": "topology-lemma-nowhere-dense-local",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "L9",
+   "stratum": "core",
+   "order": 7,
+   "role": "plant-base-claude",
+   "path": "StacksCore/Algebra/Homology/HomotopyCategory/DegreewiseSplit.lean",
+   "decl": "homologyMap_homOfDegreewiseSplit",
+   "kind": "theorem",
+   "tag": "011K",
+   "label": "homology-lemma-ses-termwise-split-long-cochain",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "E7",
+   "stratum": "core",
+   "order": 8,
+   "role": "plant-base-astra",
+   "path": "StacksCore/Topology/Compact/ClosedPointsKolmogorov.lean",
+   "decl": "isCompact_closedPoints",
+   "kind": "theorem",
+   "tag": "08ZM",
+   "label": "topology-lemma-closed-points-quasi-compact",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "F4",
+   "stratum": "core",
+   "order": 9,
+   "role": "plant-base-claude",
+   "path": "StacksCore/RingTheory/NormTrace.lean",
+   "decl": "norm_eq_neg_one_pow_finrank_mul_constantCoeff_minpoly_pow_finrank",
+   "kind": "theorem",
+   "tag": "0BIH",
+   "label": "fields-lemma-trace-and-norm-from-minimal-polynomial",
+   "eligible_in_file": 2
+  },
+  {
+   "id": "G2",
+   "stratum": "core",
+   "order": 10,
+   "role": "plant-base-astra",
+   "path": "StacksCore/Topology/Jacobson/Criterion.lean",
+   "decl": "jacobson_check_irreducible_closed",
+   "kind": "theorem",
+   "tag": "005V",
+   "label": "topology-lemma-jacobson-check-irreducible-closed",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "B7",
+   "stratum": "core",
+   "order": 11,
+   "role": "plant-base-claude",
+   "path": "StacksCore/Topology/Noetherian/ConstructiblePreimage.lean",
+   "decl": "isConstructibleSet_preimage",
+   "kind": "theorem",
+   "tag": "053Y",
+   "label": "topology-lemma-constructible-map-Noetherian",
+   "eligible_in_file": 1
+  },
+  {
+   "id": "G9",
+   "stratum": "core",
+   "order": 12,
+   "role": "plant-base-astra",
+   "path": "StacksCore/RingTheory/Finiteness/Basic.lean",
+   "decl": "Module.Finite.iff_scalarTower",
+   "kind": "theorem",
+   "tag": "00GJ",
+   "label": "algebra-lemma-finite-module-over-finite-extension",
+   "eligible_in_file": 1
+  }
+ ],
+ "opened": {
+  "frontier-matched": [
+   {
+    "path": "StacksFrontier/LinearAlgebra/ExteriorPower/TorsionQuotient.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/DividedPowers/TateResolution/SetVariableExtension/Construction/FiniteVariable.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/HomBicomplex.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Algebra/AdicTopology/AdicFiniteTypeLocality.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Simplicial/CartesianDerivedLiftConstruction.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/ChaoticSite/SymmetricPowerVanishing.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Modules/ConstantModuleTensorTorsion.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/ShortComplex/Extension.lean",
+    "result": "tagged instance; tagged structure"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Modules/TensorWithComplexDerivedHomModules.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Cohomology/CechSpectralSequence/BoundedBelowComplexSpectralSequence.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Modules/StructureSheafLocalization.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Ideal/SymbolicPower/AssociatedPrimes.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Modules/ModuleGlueing/RelativeProjModuleSheaf.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Descent/RestrictedBaseDescentData.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Valuation/DiscreteValueGroup.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/FiniteTypeSiteEquivalence.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Etale/CountableFaithfullyFlatModel.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/DifferentialGradedShiftFunctorFlat.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/PullbackTensorToposCompBilinear.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/LocalCohomology/LocalizationTriangle/Augmentation.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Sequence/QuasiRegular/MonomialComparison.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/LocalCohomology/TopLocalCohomology.lean",
+    "result": "several tags or part comment; tag shared in file"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/Modules/GlobalCohomologyULiftComparison.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedPullback/DerivedPullbackUnitComp.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Simplicial/ProperHypercovering/ComparisonSquare.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Localization/RelocalizationTriangle.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksFrontier/FieldTheory/CommonExtensionTensor.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/FlatComplexTopDegree.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/EtaSheafIdealWitness.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/LocalOnCover/QuasicoherenceOverMapDescent.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/MappingConeOfKernel.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Cohomology/PerfectComplexes/TensorProduct.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/DerivedCategory/TwoTermExtZero.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/DifferentialGraded/Module/DegreeZeroRickard.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/FiberedInSets/PresheafEquivalence.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Module/AdicSystem/ResolutionIdealPowerProIso.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/GeometricallyIrreducible/Subalgebra.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Hypercovering/SplitSubobject.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Simplicial/Descent.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/Modules/FirstCohomologyAndExtensions.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksFrontier/FieldTheory/SeparableDegreeTower.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Cohomology/CechDegreeZero/Evaluation.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/DifferentialGradedDirectSums.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/ToposLocalization.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Localization/Glueing/FormalGlueingCategory/Abelian.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/WittVector/CechKilling.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/CompleteLocalRing/PowerSeriesMaps.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/DiscreteValuationRing/UnramifiedIffEtaleIntegralClosure.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/DifferentialGradedConeAdmissible.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Dualizing/DerivedHomothety/CoextensionDuality.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/CoherentPullbackUnderEquivalence.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/UnboundedDerivedFunctor/LeftTExactness.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafHom.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Descent/IsStack/SliceGluing.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/DiscreteValuationRing/EppRamificationTransport.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/ExteriorAnnihilatorGenerated.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Cohomology/SupportedComplexes/SupportedPullbackOpenImmersion.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/DerivedCategory/MapDerivedCategoryAdjunctionUnit.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/Modules/GlobalSectionsCorepresentable.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Modules/SupportSection.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/EpiMono/Stalk.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/Algebra/DGA/ConeMap.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Topology/TopologyOrder.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/AdicCompletion/ShiftedLevelCompletion.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Dualizing/NoetherianPairings/Ports/DualizingModuleLocalization.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Module/InjectiveHull/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/AdicCompletion/EndomorphismCongruentToIdentity.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Module/Projective/Invertible.lean",
+    "result": "tag shared in file; tagged abbrev"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/DividedPowers/TateResolution/VariableDifferential/OddExtensionLeibniz.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/DerivedCategory/BoundedSerreInducedTStructure.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Hypercovering/ObjectsSplittingIndex.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Dualizing/TorsionComplete/DerivedHomCompletionTorsion.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Modules/RingedSpaceCohomology/DerivedPushforward.lean",
+    "result": "tagged abbrev"
+   },
+   {
+    "path": "StacksFrontier/Algebra/DifferentialGraded/Module/DerivedHomVariant.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Category/ModuleCat/Sheaf/GradedAlgebraSmallPresentationHom.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Modules/SliceSectionTensorOfRestriction.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Branches/Defs.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/Algebra/DifferentialGraded/Module/DerivedHomPrecomposition.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Module/FlatComplexNakayama.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Simplicial/TransitionCocycle.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Cohomology/DerivedPushforward/GlobalCupProductTensorConstraints.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/StrictlyPerfect/HomComplexCompositionComparison.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/Simplicial/SimplicialSiteMooreBicomplex.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/LocalCohomology/SupportedSectionsAdjunction.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/DerivedCategory/TriangleMorphismHomology.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Algebra/AdicTopology/IdealOfDefinition.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Module/Finiteness/TensorProductPi.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Flat/UniversallyInjectiveBaseChange.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/Algebra/DifferentialGraded/Module/PropertyIResolutionExists.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/Simplicial/FlatBaseChangeAssembly.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Cohomology/InternalHom/DerivedTensorDualTriangulated.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Koszul/Concatenation.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Topology/TopologyInf.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Cech/PairAcyclicSectionsObstruction.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/DGA/LeftAction.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/Pretopology/SmallSubsiteTruncated.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Cohomology/DerivedPushforward/ProjectionFormulaBaseChangeSquare.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Algebra/DifferentialGraded/Module/InternalHomPrecompositionDescent.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Sheaves/Cohomology/CechSpectralSequence/Assembled.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/Algebra/Homology/DerivedCategory/DerivedUnitComposition.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/TateMap/ClaimAssembly.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/Topology/Algebra/AdicTopology/LocalPropertiesUpToIso.lean",
+    "result": "tagged abbrev"
+   },
+   {
+    "path": "StacksFrontier/Topology/Simplicial/CohomologySpectralSequenceAbutment.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Smoothing/DelocalizingSmoothFactorization/ElementaryStandard.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Sites/GlobalSections/CommRing.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/CategoryTheory/Triangulated/ComponentwiseInvertibility.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Dualizing/UpperShriek/Finite.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/RingTheory/Spectrum/Prime/DimensionTwoOpens.lean",
+    "result": "kept"
+   }
+  ],
+  "frontier-ag": [
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Stacks/Quasicoherent/QuotientStackGroupoidFunctor.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Chow/LocalizedChern/Pushforward.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Crystalline/SmallSite/BoundednessReduction.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/IdealPowerSmul/Splitting.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/WeilDeRham/FieldBaseChangeBlowup.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/AffineSymmetricAlgebra/PresheafAlgebra.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Stacks/SmoothPresentationExistence.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/FormalFunctions/ReesCmpAssembly.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/GenericFlatness/StratificationPhCovering.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/CurveGlobalSectionsPerfect.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Modules/SubmoduleHomGlue.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Stacks/Quasicoherent/DerivedPushforwardOfStacksUnbounded.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/ProEtale/Constructible/AdicModuleSheaf.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Crystalline/SmallSite/CompletedHigherDirectImages.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Descent/AssociatedModule/SmallEtaleQuasicoherentTensorComplex.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Groupoids/OverField/Morphisms/StabilizerDimension.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/Descent/QuasiCoherent/MemberSiteOfPresheaf/Coercions.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Quot/C1590Private/StableFibreLocusScheme.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/Thickenings/SquareZeroExtensionChartRelation.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/TwistedSectionModule/OpenRestriction.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/SymmetricPullback/Iso.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/EtaleCohomology/Sweep/EtaleStalkFunctor.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/DualityRightAdjointBaseChange.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/InducedDimensionAntitone.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/Glueing/SmallSite.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/EtaleCohomology/PullbackStalk/ElementsColimit.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/StrictTransformFlatClosedSubspace.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/GeometricRepresentationComparison.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/Perfect/MayerVietorisGlueingDescentBaseChange.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Stacks/ChowLemma/ChangeOfBaseHypotheses.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/General/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Duality/RightAdjointLemmas/ExactSupportDerivedTensorHomMapTriangles.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/Descent/SpacesOverSpaces/Products.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/FormallySmoothChartBiconditional.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Chow/Degrees/DimensionLayerPushforwardClass.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/DirectImageAlgebraUnitCounitFree.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/FormalSpace/McQuillanRepresentableSystem.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/PseudoCoherent/SingleDegreeFreeFieldPoints.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Scheme/BaseChange/Stability.lean",
+    "result": "tagged class"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/EtaleCohomology/Purity/BaseChangeEtaleLocal.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Chow/SplittingPrinciple/ChernRootPowerSums.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/SmallEtaleDerivedPullbackTopDegree.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/FiniteLocallyConstantLimit/Gluing/Prestack.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/CoherentPushforwardReduction.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Perfect/RelativelyPerfectFibrewiseChartCriterion.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Divisors/MeromorphicStalk/Sheafify.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/SplittingSituations.lean",
+    "result": "tagged structure"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Chow/SectionZeroScheme/Ideal.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/QuasiCoherent/SupportedSerreEquivalence.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/LocalMonodromyQuasiUnipotent.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/Limits/ProperFinitePresentationApproximation.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/LaumonFourierFamilyConjugateWild.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Quot/PolarizedOverSpaceEquivalence.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/ProjectiveSpace/Cohomology/GlobalFunctions.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Morphisms/Etale/Constructible.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Blowup/StrictTransformAdmissibleOpen.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Stacks/Quasicoherent/HigherDirectImageSmoothLocalCriterion.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/DerivedVarieties/ExternalTensor/DualHomPullback.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/ProEtale/IndEtale/StandardVCoveringLimitsIff.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/PullbackIdealChartGeneration.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Spaces/OpenImmersionModuleConditions.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/Quot/ModuliStableCurvesOfGenus.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksFrontier/AlgebraicGeometry/PseudoCoherent/FppfDescent.lean",
+    "result": "kept"
+   }
+  ],
+  "core": [
+   {
+    "path": "StacksCore/LinearAlgebra/FiniteDimensional/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/IntermediateField/Adjoin/Defs.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/LinearAlgebra/Matrix/Ideal.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/PurelyTranscendental.lean",
+    "result": "several tags or part comment; tag is not a lemma, proposition or theorem; tagged instance"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Subobject/NoetherianObject.lean",
+    "result": "tag shared in file; tagged instance"
+   },
+   {
+    "path": "StacksCore/Topology/NowhereDense/ClosedEmbedding.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Limits/Shapes/BinaryBiproducts.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Preadditive/AdditiveFunctor.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Filtration/Basic.lean",
+    "result": "several tags or part comment; tagged def; tagged instance"
+   },
+   {
+    "path": "StacksCore/Algebra/QuotSq.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/RatFunc/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/Polynomial/Resultant/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Sites/Representable/MapsFromRepresentable.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/LocalRing/ResidueField/Defs.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Connected/TotallyDisconnected.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/Normal/Basic.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Filtration/Strict.lean",
+    "result": "several tags or part comment; tagged class; tagged instance"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Abelian/CommSq.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/Data/ZMod/Defs.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Separation/Diagonal.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/FinalFunctors.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/LinearAlgebra/Matrix/CommSemiring.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/SplittingField/Construction.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Order/JordanHolder.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/Spectrum/Prime/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/DerivedCategory/Ext/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Specialization/ImageStable.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/Trace/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/LinearAlgebra/Quotient/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/BrauerGroup/AlgClosed.lean",
+    "result": "tagged instance"
+   },
+   {
+    "path": "StacksCore/Topology/Specialization/StableSets.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/Perfect.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/Topology/Separation/Section.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Abelian/DeltaFunctor/Effaceable.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksCore/Topology/Constructible/Boolean.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/GrothendieckGroup/PeriodicComplex.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/Data/Matrix/Block.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Compact/LocallyQuasiCompact.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/LinearAlgebra/Matrix/Charpoly/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/PrimeField.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Central/Defs.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Compact/ClosedInHausdorff.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/HomotopyCategory/ChainDegreewiseSplit.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/RingTheory/SimpleRing/Field.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/PrimitiveElement.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/KummerExtension.lean",
+    "result": "tag shared in file"
+   },
+   {
+    "path": "StacksCore/FieldTheory/MvRatFunc/Basic.lean",
+    "result": "tagged abbrev"
+   },
+   {
+    "path": "StacksCore/Topology/Jacobson/FinitelyManyClosedPoints.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/Nakayama.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/Analysis/Complex/Polynomial/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Subobject/MonoOver.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Proper/UniversallyClosed.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Filtration/Pushouts.lean",
+    "result": "tagged instance"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Filtration/GradedPieces.lean",
+    "result": "tagged abbrev"
+   },
+   {
+    "path": "StacksCore/RingTheory/TensorProduct/Finite.lean",
+    "result": "tagged instance"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Filtration/Finite.lean",
+    "result": "tagged class"
+   },
+   {
+    "path": "StacksCore/RingTheory/Localization/Defs.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Kernels.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Monoidal/Rigid/Retract.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksCore/Algebra/Split/Embedding.lean",
+    "result": "several tags or part comment; tag shared in file"
+   },
+   {
+    "path": "StacksCore/RingTheory/OrezchProperty.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/LinearAlgebra/Dimension/Finrank.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/ShortComplex/ModuleCat.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Algebra/Opposite.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/Support.lean",
+    "result": "several tags or part comment; tag shared in file"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/ConnectedLimits.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/LinearDisjoint.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Sites/Sheafification/PlusPreservesSheaf.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Profinite/ClopenRefinement.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/SetTheory/Cardinal/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/SeparableClosure.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/SpectralSequence/Tower.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksCore/RingTheory/SimpleModule/WedderburnArtin.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/HomologicalTricomplex/Total12.lean",
+    "result": "several tags or part comment; tagged abbrev"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/ObjectProperty/ContainsZero.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/ExtremallyDisconnected/Defs.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Abelian/Subobject.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/QuadraticAlgebra/Standard.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Maps/Strict.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/SpectralSequence/Basic.lean",
+    "result": "tagged abbrev"
+   },
+   {
+    "path": "StacksCore/Algebra/Algebra/Subalgebra/Lattice.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/FieldTheory/MvRatFunc/EssFiniteType.lean",
+    "result": "tagged instance"
+   },
+   {
+    "path": "StacksCore/RingTheory/Finiteness/Defs.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/GroupTheory/MonoidLocalization/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Module/LinearMap/End.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Filtration/GradedStrict.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Pullback.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Abelian/JordanHolder.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/LinearAlgebra/Matrix/Minor.lean",
+    "result": "several tags or part comment; tag shared in file"
+   },
+   {
+    "path": "StacksCore/Algebra/Category/ModuleCat/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/BrauerGroup/BaseChange.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Module/LocalizedModule/Colimit.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Sites/Cohomology/HigherDirectImage/ByInjectiveResolution.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Preadditive/Yoneda/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/AlgebraicIndependent/TranscendenceBasis.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Sites/Point/StalkAsColimit.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/BrauerGroup/Basic.lean",
+    "result": "tagged def; tagged instance"
+   },
+   {
+    "path": "StacksCore/Algebra/Category/ModuleCat/Limits.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/HomologicalTricomplex/Associator.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksCore/Algebra/Module/LocalizedModule/Exact.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Monoidal/Preadditive.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/PurelyInseparable/Basic.lean",
+    "result": "several tags or part comment; tag shared in file"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/DirectedLimits.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Compact/Baire.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/FiniteStability.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/Topology/NowhereDense/Local.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/LinearAlgebra/BilinearMap.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/HomotopyCategory/DegreewiseSplit.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/HomologicalComplex.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Limits/Shapes/IsTerminal.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/LinearAlgebra/InvariantBasisNumber.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/Homotopy.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/NumberTheory/FunctionField.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Sites/Plus.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/Localization/Away/Lemmas.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/AdjointFunctors.lean",
+    "result": "tagged def"
+   },
+   {
+    "path": "StacksCore/Topology/Bases/OfCollection.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/Topology/NowhereDense/Subspace.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Presheaf.lean",
+    "result": "tag shared in file"
+   },
+   {
+    "path": "StacksCore/RingTheory/Ideal/Maximal.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Endomorphism.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Compact/AlexanderSubbase.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Separation/SeparatedBaseChange.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/SimpleRing/Centralizer.lean",
+    "result": "several tags or part comment; tagged def"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/GradedObject/Monoidal/Dual.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Algebra/Defs.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/IsQuadraticExtension.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/Topology/Maps/Quotient.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Simple.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/Spectrum/Prime/Fiber.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/RingTheory/Ideal/Operations.lean",
+    "result": "several tags or part comment; tag shared in file"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Preadditive/Basic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Polynomial/Expand.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/IntermediateField/Algebraic.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/FieldTheory/RatFunc/Rank.lean",
+    "result": "tag is not a lemma, proposition or theorem"
+   },
+   {
+    "path": "StacksCore/RingTheory/Morita/Matrix.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/Topology/Connected/Image.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Algebra/Subalgebra/Disjoint.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/GrothendieckGroup/Abelian.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Compact/ClosedPointsKolmogorov.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/Topology/Connected/ComponentSpace.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/NormTrace.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/Algebra/Field/Rat.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Jacobson/Criterion.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/FieldTheory/RatFunc/AsPolynomial.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Module/SpanRank.lean",
+    "result": "tag shared in file"
+   },
+   {
+    "path": "StacksCore/Topology/Noetherian/ConstructiblePreimage.lean",
+    "result": "kept"
+   },
+   {
+    "path": "StacksCore/CategoryTheory/Abelian/ShortExact.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Topology/Compact/Image.lean",
+    "result": "several tags or part comment"
+   },
+   {
+    "path": "StacksCore/RingTheory/Ideal/Quotient/Int.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/SetTheory/ZFC/VonNeumann.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/Algebra/Homology/ShortComplex/Preadditive.lean",
+    "result": "no stacks attribute"
+   },
+   {
+    "path": "StacksCore/RingTheory/Finiteness/Basic.lean",
+    "result": "kept"
+   }
+  ]
+ }
+}

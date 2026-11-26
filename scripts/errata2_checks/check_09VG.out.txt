@@ -1,0 +1,11 @@
+ok   u(0)=u(1)=0 and v(0)=v(1)=0 so u, v in A
+ok   v^2 - u v - u^3 = 0 in k[s]
+ok   basis u^a s^e of k[s] lies in A iff (a,e) != (0,1): A = k[u] + u k[u] s = k[u, v]
+ok   q=2: s in F_q^* -> (u,v) injective and onto F_q-points of nodal cubic (1 pts)
+ok   q=3: s in F_q^* -> (u,v) injective and onto F_q-points of nodal cubic (2 pts)
+ok   q=5: s in F_q^* -> (u,v) injective and onto F_q-points of nodal cubic (4 pts)
+ok   q=7: s in F_q^* -> (u,v) injective and onto F_q-points of nodal cubic (6 pts)
+ok   q=11: s in F_q^* -> (u,v) injective and onto F_q-points of nodal cubic (10 pts)
+ok   q=13: s in F_q^* -> (u,v) injective and onto F_q-points of nodal cubic (12 pts)
+ok   1/s not in k[s] (s*h has zero constant term for every polynomial h)
+ALL OK
