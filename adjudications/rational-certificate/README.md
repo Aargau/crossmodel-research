@@ -8,6 +8,8 @@ $$
 
 Its operations are rational constants, variables, addition, multiplication and nonnegative integer powers. The file occupies 1,626,065 bytes compressed. Repeated subexpressions have one node each. These sizes describe this representation. The number of terms in a fully expanded original cofactor has not been measured.
 
+A subsequent Lean formalization proves the board statement from the chart identities, their relation to the moment recurrence, and the complementary cases. [Lean proof and replay](../../lean/README.md)
+
 ## The two exact products
 
 Use the three centered binomial means as roots of $X^3-bX-c$, put $K=X^2-b$, and write the variance as $3(d+eX-K)$ and centered frequency sum as $(d+b)w+e(j+9)+jX+wK$. Let $E_n(w)$ be the coefficient of $K$ in the raw cube moment of order $n$, and $H=(4b^3-27c^2)\operatorname{Norm}(d+eX-K)$. The primitive archived generators are $E_n/9$ at each specialization. [Derivation and complementary checks](../../notes/sparse-cubes-mean-symmetry.md)

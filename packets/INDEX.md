@@ -19,6 +19,7 @@ Reviewer copies live in `crossmodel-packets/<id>/`. IDs are opaque on purpose.
 | W6 | C011 | From a finite-field Taylor unit ideal to an integer degree bound | Rational reconstruction and positive-characteristic case analysis | [F4 results and scope](../adjudications/taylor-f4/README.md) |
 | W7 | C011 | Universal Taylor proof assuming the chart product | Full case split with characteristic-zero checks | [Independent mathematical review](../reviews/raw/R008-W7-Opus.json) |
 | W8 | C011 | Original-ring cofactor circuit and chart gluing | Explicit algebraic transport through both charts and saturation | [Certificate and checks](../adjudications/rational-certificate/README.md) |
+| W9 | C011 | Lean statement and certificate checker | Review by inspection of the mathematical signature and verification plan | [External review](../reviews/raw/R008-W9-Opus.json) |
 
 ## Planned, not yet written
 
