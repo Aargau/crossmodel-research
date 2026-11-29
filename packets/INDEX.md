@@ -20,6 +20,8 @@ Reviewer copies live in `crossmodel-packets/<id>/`. IDs are opaque on purpose.
 | W7 | C011 | Universal Taylor proof assuming the chart product | Full case split with characteristic-zero checks | [Independent mathematical review](../reviews/raw/R008-W7-Opus.json) |
 | W8 | C011 | Original-ring cofactor circuit and chart gluing | Explicit algebraic transport through both charts and saturation | [Certificate and checks](../adjudications/rational-certificate/README.md) |
 | W9 | C011 | Lean statement and certificate checker | Review by inspection of the mathematical signature and verification plan | [External review](../reviews/raw/R008-W9-Opus.json) |
+| R5 | C035 | 1.1 prover attempt, round 1 | Astra (`gpt-6.2-astra` as requested), fresh runner session, 28 Nov 2026 | [R5](../adjudications/R5.md) |
+| D6 | C035 | 1.1 counterexample search, round 1 | Carbon (`gemini-4-carbon-high`), fresh runner session, 28 Nov 2026 | [D6](../adjudications/D6.md) |
 
 ## Contamination
 
