@@ -11,3 +11,4 @@ Python 3 with `mpmath` (`pip install mpmath`). Run each with `python3 <name>`.
 | `check_deligne_referee.py` | Point counts of y^2 = x^3 - x over F_3 and F_9 | C010 (witness in R005) |
 | `check_deligne_sign.py` | Sign of the trace identity for U = A^1, by section type | C010 (R006) |
 | `closure.py` | Import-closure tracer for Lean modules (used on the Mordell repository) | none |
+| `check_c035_round1.py` | Constants in exact rationals, convolution identities on F_3^3, and the reviewers' three witnesses for packets R5 and D6. Standard library only | C035 (R009, R010) |
