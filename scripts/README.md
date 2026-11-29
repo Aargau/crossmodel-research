@@ -12,3 +12,4 @@ Python 3 with `mpmath` (`pip install mpmath`). Run each with `python3 <name>`.
 | `check_deligne_sign.py` | Sign of the trace identity for U = A^1, by section type | C010 (R006) |
 | `closure.py` | Import-closure tracer for Lean modules (used on the Mordell repository) | none |
 | `check_c035_round1.py` | Constants in exact rationals, convolution identities on F_3^3, and the reviewers' three witnesses for packets R5 and D6. Standard library only | C035 (R009, R010) |
+| `check_c035_planted.py` | One planted-subspace set in F_3^17: progression count, large-spectrum mass, R2 inequalities for (sigma, W, W) and for a single point, m, increments. Needs `numpy`; about one minute and 6 GB | C035 ([note](../notes/c035-first-moment-question.md)) |
