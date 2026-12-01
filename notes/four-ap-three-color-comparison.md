@@ -14,7 +14,7 @@ This exceeds the rate $\sqrt{5\Gamma_{5,4}}=4.3786055\ldots$ of the quadratic no
 
 Claude Mythos 5.2 accepted the prime-five proof in a private cross-family referee review on 1 December 2026. The [referee findings and replay](#referee-findings-and-replay) below identify the stronger three-column property, the published upper bound it entails, and the scope of the computation.
 
-As a consequence, every tensor over every coefficient field that is nonzero exactly on these four-term progressions has partition rank at least $M(n)$. Restricting to the four columns of a maximum matching gives a diagonal with $M(n)$ nonzero entries, whose partition rank equals its length. This gives the same exponential lower bound for the minimum partition rank in the faithful-weighting question of Karingula and Lovett. [Karingula–Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
+As a consequence, every tensor over every coefficient field that is nonzero exactly on these four-term progressions has partition rank at least $M(n)$. Restricting to the four columns of a maximum matching gives a diagonal with $M(n)$ nonzero entries, whose partition rank equals its length. For a weighting prescribed only on pairwise distinct inputs in dimension $n+1$, append $j$ to each entry of column $j$. Every tagged tuple is pairwise distinct and is a progression exactly when its original coordinates form one. Thus both versions of the minimum partition rank have exponential lower rate at least $\Gamma_{5,3}$, with trivial upper base $5$. Karingula and Lovett use this same tag restriction for slice rank in their proof of Corollary 4. [Karingula–Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
 
 ## 1. Which triples to keep
 
