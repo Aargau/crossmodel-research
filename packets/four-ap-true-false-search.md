@@ -16,6 +16,8 @@ Any successful witness must contain a mixed compatible triple in **each** of the
 
 ### Exact finite screen
 
+A one-dimensional example illustrates the freedom the construction team is trying to exploit. Take all four columns equal to \(\{0,1,2\}\) and use the three constant rows. Every nonconstant four-term progression in \(\mathbb F_5\) has four distinct points, so the three rows form an induced matching. Yet every three-column projection contains a mixed triple. The four candidate progressions \((3,2,1,0)\), \((1,3,0,2)\), \((0,2,4,1)\), \((0,1,2,3)\) each fail in exactly one position, respectively 0, 1, 2, 3. This attains the one-dimensional upper bound in the table. Its Cartesian powers have base three, which shows how much further a competitive construction must go.
+
 | Dimension | Rows needed | Upper bound proved below |
 |---:|---:|---:|
 | 1 | 5 | 3 |
@@ -66,4 +68,6 @@ Return a proof with explicit quantifiers or a machine-checkable certificate, its
 
 ## Round size and adjudication
 
-Suggested initial allocation is one lead and up to two readers per side, one fixed search budget per side, and a checkpoint before escalating computation. Record elapsed time, hardware, seeds, explored dimensions and template restrictions. Keep the leads blind to each other's interim claims. After both initial returns are frozen, exchange artifacts for adversarial replay. A valid witness settles the strict side; a valid uniform upper bound settles equality together with the input lower bound. If both sides return only finite evidence, publish the certified interval internally and target the smallest surviving dimension or the identified failure of an inequality.
+For two independent model families, a four-session design gives each family both assignments. Open one fresh construction session and one fresh obstruction session in each family. Give each session only the common brief and its own commission, with the same search budget per session. If running two sessions initially, assign one family to each direction and reverse the assignments in fresh sessions for a second round. Freeze the first-round artifacts before the reversal. This lets the adjudicator distinguish an idea tied to one model from an idea tied to the direction it was asked to pursue.
+
+Each lead may assign up to two readers in its own session. Record elapsed time, hardware, seeds, explored dimensions and template restrictions. Keep the leads blind to each other's interim claims. After all initial returns are frozen, exchange artifacts for adversarial replay. A valid witness settles the strict side; a valid uniform upper bound settles equality together with the input lower bound. If both sides return only finite evidence, record the certified interval and target the smallest surviving dimension or the identified failure of an inequality.

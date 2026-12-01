@@ -140,3 +140,10 @@ Run the exact certificate from the repository root with
 ~~~console
 python scripts/check_four_ap_seven_optimizer.py
 ~~~
+
+A fresh Mythos 5.2 reader independently solved the one-dimensional family
+of symmetric laws with the target marginal. Its rational bounds give a
+fourth-coordinate entropy surplus exceeding 0.15 bits. The reader supplied
+the code and a separate local run passed its exact assertions. The
+[independent proof and replay](../reviews/december-mythos-seven.md)
+use this alternative to the relative-entropy argument above.
