@@ -1,6 +1,8 @@
 # Four-term progressions: results and reader preparation
 
-Erdős #142 asks for the asymptotic size of the largest subset of \(\{1,\ldots,N\}\) with no nontrivial \(k\)-term arithmetic progression. This project began with a question motivated by that problem. How much can one lose when a weighted or tensor construction has to be realized by actual points of a set? The two manuscripts answer finite-field questions that emerged from that investigation. The distinction between linear maps, four separate sets of points, and one set of points determines what each answer buys. [Original problem](https://www.erdosproblems.com/latex/142) · [Earlier function-to-set investigation](../claims/C035.md)
+Erdős #142 asks for the asymptotic size of the largest subset of \(\{1,\ldots,N\}\) with no nontrivial \(k\)-term arithmetic progression. In earlier work on this problem, Justin asked how much could be lost when a weighted construction had to be realized by actual points of a set. [Original problem](https://www.erdosproblems.com/latex/142) · [Earlier function-to-set investigation](../claims/C035.md)
+
+Justin then brought in OpenAI’s November 24 preprint, which assigns a geometric cost to sharing information among the sites of a tensor. That idea prompted us to place the four positions of an arithmetic progression at four sites and ask what their cost could tell us about progression-free sets. It led to the two questions studied here. What can linear maps extract from the progression tensor, and how much can we realize by choosing actual points in four columns? [OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors* (November 24, 2026)](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md)
 
 ## Final referee verdict and disposition
 

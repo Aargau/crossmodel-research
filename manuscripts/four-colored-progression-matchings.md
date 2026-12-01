@@ -242,6 +242,8 @@ $$
 $$
 The two minima have equal respective lower and upper exponential growth rates. Each lower growth rate is at least $L_p$. Karingula and Lovett proved full slice rank for faithful weightings and asked for the minimum partition-rank rate. These inequalities give explicit lower bounds for their question. The unrestricted matching rate and the partition-rank minimum are still undetermined by this argument. [Naslund, Lemma 11](https://arxiv.org/pdf/1701.04475#page=6) · [Karingula–Lovett, §§1.3 and 3.4](https://arxiv.org/html/2609.27044v1#S1.SS3)
 
+The distinction between matches on actual points and diagonal tensors obtained by linear restriction grew out of our investigation of OpenAI’s geometric cost for sharing information among tensor sites. That work inspired the question studied here. [OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors* (November 24, 2026)](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md)
+
 ## Reproducing the arithmetic
 
 The following scripts run from the repository root with Python 3. The prime-seven and rational-law checks use exact fractions for every asserted inequality. The norm script also enumerates small examples. The estimates in Theorems 1 and 3 follow from their proofs for all powers.

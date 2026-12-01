@@ -28,6 +28,8 @@ The same four-coordinate codes occur as supports of absolutely maximally entangl
 
 For a four-partite support, an induced matching is a collection of edges with distinct vertices in each leg such that the four selected vertex sets span exactly those edges. Its asymptotic size is the limiting $m$-th root of the largest induced matching in the coordinatewise $m$-fold product. Entropies below are in bits.
 
+Our question about the progression tensor grew out of an attempt to apply OpenAI’s geometric cost for information shared among tensor sites to the four positions of a progression. This motivated the question of how much diagonal information linear restrictions can extract. [OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors* (November 24, 2026)](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md)
+
 ## 1. A discrete slice and its missing coefficients
 
 Write $n=p-1$. The change of basis with entries $x^i$, for $x\in\mathbb F_p$ and $0\le i\le n$, is invertible by Vandermonde. The transformed entries are moments $M(i)=\sum_{a,d}\prod_jL_j(a,d)^{i_j}$, with $x^0=1$. A monomial survives summing over two independent coordinates only when both exponents are positive multiples of $n$. In particular $M(i)=0$ when $\sum i_j<2n$. Let $S=\{i\in\{0,\ldots,n\}^4:\sum i_j=2n\}$ and $\Phi=\{i\in S:M(i)\ne0\}$. We first work entirely on $\Phi$.
