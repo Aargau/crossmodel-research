@@ -1,15 +1,15 @@
 # Asymptotic subrank of four linear forms over a prime field
 
-Private referee draft, 1 December 2026. The large-prime argument below extends the finite-prime referee exchange. Its publication priority and an effective cutoff are open in this draft.
+Private research draft, revised after cross-family referee review on 1 December 2026. Publication priority remains open.
 
-**Claim.** There is an absolute $p_0$ such that the following holds for every prime $p\ge p_0$. Let $L_1,\ldots,L_4$ be linear forms in two variables over $\mathbb F_p$, any two linearly independent. With coefficients in any field $K$ of characteristic $p$, set
+**Theorem (non-explicit cutoff).** There is an absolute $p_0$ such that the following holds for every prime $p\ge p_0$. Let $L_1,\ldots,L_4$ be linear forms in two variables over $\mathbb F_p$, any two linearly independent. With coefficients in any field $K$ of characteristic $p$, set
 
 $$
  T_L=\sum_{a,d\in\mathbb F_p} e_{L_1(a,d)}\otimes e_{L_2(a,d)}
                     \otimes e_{L_3(a,d)}\otimes e_{L_4(a,d)}.
 $$
 
-Then $\widetilde Q_K(T_L)=p$, where $\widetilde Q_K(T)=\lim_m Q_K(T^{\otimes m})^{1/m}$ and $Q_K$ is subrank under independent linear maps on the legs. In particular the claim applies to $L_i=a+(i-1)d$, the four-term arithmetic progression. All estimates used to take $p$ large are uniform in the four forms. For the AP forms alone, the accompanying exact finite check also covers $p=5,7,11,13,17,19$.
+Then $\widetilde Q_K(T_L)=p$, where $\widetilde Q_K(T)=\lim_m Q_K(T^{\otimes m})^{1/m}$ and $Q_K$ is subrank under independent linear maps on the legs. In particular the claim applies to $L_i=a+(i-1)d$, the four-term arithmetic progression. The conclusion is uniform in the four forms. The compactness argument in §3 gives no numerical upper bound for $p_0$. For the AP forms alone, exact finite certificates additionally cover every prime $5\le p\le101$.
 
 ## 1. A discrete slice and its missing coefficients
 
@@ -31,9 +31,9 @@ $$
  (k+1)f_{k+1}=[Ac+Be-(A+B)k]f_k+AB(s-k+1)f_{k-1}.
 $$
 
-For $l<k<h$, the coefficient of $f_{k-1}$ is nonzero since $1\le s-k+1\le n$. This recurrence and $f_l\ne0$ exclude adjacent zeros, including at the right endpoint. If $f_k=f_{k+t}=0$, $k+t\le h$, then $t\ge2$ and $f_{k+1}\ne0$. Iterating expresses
+On the admissible band $l\le k\le h$, the backward coefficient $AB(s-k+1)$ can vanish modulo $p$ only when $s\ge n$ and $k=l=s-n$. There $s-k+1=p$, and the endpoint computation above supplies $f_l\ne0$. At $l<k\le h$ one has $1\le s-k+1\le n$. Forward steps use only $k<h\le p-1$, so $k+1$ is invertible whenever it is used. This recurrence and $f_l\ne0$ exclude adjacent zeros, including at the right endpoint. If $f_k=f_{k+t}=0$, $k+t\le h$, then $t\ge2$ and $f_{k+1}\ne0$. Iterating expresses
 $\big[\prod_{j=2}^{t}(k+j)\big] f_{k+t}/f_{k+1}$
-as a polynomial in $e$ of degree $t-1$ with leading coefficient $B^{t-1}$, at parameter values having $f_k=0$. Indeed, start the formal recurrence at values $0,1$. Clearing denominators, the first term raises degree by one; the second multiplies the polynomial two steps back by a quantity at most linear in $e$. None of the cleared factors vanish. Thus at fixed $c,k,t$ at most $t-1$ possible digits $e$ realize the pair.
+as a polynomial in $e$ of degree $t-1$ with leading coefficient $B^{t-1}$, at parameter values having $f_k=0$. Indeed, start the formal recurrence at values $0,1$. Clearing denominators, the first term raises degree by one; the second multiplies the polynomial two steps back by a quantity at most linear in $e$. None of the cleared factors vanish. At fixed $c,k,t$ this polynomial in the second digit has degree $t-1\le p-2$, including when $c+e\ge p$. There are consequently at most $t-1$ digits $e$ that realize the pair.
 
 Count consecutive gaps in the zero list for each $e$. Gaps of length at most $b$ contribute at most $p\sum_{t=2}^b(t-1)$ across all $e$. Gaps longer than $b$ contribute at most $p^2/b$, since they are disjoint within each row. Add at most $p$ for the last zero of each row. Take $b=\lfloor p^{1/3}\rfloor$. This proves the lemma with an absolute constant.
 
@@ -41,7 +41,7 @@ Count consecutive gaps in the zero list for each $e$. Gaps of length at most $b$
 
 Use coordinates $u_i\in I=[-1/2,1/2]$ with $\sum u_i=0$, and measure $du_1du_2du_3$, eliminating $u_4$. Eliminating any other coordinate gives the same measure. Fixing two coordinates $u,v$ leaves fiber length $1-|u+v|$. Integration in $v$ gives the one-coordinate fiber area $D(u)=3/4-u^2$.
 
-Seek a density $w(u)=\sum_i g(u_i)$ for one smooth even function $g$. Its one-coordinate marginal is
+Seek a density $w(u)=\sum_i g(u_i)$ for one smooth even function $g$. Substituting $v\mapsto -v$ in the fiber integral uses $g(-v)=g(v)$ and replaces $1-|u+v|$ by $1-|u-v|$. The one-coordinate marginal is
 
 $$
  D(u)g(u)+3\int_I (1-|u-v|)g(v)\,dv.
@@ -101,17 +101,27 @@ $$
  pL^2c\le1,\qquad pR_0^2c^3\le1.
 $$
 
-The limits of the two left-hand sides are $C/4$ and $C^3/4$, both strictly below one. The theorem now gives induced matching rate $p$ for $\Phi$.
+The limits of the two left-hand sides are $C/4$ and $C^3/4$. From §2 the latter is at most $(16552/10491)^3/4<0.982$, uniformly in the forms. The induced matching rate of $\Phi$ is therefore $p$ for all sufficiently large primes.
 
 To lift a matching on $\Phi^{\times m}$, group its matched edges by their four total leg degrees across the $m$ copies. Keep the largest class, losing a factor of at most $(mn+1)^4$. Every mixed word formed using its four vertex sets has total degree $2mn$. If its coefficient in the full transformed tensor is nonzero, each copy must have degree at least $2n$, and hence exactly $2n$. Such a word lies in $\Phi^{\times m}$ and so is a matched edge. Coordinate deletions followed by nonzero diagonal scalings thus give a unit tensor in matching characteristic. Taking $m$-th roots proves the claimed lower bound; a one-leg flattening gives the upper bound $p$.
 
+## A fixed-prime check
+
+For computations at a fixed prime, let $m_{ij}(u,v)$ count the points of the true support $\Phi$ with digits $u,v$ in legs $i,j$. The short-direction argument also works with $R_\Phi=\max_{i<j}\sum_{u,v}m_{ij}(u,v)^2$ in place of $R_0$. This can be decisive. For the AP at $p=13$, the exact witness has $c=46294138285/62965488597921$, $R_0=14365$, and $R_\Phi=13209$. Thus $13R_0^2c^3\approx1.0662$, while $13R_\Phi^2c^3\approx0.9015$ and $13L^2c\approx0.4683$. The exact support calculation certifies the prime. At $p=61$ the corresponding short-direction tests give $1.006308$ with $R_0$ and $0.950541$ with $R_\Phi$. The theorem uses the full-slice count to obtain a uniform large-prime conclusion.
+
+In the finite-range checker the probability vector has the form $w=A'^\mathsf{T}\lambda$ and satisfies $A'w=p^{-1}\mathbf1$. For any other feasible vector $v$, $A'(v-w)=0$, hence $\langle w,v-w\rangle=0$. Thus $w$ minimizes $c=\|w\|_2^2$ on the true support. Among the AP primes from 5 through 101, the first for which this minimum passes the coarse test $pR_0^2c^3\le1$ is 79. Using $R_\Phi$ certifies the entire tested range. Connecting the finite certificates to the uniform tail requires a proved bound on its starting prime or an argument covering the intervening primes.
+
 ## Status and provenance
 
-Justin Bronder posed the projection-cost question and organized the blind reviews. In the preceding exchange, Gemini Carbon developed the tensor reduction and checked the finite numerical programs and CVZ source, GPT Astra derived the contraction bound and an exact finite certificate, and Claude Mythos 5.2 supplied the characteristic-zero argument, the finite-prime CVZ approach and the numerical continuum test that identified the cost of missing modular coefficients. Sections 1–3 give a subsequent GPT Astra derivation of that missing large-prime step. The characteristic-zero proof is separate. A fresh same-family referee checked this draft and its application of Theorem 1.3. Cross-family review of the large-prime argument and a determination of publication priority remain outstanding. The prior exchange is recorded in Cognitive Workspace under `erdos142-spectral-price-barrier-2026-12-01` (SHA-256 `dd78374afc12ac6cb4b8f98e33f797b407383562e9668f535ca9fa61f0750930`).
+Justin Bronder posed the projection-cost question and organized the blind reviews. In the preceding exchange, Gemini Carbon developed the tensor reduction and checked the finite numerical programs and CVZ source, GPT Astra derived the contraction bound and an exact finite certificate, and Claude Mythos 5.2 supplied the characteristic-zero argument, the finite-prime CVZ approach and the numerical continuum test that identified the cost of missing modular coefficients. Sections 1–3 give a subsequent GPT Astra derivation of that missing large-prime step. The characteristic-zero proof is separate. A fresh same-family referee checked the derivation and the printed statement of Theorem 1.3. Claude Mythos 5.2 subsequently reviewed the complete large-prime proof and accepted both the arbitrary-four-form theorem and its AP specialization. This was a mathematical review with independent numerical corroboration. The review record gives the scope of the checks and the identity of the packet read. [Referee return and reproduction](../reviews/four-ap-large-prime-mythos.md) The prior exchange is recorded in Cognitive Workspace under `erdos142-spectral-price-barrier-2026-12-01` (SHA-256 `dd78374afc12ac6cb4b8f98e33f797b407383562e9668f535ca9fa61f0750930`).
 
 The adjacent published question concerns minimum partition rank when every progression may receive its own nonzero weight, even over different coefficient fields. The proof above uses the constant indicator in the moment calculation. A matching in the original AP basis would survive every faithful weighting. [Karingula and Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
 
-For the six finite AP cases, run the exact-rational checker from the repository root using Python with SymPy installed.
+With Python and SymPy installed, the shared-potential checker runs all 24 AP primes from 5 through 101 by default. It reconstructs the true support by the recurrence, solves for the potential over the rationals, and checks nonnegativity, all four marginals and both collision inequalities exactly.
+
+    python scripts/check_four_ap_shared_potential.py
+
+A second checker uses direct moment sums and allows different potentials on the four legs. It independently certifies the six original cases.
 
     python scripts/check_four_ap_subrank.py 5 7 11 13 17 19
 
