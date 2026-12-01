@@ -6,6 +6,8 @@ Research bibliography and priority check, 1 December 2026. The reviewed construc
 
 ## What a prior result would have to establish
 
+The current [matching manuscript](../manuscripts/four-colored-progression-matchings.md) also attains the three-color benchmark at seven. A positive joint law with the exact geometric marginal is constructed in the [seven-digit proof](four-ap-seven-optimizer.md), whose numerical inequalities have an exact rational certificate. The [linear subrank manuscript](../manuscripts/asymptotic-subrank-of-four-linear-forms.md) treats a separate invariant. The citation searches recorded below predate these manuscript drafts.
+
 Write $M_p(n)$ for the largest family of rows $(x,x+d,x+2d,x+3d)$ in $\mathbb F_p^n$ with distinct entries in each column and with no additional progression assembled from the four columns. Its rate is $\lim_n M_p(n)^{1/n}$, which exists by taking Cartesian products. The known single-equation benchmark is $\Gamma_{p,k}=\min_{0<t\le1}(1+t+\cdots+t^{p-1})t^{-(p-1)/k}$. A **faithful weighting** assigns an arbitrary nonzero coefficient to every progression and zero to every other tuple. **Linear subrank** allows a separate linear map on each of the four tensor legs. A matching as defined here uses actual elements in the original four columns.
 
 | Project claim | What to compare it with | Status on the search date |
