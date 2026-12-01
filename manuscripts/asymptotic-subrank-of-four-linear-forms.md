@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Let four pairwise independent linear forms on $\mathbb F_p^2$ label the legs of a tensor, with unit coefficient at every point of their joint image. Over every coefficient field of characteristic $p$ its asymptotic subrank is $p$ for all sufficiently large primes, uniformly in the forms. For the four arithmetic-progression forms the same result holds at every prime from 5 through 101 by exact finite certificates. A Vandermonde basis change exposes a tight slice of minimal total degree. We estimate the missing coefficients on that slice, construct an exactly uniform-marginal law on the remaining support, and apply the higher-order Coppersmith–Winograd bound.
+Let four pairwise independent linear forms on $\mathbb F_p^2$ label the legs of a tensor, with unit coefficient at every point of their joint image. Over every coefficient field of characteristic $p$ its asymptotic subrank is $p$ for all sufficiently large primes, uniformly in the forms. For the four arithmetic-progression forms the same result holds at every prime from 5 through 101 by exact finite certificates. In these regimes the standard progression indicator on $\mathbb F_p^m$ has partition rank $p^{m-o(m)}$. A Vandermonde basis change exposes a tight slice of minimal total degree. We estimate the missing coefficients on that slice, construct an exactly uniform-marginal law on the remaining support, and apply the higher-order Coppersmith–Winograd bound.
 
 ## The theorem and its context
 
@@ -15,6 +15,12 @@ $$
 has asymptotic subrank $\widetilde Q_K(T_L)=p$. For $L_j(a,d)=a+(j-1)d$, the same equality holds for each prime $5\le p\le101$.
 
 Here $Q_K(T)$ is the largest $s$ for which independent linear maps on the four legs send $T$ to $\sum_{i=1}^s e_i^{\otimes4}$, and $\widetilde Q_K(T)=\lim_{m\to\infty}Q_K(T^{\otimes m})^{1/m}$, with the limit given by supermultiplicativity. The prime and coefficient field are fixed in that limit. Our analytic estimates use $p\to\infty$ to exhibit a usable support at each sufficiently large prime. The proof gives no numerical cutoff, and the finite computation concerns only the AP forms.
+
+**Corollary (partition rank of the indicator).** In every case covered by the theorem,
+$$
+  \lim_{m\to\infty}\operatorname{prank}_K(T_L^{\otimes m})^{1/m}=p.
+$$
+Indeed a tensor of subrank $s$ restricts linearly to a diagonal tensor of partition rank $s$. Applying linear maps on the legs preserves the partition in each product term, so partition rank is monotone under this restriction. Consequently $Q_K(T_L^{\otimes m})\le\operatorname{prank}_K(T_L^{\otimes m})\le p^m$, the last inequality by expansion in the first leg. Taking roots proves the claim. For progression forms the power is exactly the standard 0/1 indicator on $\mathbb F_p^m$. Minimizing partition rank over all nonzero weights on the same support is a separate question. The proof leaves unclassified any AP prime above 101 that falls below the unspecified analytic cutoff. [Naslund, Lemma 11](https://arxiv.org/pdf/1701.04475#page=6) · [Karingula–Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
 
 The joint image of the four forms is a linear code of dimension two in which any two coordinates determine the codeword. A uniform codeword has pairwise independent coordinates. For real single-coordinate labels the variance of their sum equals the sum of their variances. A constant sum therefore forces each label to be constant. Thus the original support does not admit injective integer labels of constant sum. The higher-order Coppersmith–Winograd theorem instead enters after a basis change available over $K$. The induced matching it produces gives subrank for the unweighted tensor under linear maps. A coordinatewise matching among the original APs, or a bound for the minimum over faithful weightings, requires other arguments. [Christandl–Vrana–Zuiddam, Theorem 1.2.4](https://arxiv.org/abs/1609.07476) · [Arunachalam–Vrana–Zuiddam, Theorem 1.3](https://arxiv.org/html/1905.03148) · [Karingula–Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
 

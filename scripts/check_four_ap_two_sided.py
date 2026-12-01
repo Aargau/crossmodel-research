@@ -94,7 +94,7 @@ def main():
     check_line_inequality()
     lo, hi = gamma_cubed_bounds()
     print("Verified the line inequality for all four subsets of F_5.")
-    for n, threshold in enumerate((5, 20, 89, 397, 1768), start=1):
+    for n, threshold in enumerate((5, 20, 89, 397, 1768, 7888, 35191), start=1):
         require((threshold - 1)**3 < lo**n < hi**n < threshold**3, "threshold mismatch")
         print(f"n={n}: strict improvement needs {threshold}; line cap {cap(n)}")
 

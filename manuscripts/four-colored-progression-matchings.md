@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Let $M_p(n)$ count the largest induced matching in the four-partite hypergraph of four-term arithmetic progressions in $\mathbb F_p^n$. We prove that its exponential growth rate is at least the sharp three-colored sum-free rate $\Gamma_{p,3}$ at $p=5$ and $p=7$. In these constructions the first three columns already contain only the designated triples, so the bounds are sharp under that additional requirement. We control repeated fourth vertices by hashing the two endpoints of each candidate triple and estimating the entropy of its fourth coordinate. A second construction using quadratic norms gives the lower rate $\sqrt{p\Gamma_{p,4}}$ at every prime $p\ge5$. Each construction also yields a lower bound for the minimum partition rank over faithful weightings of the progression relation, over every coefficient field.
+Let $M_p(n)$ count the largest induced matching in the four-partite hypergraph of four-term arithmetic progressions in $\mathbb F_p^n$. We prove that its exponential growth rate is at least the sharp three-colored sum-free rate $\Gamma_{p,3}$ at $p=5$ and $p=7$. In these constructions the first three columns already contain only the designated triples, so the bounds are sharp under that additional requirement. We control repeated fourth vertices by hashing the two endpoints of each candidate triple and estimating the entropy of its fourth coordinate. A second construction using quadratic norms gives the lower rate $\sqrt{p\Gamma_{p,4}}$ at every prime $p\ge5$. Its rate is smaller at five and seven. Each construction also yields a lower bound for the minimum partition rank over faithful weightings of the progression relation, over every coefficient field.
 
 ## 1. The matching problem and the fourth completion
 

@@ -21,6 +21,8 @@ Since \(N\) is odd and \(r\) integral, either case gives \(r\le(N+1)/2\).
 
 This also screens dimension six. There the upper bound is 7,813 and a strict improvement over \(\Gamma_{5,3}^6\) requires 7,888 rows. In dimension seven the same bound permits 39,063, while the target is 35,191. Thus this inequality still allows a first witness at seven.
 
+For the integer thresholds, let \(a=704152682048134/10^{15}\), \(b=a+10^{-15}\), and \(Z(t)=1+t+t^2+t^3+t^4\). The polynomial \(8t^4+5t^3+2t^2-t-4\) changes sign from negative to positive on \((a,b)\) and has just one positive root \(\theta\). Since \(\Gamma_{5,3}^3=Z(\theta)^3/\theta^4\), its \(3n\)-th power lies between \((Z(a)^3/b^4)^n\) and \((Z(b)^3/a^4)^n\). Comparing those rational bounds to consecutive integer cubes gives ceilings 1,768, 7,888 and 35,191 for \(n=5,6,7\). In particular \(35190.00027<\Gamma_{5,3}^7<35190.00029\).
+
 ## The finite calculation
 
 An arrangement with at least 50 extras would contain one with exactly 50, by deleting arbitrary nonzero vertices. Deletion can remove APs and cannot produce an intersection between surviving APs. On each of the six directions in a plane, each leg selects a subset of the four nonzero scalar positions. First enumerate the \(2^{16}\) masks for a single direction. Keep exactly those for which the scalar APs, including the root, have disjoint vertices in each leg.

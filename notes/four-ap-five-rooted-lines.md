@@ -1,5 +1,7 @@
 # Why 1,768 rows are impossible in dimension five
 
+A construction with \(r\) rows in five dimensions can be repeated independently in blocks of five, giving rate at least \(r^{1/5}\). The first integer that would beat the known three-color rate is \(1,768=\lceil\Gamma_{5,3}^5\rceil\). [Exact comparison](four-ap-five-plane-bound.md)
+
 Fix one of the \(r\) rows. Translate the four columns by the negatives of its four entries. This preserves four-term APs, because the translations themselves form an AP, and makes the row \((0,0,0,0)\). On a fixed direction of \(\mathbb F_5^n\), mark the four nonzero positions that belong to each column. There are 16 possible marks across the four columns.
 
 **At most nine of these positions can be marked.** For every leg \(i\in\{0,1,2,3\}\) and slope \(h\in\mathbb F_5^\times\), the scalar progression \(x_j=(j-i)h\) contains the origin in leg \(i\). It cannot be selected: the only selected row using that vertex is the all-zero row. The other three positions must therefore include at least one missing mark.

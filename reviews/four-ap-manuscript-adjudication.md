@@ -1,5 +1,7 @@
 # Four-progression manuscript review, 1 December 2026
 
+This records the earlier round. The [consolidated results and reader guide](../notes/four-ap-results.md) includes the completed dimension-five search and the final review.
+
 Both external leads received the same [mathematical packet](../packets/four-ap-independent-orchestration.md). The raw Windows file had SHA-256 \(\mathtt{bb4bbfb65a4a13cdc9c129b7a898df282eea6d4810ca4ecf71ed6fe00a3532ee}\). The LF-normalized Git text has SHA-256 \(\mathtt{5346d3d121410da3dd98e30abbccc8ef1a2f340e9286c218fd02e9d82db58293}\). The packet gave the rational checkpoint at seven and the target geometric marginal. It did not include the new optimizer certificate, other teams' conclusions, or the finite line screen.
 
 ## Matching manuscript and the prime seven

@@ -1,0 +1,59 @@
+{
+  "requested": "claude-mythos-5-2",
+  "reported": "claude-mythos-5-2",
+  "usage_models": [
+    "claude-mythos-5-2",
+    "claude-haiku-5-5"
+  ],
+  "cli": "2.1.321",
+  "started_utc": "2026-12-01T22:37:46.093091+00:00",
+  "finished_utc": "2026-12-01T23:32:17.094175+00:00",
+  "effort": "max",
+  "turns": 67,
+  "result_subtype": "success",
+  "is_error": false,
+  "cli_exit": 0,
+  "prompt_sha256": "02ce2a295de8b8fb7049e30307d54c840dea71c0e6a95a84e1997b6705557f83",
+  "source_commit": "2deb80f93d76a63159dd9d2fe49f628354377443",
+  "provider_session_id": "47277e50-85ab-4fe1-ba3d-8a1da2762702",
+  "packet": "packets/four-ap-final-blind.zip",
+  "packet_sha256": "b4a4938d835fd8de45b1cb47302aaa37e677ebefa78156a5603f287d616dc650",
+  "packet_files": 17,
+  "blindness": "Fresh, nonpersistent single-reviewer CLI session in an extracted copy without git history, prior verdicts or account correspondence. Local reads were confined to the submission and public WebFetch results cached for this same session. Public literature tools were available.",
+  "verified_read_paths": [
+    "README.md",
+    "finite/dimension-five.md",
+    "finite/half-density.md",
+    "finite/rooted-lines.md",
+    "manuscripts/matchings.md",
+    "manuscripts/subrank.md",
+    "scripts/check_direct_moments.py",
+    "scripts/check_four_ap_five_full_line.py",
+    "scripts/check_four_ap_five_incidence.py",
+    "scripts/check_four_ap_five_plane.js",
+    "scripts/check_four_ap_five_sat.py",
+    "scripts/check_four_ap_norm.py",
+    "scripts/check_four_ap_product_laws.py",
+    "scripts/check_four_ap_seven_optimizer.py",
+    "scripts/check_prime_range.py",
+    "scripts/constant_rows.py",
+    "scripts/plane_search.js"
+  ],
+  "session_webfetch_cache_reads": 1,
+  "tool_calls": {
+    "Bash": 18,
+    "Glob": 1,
+    "Read": 18,
+    "WebFetch": 18,
+    "WebSearch": 10
+  },
+  "successful_tool_returns": {
+    "Glob": 1,
+    "Read": 17,
+    "Bash": 10,
+    "WebFetch": 18,
+    "WebSearch": 10
+  },
+  "previous_route": "An initial API-key request returned an authentication error before any model usage. The final review used the signed-in first-party Claude session.",
+  "report_sha256": "ca67871215f381709680c64832f684befa2835118c4b5d298f0033307c412b86"
+}
