@@ -12,6 +12,10 @@ $$
 
 This exceeds the rate $\sqrt{5\Gamma_{5,4}}=4.3786055\ldots$ of the quadratic norm construction at $p=5$. The quantities compared here are lower bounds for the same four-color matching rate. The exact value of that rate remains undetermined.
 
+Claude Mythos 5.2 accepted the prime-five proof in a private cross-family referee review on 1 December 2026. The [referee findings and replay](#referee-findings-and-replay) below identify the stronger three-column property, the published upper bound it entails, and the scope of the computation.
+
+As a consequence, every tensor over every coefficient field that is nonzero exactly on these four-term progressions has partition rank at least $M(n)$. Restricting to the four columns of a maximum matching gives a diagonal with $M(n)$ nonzero entries, whose partition rank equals its length. This gives the same exponential lower bound for the minimum partition rank in the faithful-weighting question of Karingula and Lovett. [Karingula–Lovett, §1.3](https://arxiv.org/html/2609.27044v1#S1.SS3)
+
 ## 1. Which triples to keep
 
 Let $S$ be the 15 triples of nonnegative integers $(a,b,c)$ with $a+b+c=4$. For a rational symmetric probability distribution $P$ on $S$, write $\nu$ for any one of its digit marginals and $\eta$ for the distribution of $3a+b\bmod 5$. All entropies in this note are in bits. We will prove
@@ -99,3 +103,26 @@ The rational bounds above give $\max\eta_i<.22$. On the other hand $\Gamma_{5,3}
 For an exact numerical enclosure, the defining polynomial changes sign between $L=70415268/10^8$ and $R=70415269/10^8$. The interval $[Z(L)/R^{4/3},Z(R)/L^{4/3}]$ gives $4.4615776<\Gamma_{5,3}<4.4615779$ by cubing rational inequalities. For comparison, at $t=57/100$ the four-color norm rate satisfies $\sqrt{5\Gamma_{5,4}}\le \sqrt{5Z(t)/t}<4.38$.
 
 An entirely rational instance, independent of optimizing $\theta$, uses orbit masses $(1/4,3/8,3/16,3/16)$. Its marginals are $\nu=(17,12,9,6,4)/48$ and $\eta=(10,9,10,9,10)/48$. It gives the four-color lower bound $2^{H(\nu)}=4.4596511721\ldots$.
+
+## Referee findings and replay
+
+Mythos checked the two distinct estimates in the [referee packet](../packets/four-ap-fourth-coordinate-referee.md). For a fixed pair of candidates with a repeated fourth vertex, the two hash equalities have rank two and give unconditional joint survival probability at most $q^{-2}$, with $q$ the auxiliary prime. The number of fourth neighbors comes separately from the exact fiber size $|V|/|\operatorname{type}(\eta)|$. First-three conflicts are counted against all of $U$. This includes the triple in any prospective mixed progression, even when its joint type differs from the candidates' type. The bound on the fourth fiber uses only $V$. The strictly positive fourth-entropy margin allows rational approximation after proving the rate for each fixed rational law.
+
+**What is sharp.** In fact, columns 0, 1 and 2 contain only the designated three-term progressions. Any triple on the selected columns is a surviving edge of $U$ and shares its first vertex with a retained candidate, which forces the whole triple to belong to that candidate. For any four-color family satisfying this extra property, projecting onto those three columns and multiplying the middle column by $-2$ gives a tri-colored sum-free family of the same size. The published three-color upper bound is $3\Gamma_{5,3}^n$. Consequently the exponential rate within this subclass is **exactly** $\Gamma_{5,3}$. To exceed it, a four-colored construction must allow mixed triples whose fourth completions miss the selected fourth column. [Kleinberg–Sawin–Speyer, upper bound and matching construction](https://arxiv.org/abs/1607.00047) · [Lovász–Sauermann, Theorems 1.2–1.3](https://arxiv.org/pdf/1804.08837#page=2)
+
+**Which part extends to other primes.** Mythos observed that keeping the hash difference $a-b$ gives a degeneracy at $p=7$. For integer digits with $a+b+c=p-1$, the same first three AP slots are $(a,-b/2,c+1)$ and the fourth completion is $D=-2a-3b/2=(3(c+1)-a)/2$ in $\mathbb F_p$. If $\Delta a=\Delta b$, then $\Delta D=-(7/2)\Delta a$. At seven, $(0,0,6)$ and $(1,1,4)$ are distinct triples with the same $a-b$ and $D$.
+
+A follow-up calculation keeps the AP slots fixed and places the independent hash shifts on $a,c$. Use $H_a=u+\alpha\cdot a$, $H_c=v+\alpha\cdot c$ and $H_b=(u+v+\alpha\cdot((p-1)\mathbf1-b))/2$ in the auxiliary field. The equality tested by the hash now uses $a-c$. If $\Delta a=\Delta c$, the fourth formula gives $\Delta D=\Delta a$. Equal fourth words therefore force equal digit triples at every prime $p\ge5$. For a shared first-three vertex, equal $a-c$ likewise determines both triples by their fixed integer sum. Taking $q>2(p-1)$ preserves unequal difference words in the hash field. The fourth digit law itself is unchanged. The referee's positive numerical entropy margins at $p=7,11,13,17,19$ motivate proving the entropy and type-count estimates at those primes. The reviewed four-color theorem here is at $p=5$.
+
+**Finite replay.** The [referee's original Python script](../scripts/fourth_coordinate_checks.py) takes the reviewed packet as input. Run it from the repository root with NumPy installed. The second batch uses half the requested trial count, giving 120 hashes in total.
+
+    python scripts/fourth_coordinate_checks.py packets/four-ap-fourth-coordinate-referee.md --trials 80
+
+The optimizer gives a fourth-entropy margin of 0.160306 bits, and the rational checkpoint gives 0.163105 bits. The toy example uses a different digit law, uniform on the permutations of $(3,1,0)$ at $n=12$. Its exact degrees in $U,V$ are 346 and 216, and each candidate fourth word occurs 36 times. An additional tally grouped surviving triples by their common hash value and counted the retained rows for each draw. The figures near 42 and 162 in the referee return are batch averages. The actual individual counts are below.
+
+| Auxiliary prime | Hashes | Mean surviving candidates before pruning | Mean retained rows | Range of retained rows per hash |
+| ---: | ---: | ---: | ---: | ---: |
+| 1031 | 80 | 450.0625 | 162.5 | 60–204 |
+| 4099 | 40 | 55.525 | 41.975 | 7–58 |
+
+The full rule produced zero repeated vertices and zero mixed progressions in these 120 hashes. Omitting the fourth-column pruning produced 72 repeated fourth vertices (69 and 3 by batch) and 144 mixed four-term progressions (138 and 6). Counting first-three conflicts only against $V$ produced 21 mixed three-term progressions and zero mixed four-term progressions. The paper proof establishes why pruning against $U$ suffices. To recover the per-hash ranges from the referee script, record `full.sum()` on each iteration of `toy`.
