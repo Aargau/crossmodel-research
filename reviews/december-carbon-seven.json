@@ -1,0 +1,32 @@
+{
+  "requested_model": "gemini-4-carbon-high",
+  "reported_model": "gemini-4-carbon-high",
+  "started_utc": "2026-12-01T20:25:56.790134+00:00",
+  "ended_utc": "2026-12-01T20:40:36.309057+00:00",
+  "exit_code": 3,
+  "status": "ERROR",
+  "reason": "error",
+  "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 3h39m56s.",
+  "usage": {
+    "input_tokens": 20607,
+    "output_tokens": 68945,
+    "thinking_tokens": 68902,
+    "cache_read_tokens": 0,
+    "total_tokens": 89552
+  },
+  "tool_steps": [
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    }
+  ],
+  "answer_chars": 0,
+  "role": "seven-reader",
+  "host_replay": true,
+  "source_packet_sha256": "bb4bbfb65a4a13cdc9c129b7a898df282eea6d4810ca4ecf71ed6fe00a3532ee",
+  "prompt_sha256": "148e383398330b52c777b289247720c86dda4108e9657d280ad1cc150b053469",
+  "events_sha256": "7011d794a833aafe55a35bbeeffbdfc950843230532d5d4d6d63b206a21a03a0",
+  "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,308 @@
+{
+  "requested_model": "gemini-4-carbon-high",
+  "reported_model": "gemini-4-carbon-high",
+  "started_utc": "2026-12-01T20:25:56.789559+00:00",
+  "ended_utc": "2026-12-01T20:41:33.440952+00:00",
+  "exit_code": 4294967295,
+  "status": null,
+  "reason": null,
+  "error": null,
+  "usage": null,
+  "tool_steps": [
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "ERROR",
+      "error": "no candidates returned from GenerateContent"
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "ERROR",
+      "error": "no summary returned from GenerateContent"
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    }
+  ],
+  "answer_chars": 0,
+  "role": "subrank-reader",
+  "host_replay": true,
+  "source_packet_sha256": "bb4bbfb65a4a13cdc9c129b7a898df282eea6d4810ca4ecf71ed6fe00a3532ee",
+  "prompt_sha256": "97fc20c0db5e5a58ae604fad9f6ba7012ae7654fe247107b0265f7cb2b89af77",
+  "events_sha256": "5b56e88c8440546d8b753192544626d0e59969e4da50a7bcf250d6c52453b37a",
+  "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

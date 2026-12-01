@@ -12,6 +12,14 @@ The matching reader observed that the hash proof gives \(L_p\ge2^{\min\{H(\nu),H
 
 The [subrank manuscript](../manuscripts/asymptotic-subrank-of-four-linear-forms.md) treats unweighted four-form tensors in matching coefficient characteristic. The Mythos read found no invalid implication in the large-prime proof, conditional on the stated higher-order hypergraph theorem. That theorem uses injective integer leg labels and ranks of differences over the rationals, with both copies' marginals prescribed. The lead had no source-fetch or execution tools. Its hand calculation at five and the separate local replay of all 24 AP primes through 101 are different checks. The large-prime proof supplies no numerical cutoff. [Arunachalam–Vrana–Zuiddam, Theorem 1.3](https://arxiv.org/pdf/1905.03148#page=3)
 
+## Carbon's independent returns
+
+The alternate-account Carbon lead launched three native research readers. All three sent substantive reports. The lead itself returned no integrated verdict. Earlier calls on the first account yielded no referee report. [Execution record](december-carbon-orchestration.md)
+
+- The [matching reader](december-carbon-alternate-matching-step2.md) accepted the hashing, norm transfer, projection bound and two partition-rank conventions. Its headline approximation at five should read \(4.461577765702\ldots\). The original frozen packet contains the verifier entry points the readers queried.
+- The [seven reader](december-carbon-alternate-seven-step6.md) independently determined the optimizer on the one-dimensional symmetric fiber and controlled the fourth entropy using its divergence from the uniform law. Its exact Python block passed unchanged in local replay. It bounds the entropy surplus below by \(0.04702\) nats, more than \(0.0678\) bits. The joint law is unique; the potential representing it admits the rescalings \(\phi_a\mapsto c\lambda^a\phi_a\).
+- The [tensor reader](december-carbon-alternate-subrank-step2.md) accepted the defining-characteristic argument and finite-AP scope, and found the distinct-direction case at three. Direct enumeration of the 18 surviving degree-four tuples gives uniform digit counts \((6,6,6)\) on each leg and pair counts \(40\) for all six leg pairs. Section 5 of the manuscript includes a short algebraic proof. The correct AVZ preprint identifier is 1905.03148.
+
 ## Finite search at five
 
 The [two-sided brief](../packets/four-ap-true-false-search.md) contains a separate bound \(M_5(4)\le374\). It was developed after dispatch. Its primary checker minimizes the number of completions over the fourth scalar subset at each cardinality. Another reader tested all \(2^{20}\) scalar configurations by an independent subset-zeta transform, finding 230 equality cases and no violations, and rederived the averaging identities. Dimension five is the first remaining witness size, with a target of 1,768 rows and an upper bound of 1,870. This finite result does not decide \(L_5\).

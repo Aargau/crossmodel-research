@@ -122,7 +122,13 @@ The limits of the two left-hand sides are $C/4$ and $C^3/4$, both strictly below
 
 To lift a matching on $\Phi^{\times m}$, group its matched edges by their four total leg degrees across the $m$ copies. Keep the largest class, losing a factor of at most $(mn+1)^4$. Every mixed word formed using its four vertex sets has total degree $2mn$. If its coefficient in the full transformed tensor is nonzero, each copy must have degree at least $2n$, and hence exactly $2n$. Such a word lies in $\Phi^{\times m}$ and so is a matched edge. Coordinate deletions followed by nonzero diagonal scalings thus give a unit tensor in matching characteristic. Taking $m$-th roots proves the claimed lower bound; a one-leg flattening gives the upper bound $p$.
 
-## 5. Exact certificates for the progression forms
+## 5. Four distinct directions over the field of three elements
+
+Over \(\mathbb F_3\) there are exactly four projective directions of linear forms in two variables. For four pairwise independent forms the degree-four slice has 19 digit tuples. The center \((1,1,1,1)\) vanishes since at every input one of the four forms is zero. Every other tuple is a permutation of \((2,2,0,0)\) or \((2,1,1,0)\). For the first type take the two contributing forms as coordinates. For the second take the two exponent-one forms as \(X,Y\); the remaining contributing form is \(uX+vY\) with \(uv\ne0\). The \(X^2Y^2\) coefficient is \(2uv\ne0\). Thus the true slice consists of the 18 noncentral tuples.
+
+Under the uniform law on this support each digit occurs six times per leg. For each fixed leg pair the sum of squared fiber sizes is \(R=45-(3^2-2^2)=40\); deleting the center reduces just the fiber above \((1,1)\). With \(c=1/18\), the two rank-one tests in §4 are \(3\cdot2^2c=2/3\) and \(3R^2c^3=200/243\). The same degree lift gives \(\widetilde Q_K(T_L)=3\) in characteristic three. The four AP forms at this prime repeat their first leg in the fourth position, so this conclusion concerns the four distinct projective directions.
+
+## 6. Exact certificates for the progression forms
 
 At a given prime, the two inequalities at the end of §4 suffice when $R_0$ is replaced by the largest number $R$ of ordered support pairs which agree in two specified legs. This is the maximum, over the six leg pairs, of the sum of the squared fiber sizes. Using the actual support here gives a stronger certificate than counting on the complete degree slice.
 

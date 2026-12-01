@@ -1,0 +1,47 @@
+{
+  "requested_model": "gemini-4-carbon-high",
+  "reported_model": "gemini-4-carbon-high",
+  "started_utc": "2026-12-01T20:15:49.733072+00:00",
+  "ended_utc": "2026-12-01T20:18:00.015340+00:00",
+  "exit_code": 0,
+  "status": "SUCCESS",
+  "reason": null,
+  "error": null,
+  "usage": {
+    "input_tokens": 17161,
+    "output_tokens": 8549,
+    "thinking_tokens": 4432,
+    "cache_read_tokens": 0,
+    "total_tokens": 25710
+  },
+  "tool_steps": [
+    {
+      "step_type": "tool",
+      "tool": "read_file",
+      "state": "ERROR",
+      "error": "Headless permission checks denied a redundant read of the submitted brief."
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "DONE",
+      "error": ""
+    }
+  ],
+  "answer_chars": 0,
+  "prompt_sha256": "bb4bbfb65a4a13cdc9c129b7a898df282eea6d4810ca4ecf71ed6fe00a3532ee",
+  "events_sha256": "00a4f670d452592eb3b8b99ef82836a7ca709eb14339d7481ba105303e596c3f",
+  "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
