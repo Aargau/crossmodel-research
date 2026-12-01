@@ -1,0 +1,33 @@
+{
+  "lead": "Mythos 5.2",
+  "side": "construction",
+  "started_utc": "2026-12-01T21:26:17.992912+00:00",
+  "finished_utc_from_event_file": "2026-12-01T21:53:16.544357+00:00",
+  "elapsed_wall_seconds": 1618.551,
+  "prompt_sha256": "72cba51843d92fef144c08ffe6ec8b3dd31b0cfc73ade7a299fe211cc87c3d88",
+  "provider_final_turn_ms": 28856,
+  "final_models": [
+    "claude-mythos-5-2"
+  ],
+  "completed_agent_notifications_by_role": {
+    "optimization": 3,
+    "structured": 1
+  },
+  "provider_report_sha256": "68e46a6c8b05cd09e6a7cc4aed6364390bd81ae12f5ed4966bdae58aea25f87a",
+  "report_sha256": "ca0e192d24d86bc476713668b8235dd1a51aba407c97a884909cf6590651658a",
+  "report_redactions": "Run-specific scratch path replaced by <run scratch>. The report reflects only this side's evidence before the other results were shared.",
+  "frozen_filenames": {
+    "op_best_n5.json": "mythos-construction-499.json",
+    "ld_cert.py": "mythos-construction-check-upper.py",
+    "ld_cert_n5_r1828.json": "mythos-construction-upper-1827.json"
+  },
+  "frozen_sha256": {
+    "mythos-construction-499.json": "814cf1bf491a08dab3078fe00973bb2ec6f1eb3368da51bd83ed07111c770291",
+    "mythos-construction-check-upper.py": "86f0501f250162e1314957ef86c90c20b81dce3643f872706d03aee65c959237",
+    "mythos-construction-upper-1827.json": "2e5bf08dc882a6d3365bee8a2cb0b1bf1199d001ba2881d540850348507d03ff"
+  },
+  "verification": {
+    "witness": "Common checker scripts/check_four_ap_two_sided.py --witness confirmed 499 induced rows in dimension five.",
+    "upper": "The submitted verifier ran unchanged with NumPy under Python 3 and printed CERTIFICATE VALID at r=1828 (7104 distinct tuples, minimum zero, negative expected value). This is a partial bound additional to the decisive obstruction-side certificate."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "requested_model": "gpt-6.2-astra",
+  "lead_model_in_thread_store": "gpt-6.2-astra",
+  "side": "obstruction",
+  "search_effort": "xhigh",
+  "freeze_effort": "high",
+  "search_started_utc": "2026-12-01T21:27:07.661646+00:00",
+  "freeze_requested_utc": "2026-12-01T22:03:08.848309+00:00",
+  "freeze_duration_seconds": 212.65282487869263,
+  "freeze_exit_code": 0,
+  "same_thread_id_on_resume": true,
+  "initial_prompt_utf8_sha256": "62af99ff04ac92668b0a494c5030e50b8c9e36bb15ca7ac1686c03c784bbc006",
+  "frozen_report_lf_sha256": "7065472526daace38c5292f45daf8aae7a6e3edf92ef2c8fcd2f8402023eec66",
+  "native_children": [
+    {
+      "agent_path": "/root/local_profiles",
+      "model": "gpt-6.2-astra"
+    },
+    {
+      "agent_path": "/root/structure",
+      "model": "gpt-6.2-astra"
+    }
+  ],
+  "public_updates": [
+    {
+      "time_utc": "2026-12-01T21:27:52.316Z",
+      "public_update": "The rooted-line calculation gives an unrestricted bound of 1,758 rows, below the requested 1,768. The structural delegate independently found the same bound using fewer constraints. I’ll check whether averaging over all line restrictions improves it and prepare a short exact verifier."
+    },
+    {
+      "time_utc": "2026-12-01T21:35:19.331Z",
+      "public_update": "The plane search excludes 50 additional occupied positions around any row in a two-dimensional subspace. I also found a local configuration with 49, so the cutoff is sharp for this test. Counting planes through a fixed direction improves the unrestricted dimension-five bound to 1,563. I’ll replay the exclusion with a simpler verifier."
+    },
+    {
+      "time_utc": "2026-12-01T21:45:07.555Z",
+      "public_update": "The profile delegate has strengthened the upper bound to 1,559 by projecting onto a \\(5\\times5\\) grid and checking an exact rational inequality. The structural delegate also found a 745-row construction and checked all 488,125 affine lines for it. I’m checking the certificates and looking for a shorter way to replay the upper bound."
+    }
+  ],
+  "execution": "The first attempted ephemeral session could not delegate because its parent thread was absent from storage. The fresh persistent run used its own scratch directory, with the common brief and its assigned commission, and spawned the listed native children. The model ran numerical searches in its local JS tool runtime after the Windows sandbox denied shell launches. The coordinator froze research after substantive reports, stopped the search process and requested only a final synthesis on the same thread. Child contribution and runtime claims in the final report are attributed to the participants.",
+  "host_replays": [
+    {
+      "command": "node <unaltered javascript block from the report>",
+      "block_lf_sha256_without_final_newline": "a3f1f6d8efc0856703f37388f030e2ae12287395d3341adba24a8ac3a6ae0812",
+      "exit_code": 0,
+      "grid_counts": [
+        5624,
+        70300,
+        45065,
+        2342,
+        1516
+      ],
+      "near_vertices": 28,
+      "upper_bound": 1555
+    },
+    {
+      "command": "node astra-grid-original.js",
+      "exit_code": 0,
+      "intermediate_upper_bound": 1559
+    },
+    {
+      "command": "node astra-plane-original.js",
+      "exit_code": 0,
+      "excluded_total": 50,
+      "direction_profile_orbits": 5
+    }
+  ],
+  "replay_source_lf_sha256": {
+    "astra-grid-original.js": "7b3308304369022ba01f9bf6c53ea44b5176bafd609eb9f14968bfd5a34f0c00",
+    "astra-plane-original.js": "097d24a3fd930d38e703235c068773d40cbf47f5268d67fbbe1f346e042ccf2c"
+  }
+}
