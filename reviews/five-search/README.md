@@ -29,6 +29,8 @@ If no column contains an affine line, root at one matched row. A direction then 
 
 The [original plane solver](astra-1488-planes.js) was replayed from its search source. The 48-slot test excluded all 2,227 cases. The 47-slot test with nonradial rows forbidden excluded all 14,912 cases. The separate full-line replay and double count complete the two-case proof \(M_5(5)\le1488\).
 
+The [independent CaDiCaL replay](../../scripts/check_four_ap_five_sat.py) uses a separately derived Boolean encoding. It verified coverage of all normalized mask pairs, using exchange of the two selected directions to reduce the 48-slot search to 2,207 cases. All 2,207 of those cases and all 14,912 cases at 47 slots were unsatisfiable. This replay took 211 seconds with 12 local workers.
+
 ## Constructed families
 
 The equal-norm set in \(\mathbb F_{125}\times\mathbb F_{25}\) gives 745 constant rows in dimension five. Both norms land in \(\mathbb F_5\). Their zero fibers contribute one point. The fibers at each of the four nonzero values contribute \(31\cdot6\) points. Along any nonconstant affine line, the difference of the two norms is a nonzero polynomial of degree at most three: the cubic leading coefficient is nonzero if the first direction component is nonzero, and otherwise the quadratic leading coefficient is nonzero. Thus the set contains no four points of a nonconstant AP. The generator's 745 rows passed the common verifier over all 555,025 ordered choices from the first two columns. This is related to the norm-polynomial construction of Führer and Taranchuk. [Generator](astra-745.py) · [Führer–Taranchuk](https://arxiv.org/pdf/2403.18611)
