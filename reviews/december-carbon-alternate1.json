@@ -1,0 +1,128 @@
+{
+  "requested_model": "gemini-4-carbon-high",
+  "reported_model": "gemini-4-carbon-high",
+  "started_utc": "2026-12-01T20:43:32.927748+00:00",
+  "ended_utc": "2026-12-01T21:18:17.209558+00:00",
+  "exit_code": 0,
+  "status": "SUCCESS",
+  "reason": null,
+  "error": null,
+  "usage": {
+    "input_tokens": 86867,
+    "output_tokens": 33050,
+    "thinking_tokens": 6084,
+    "cache_read_tokens": 50332,
+    "total_tokens": 119917
+  },
+  "tool_steps": [
+    {
+      "step_type": "tool",
+      "tool": "update_steps",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "write_file",
+      "state": "ERROR",
+      "error": "The provider denied a scratch-file write under the scoped headless permissions."
+    },
+    {
+      "step_type": "tool",
+      "tool": "write_file",
+      "state": "ERROR",
+      "error": "The provider denied a scratch-file write under the scoped headless permissions."
+    },
+    {
+      "step_type": "tool",
+      "tool": "write_file",
+      "state": "ERROR",
+      "error": "The provider denied a scratch-file write under the scoped headless permissions."
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "run_command",
+      "state": "ERROR",
+      "error": "permission check failed for unsandboxed \"python -c \\\"\\nfrom fractions import Fraction as F\\nfrom itertools import accumulate\\n\\nROWS = (\\n    ((10, 10, 8, 7, 6, 7, 10), '6.149096432', '0.179140321'),\\n    ((100, 99, 85, 71, 63, 66, 100), '6.156189823', '0.178481688'),\\n    ((100, 106, 96, 82, 69, 58"
+    },
+    {
+      "step_type": "tool",
+      "tool": "run_command",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "run_command",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    }
+  ],
+  "answer_chars": 0,
+  "role": "lead",
+  "host_replay": false,
+  "source_packet_sha256": "bb4bbfb65a4a13cdc9c129b7a898df282eea6d4810ca4ecf71ed6fe00a3532ee",
+  "prompt_sha256": "fac7c5fe3199c15953770c8bcaef28969bb8d998a1ffe3390bc9e3a3025787f3",
+  "events_sha256": "f907da8f57e82082f1ed17f40fa4e7d755169072d1c1307fe5abcdc3ce334cb5",
+  "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

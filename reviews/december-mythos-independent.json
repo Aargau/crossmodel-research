@@ -1,0 +1,47 @@
+{
+  "prompt_path": "packets\\four-ap-independent-orchestration.md",
+  "prompt_sha256": "bb4bbfb65a4a13cdc9c129b7a898df282eea6d4810ca4ecf71ed6fe00a3532ee",
+  "started_utc": "2026-12-01T20:14:52.140904+00:00",
+  "finished_utc": "2026-12-01T20:53:16.375501+00:00",
+  "claude_version": "2.1.321",
+  "exit_code": 0,
+  "requested_model": "claude-mythos-5-2",
+  "init_model": "claude-mythos-5-2",
+  "models_in_usage": [
+    "claude-mythos-5-2"
+  ],
+  "initial_tools": [
+    "Task"
+  ],
+  "result_type": "success",
+  "result_error": false,
+  "main_assistant_models": {
+    "claude-mythos-5-2": 7
+  },
+  "child_assistant_models": {},
+  "agent_calls": 3,
+  "successful_agent_returns": 3,
+  "agent_types": {
+    "math-reader": 3
+  },
+  "task_status_events": {
+    "task_started/": 3,
+    "task_updated/": 3,
+    "task_notification/completed": 3
+  },
+  "local_replays_after_model_return": [
+    {
+      "artifact": "december-mythos-independent.md",
+      "certificate_sha256_excluding_final_newline": "680c8622d6d8bb2e81ef7dbcd61493c359714b5bf41262927fe54077d9b69b41",
+      "python_flag": "-I",
+      "exit_code": 0
+    },
+    {
+      "artifact": "december-mythos-seven.md",
+      "certificate_sha256_excluding_final_newline": "0b0c41765b5a51f2a5ad46a8cf1fd5302f8c90b0e918f12be618ddb3b3552b13",
+      "python_flag": "-I",
+      "exit_code": 0
+    }
+  ],
+  "child_model_evidence": "The stream records three completed reader reports and one version in aggregate model usage. It exposes no separate child assistant messages."
+}

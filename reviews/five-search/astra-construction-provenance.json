@@ -1,0 +1,65 @@
+{
+  "requested_model": "gpt-6.2-astra",
+  "lead_model_in_thread_store": "gpt-6.2-astra",
+  "side": "construction",
+  "search_effort": "xhigh",
+  "freeze_effort": "high",
+  "search_started_utc": "2026-12-01T21:27:07.661895+00:00",
+  "freeze_requested_utc": "2026-12-01T22:03:08.843189+00:00",
+  "freeze_duration_seconds": 122.33897042274475,
+  "freeze_exit_code": 0,
+  "same_thread_id_on_resume": true,
+  "initial_prompt_utf8_sha256": "e90cc17702ee4f99535b3d6dd34caff1cabe12a6b2fe64ca98e95b54849ce7d7",
+  "frozen_report_lf_sha256": "cfb8734a5a203e8d3aaa4e95e138f61f251af8e5a89b81b95026e5d4ffadd633",
+  "native_children": [
+    {
+      "agent_path": "/root/local",
+      "model": "gpt-6.2-astra"
+    },
+    {
+      "agent_path": "/root/structured",
+      "model": "gpt-6.2-astra"
+    }
+  ],
+  "public_updates": [
+    {
+      "time_utc": "2026-12-01T21:29:23.276Z",
+      "public_update": "The scalar enumeration gives an unrestricted upper bound below 1,768. When a slice contains a row, its four sets have at most 13 points in total. Averaging over slices through a row gives \\(M(5)\\le 1758\\). I’ll verify this separately and use the cases of equality to try to lower the bound further."
+    },
+    {
+      "time_utc": "2026-12-01T21:36:31.524Z",
+      "public_update": "A stronger argument gives \\(M(5)\\le 1563\\). If a column contains a full five-point line, conditioning on that line bounds the family by 1,555 rows. If no column contains one, every slice through a row has total size at most 12. Both cases use inequalities on scalar subsets that can be checked exhaustively."
+    }
+  ],
+  "execution": "The first attempted ephemeral session could not delegate because its parent thread was absent from storage. The fresh persistent run used its own scratch directory, with the common brief and its assigned commission, and spawned the listed native children. The model ran numerical searches in its local JS tool runtime after the Windows sandbox denied shell launches. The coordinator froze research after substantive reports, stopped the search process and requested only a final synthesis on the same thread. Child contribution and runtime claims in the final report are attributed to the participants.",
+  "host_replays": [
+    {
+      "command": "node astra-1488-planes.js 47",
+      "exit_code": 0,
+      "unsatisfiable_cases": 14912,
+      "conflicts": 4270758
+    },
+    {
+      "command": "node astra-1488-planes.js 48",
+      "exit_code": 0,
+      "unsatisfiable_cases": 2227,
+      "conflicts": 2594129
+    },
+    {
+      "command": "python astra-745.py > witness.json, then python scripts/check_four_ap_two_sided.py --witness witness.json",
+      "exit_code": 0,
+      "induced_rows": 745,
+      "ordered_pairs": 555025,
+      "mixed_triples_per_projection": [
+        119040,
+        119040,
+        119040,
+        119040
+      ]
+    }
+  ],
+  "replay_source_lf_sha256": {
+    "astra-745.py": "13e47746bb2134961c2429fc466a28639b4974fcfea2f3868cb432d8eb6e815e",
+    "astra-1488-planes.js": "bd1d1ad93bf6d1441471b6b5af1d3c01e414cc513190d668ef9081044b5a3a93"
+  }
+}

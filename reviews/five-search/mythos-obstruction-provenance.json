@@ -1,0 +1,22 @@
+{
+  "lead": "Mythos 5.2",
+  "side": "obstruction",
+  "started_utc": "2026-12-01T21:26:18.016822+00:00",
+  "prompt_sha256": "08c816b29fe8b14770bc00af425f15a5ed2cec7f3d4bb286e8ef82f1b4ff0f47",
+  "final_models": [
+    "claude-mythos-5-2"
+  ],
+  "agent_returns": {
+    "local-inequalities": "completed",
+    "global-structure": "completed"
+  },
+  "provider_report_sha256": "d3e00de1c00f0f898bf30ac285f3f9985666797096ffb47c651b9660abdec6bc",
+  "report_sha256": "2881f924eaa0d2d881a0c82480c7b9f9b62efce284011fe1b41452fd1955175f",
+  "report_redactions": "Run-specific scratch path replaced by <run scratch>.",
+  "certificate_file": "mythos-obstruction-check.py",
+  "certificate_sha256": "1b680cbbbc14cd34f83db468236dc98829852f548cf1c7f5c1c8003a40e3af34",
+  "local_replay": "Ran unchanged with python -I, exit 0. Enumerated 65536, 13647 admissible, K=13. Dimension five upper bound 1758.",
+  "provider_final_turn_ms": 20013,
+  "finished_utc_from_event_file": "2026-12-01T21:47:01.234096+00:00",
+  "elapsed_wall_seconds": 1243.217
+}

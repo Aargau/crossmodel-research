@@ -1,0 +1,167 @@
+{
+  "requested_model": "gemini-4-carbon-high",
+  "reported_model": "gemini-4-carbon-high",
+  "started_utc": "2026-12-01T20:19:16.546027+00:00",
+  "ended_utc": "2026-12-01T20:40:13.147443+00:00",
+  "exit_code": 3,
+  "status": "ERROR",
+  "reason": "error",
+  "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 3h40m19s.",
+  "usage": {
+    "input_tokens": 68836,
+    "output_tokens": 93479,
+    "thinking_tokens": 72356,
+    "cache_read_tokens": 322556,
+    "total_tokens": 162315
+  },
+  "tool_steps": [
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "ERROR",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "ERROR",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "ERROR",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "ERROR",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "ERROR",
+      "error": ""
+    },
+    {
+      "step_type": "subagent",
+      "tool": "invoke_subagent",
+      "state": "ERROR",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    },
+    {
+      "step_type": "tool",
+      "tool": "search_web",
+      "state": "DONE",
+      "error": ""
+    }
+  ],
+  "answer_chars": 0,
+  "prompt_sha256": "bb4bbfb65a4a13cdc9c129b7a898df282eea6d4810ca4ecf71ed6fe00a3532ee",
+  "events_sha256": "35879abbcbf7e883821da4a67a3530e4e0878a1e90f9569fb365ba083a506313",
+  "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
