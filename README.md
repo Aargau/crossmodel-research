@@ -1,10 +1,11 @@
-# crossmodel-research (coordinator)
+# crossmodel-research
 
-Private coordinator record for cross-model mathematical research. It holds the full ledger:
-claims, frozen packets, reviews, adjudications, expected answers and route history.
+Public open-research coordinator record for cross-model mathematical research. It holds the full
+ledger: protocol specifications, claims, frozen packets, blind reviews, adjudications,
+reproducible scripts, Lean formalizations, manuscripts, and route history.
 
-**Do not give a reviewing model access to this repository.** Reviewers get folders copied out of
-`crossmodel-packets`, with no git history.
+**Blinding note:** Do not give an active blind-reviewing model access to this repository or its
+git history. Reviewers receive isolated frozen packets only.
 
 | Folder | Contents |
 | --- | --- |
