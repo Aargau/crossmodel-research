@@ -1,27 +1,56 @@
-# Cross-model research protocol
+# Cross-model research protocol (v2)
 
-Accepted by Justin on 25 November 2026, and cut down the same day in a deletion round. The full
-earlier text is in the git history. Working rules are in `packets/fidelity-v1/CONVENTIONS.md`.
-
-Version 1, 20 November 2026. Written by Astra at the user's request. Transcribed by Claude from the
-user's ChatGPT library; the two tables were rebuilt from page text. Check against the original
-before treating the wording as authoritative.
-
-Section 1.1 was added on 25 November 2026.
+**Version 2, 6 December 2026.** Consolidates Version 1 (20 November 2026, accepted and cut down
+25 November 2026), Section 1.1 (25 November 2026), the accepted items of `protocol/amendments.md`,
+and operational lessons from the November–December 2026 sprints (`L-gct-234`, `four-ap`, Petersen
+`CAT(0)`, $r_5(\mathbb{F}_5^3) \le 72$, Katz–Tao $C_{3c}$). The full earlier text remains in git
+history. Working provenance and claim-shape rules remain in `packets/fidelity-v1/CONVENTIONS.md`.
 
 Use two experiments to answer two questions. Independent proposals test whether a second model
 finds another mathematical approach. Review of the same frozen argument tests whether it catches
 an error the first model would carry forward. A single research run can supply material for both.
 
-## 1. Collect independent proposals
+---
 
-Freeze a problem brief with the precise target, allowed facts, and a budget for time, model usage,
-and tools. Give each proposer the identical brief in a fresh session. Withhold the route history,
-earlier verdicts, and competing proposals until submissions are locked. Record any prior exposure
-you know about. A bare prompt on a familiar public problem cannot guarantee the model has never
-seen the problem.
+## 0. Dual-gate literature check and adaptive escalation
 
-Give each proposer this instruction.
+### 0.1 Dual-gate prior-art sweep (pre-start and pre-publish)
+
+Claimed new approaches and bounds frequently turn out to be known once primary literature is
+checked—and fast-moving areas shift week-to-week during a sprint. Run a structured prior-art
+check at two mandatory gates:
+
+- **Gate A (Pre-start):** Before committing substantial search compute or formalization effort,
+  check primary sources relevant to the domain (e.g., arXiv including recent months, ProofXiv
+  `/precheck`, Tao's optimization-problems constants table, `formal-papers` / `formal-conjectures`,
+  Erdős problems, MathOverflow, GitHub). Record exact URLs, versions/dates, and the confirmed gap.
+  Per `CONVENTIONS.md` §2, a negative search is recorded as *"searched, not found"* (with what was
+  searched), never *"there is none"*.
+- **Gate B (Pre-publish):** Re-run the sweep immediately before arXiv, ProofXiv, or public repo
+  release, checking any preprints posted during the sprint.
+
+### 0.2 Two-tier failover (do not predetermine difficulty)
+
+Do not guess upfront whether a problem needs heavy multi-vendor fan-out:
+
+- **Tier 1 (Default fast loop):** Run a single-family orchestrator with parallel subagents for
+  discovery, exact certificate extraction, and formalization. Freeze one blind cross-model review
+  packet at the theorem/PR boundary before shipping.
+- **Tier 2 (Multi-model fan-out failover):** Escalate automatically to §1 (independent
+  multi-vendor proposals) and §1.1 (paired prover/counterexample seeker) whenever Tier 1 hits a
+  structural barrier, an exact no-go witness, or repeated stalls.
+
+---
+
+## 1. Collect independent proposals (Tier 2 fan-out)
+
+Freeze a problem brief with the precise target, allowed facts, any known `BARRIERS.md` (§1.2), and
+a budget for time, model usage, and tools. Give each proposer the identical brief in a fresh
+session. Withhold the route history, earlier verdicts, and competing proposals until submissions
+are locked. Record any prior exposure you know about. A bare prompt on a familiar public problem
+cannot guarantee the model has never seen the problem.
+
+Give each proposer this instruction:
 
 > Give your most promising construction, its first indispensable lemma, and the cheapest
 > calculation or counterexample that could make you abandon it. State what would still be missing
@@ -29,48 +58,104 @@ Give each proposer this instruction.
 
 Assign a route label before revealing authorship. Use the indispensable lemma to identify
 duplicates. Keep a proposal that uses familiar mathematics if its first decisive test differs.
+Execute the cheapest falsifying calculations first before investing in full proof or formalization.
 
 ### 1.1 Pair a proof attempt with a counterexample search
 
-Give two different models the same frozen claim, with its exact quantifiers, hypotheses and
+Give two different models the same frozen claim, with its exact quantifiers, hypotheses, and
 definitions. Assign one role to each in separate sessions.
 
 - **Prover.** Try to prove the claim. If the proof is incomplete, identify the first step you
   cannot justify and what would close the gap.
-- **Counterexample seeker.** Write out the logical negation and try to establish it. Supply
-  the witnesses or general argument its quantifiers require. For example, to refute “every
-  admissible input has a solution,” give one input, verify every hypothesis and show why no
-  allowed solution works for it. If the search is inconclusive, report the strongest candidate
-  or obstruction you found and what you checked.
+- **Counterexample seeker.** Write out the logical negation and try to establish it. Supply the
+  witnesses or general argument its quantifiers require. For example, to refute "every admissible
+  input has a solution," give one input, verify every hypothesis, and show why no allowed solution
+  works for it. If the search is inconclusive, report the strongest candidate or obstruction you
+  found and what you checked.
 
-Freeze both attempts and their supporting files as separate packets, even if incomplete.
-Record both packet revisions or content hashes before either model sees the other's work.
-Then exchange those exact packets between the same two models.
+Freeze both attempts and their supporting files as separate packets, even if incomplete. Record
+both packet revisions or content hashes before either model sees the other's work. Then exchange
+those exact packets between the same two models.
 
-Ask the prover to test the proposed counterexample and point to the proof step that excludes
-it or fails on it. If the search produced no candidate, check which cases it actually ruled
-out. Ask the counterexample seeker to identify the first unsupported inference in the proof
-or explain why the decisive step holds.
+Ask the prover to test the proposed counterexample and point to the proof step that excludes it or
+fails on it. If the search produced no candidate, check which cases it actually ruled out. Ask the
+counterexample seeker to identify the first unsupported inference in the proof or explain why the
+decisive step holds.
 
-Collect both reviews before sharing either verdict. Adjudicate each attempt on its evidence.
-If neither attempt settles the claim, record it as open. Freeze any repair as a new revision
-linked to the original attempt.
+Collect both reviews before sharing either verdict. Adjudicate each attempt on its evidence. If
+neither attempt settles the claim, record it as open. Freeze any repair as a new revision linked to
+the original attempt.
 
-## 2. Compare reviewers on the same work
+### 1.2 Reusable barriers registry (`BARRIERS.md`)
 
-## Review
+Maintain a compact `BARRIERS.md` per problem recording every proved obstruction, exact no-go
+witness, or refuted ansatz with its **exact hypotheses**, **reproducible witness**, and **scope
+limit** (for example, an exact zero-Ingleton witness ruling out single-page cuts, or exact PSD
+witnesses showing local five-cycle inequalities cannot reach a global bound). Attach `BARRIERS.md`
+to Round $k+1$ proposer briefs so fresh forks do not waste compute re-discovering proved walls.
 
-Give every reviewer the same frozen packet in a fresh, isolated session with matched tool access.
+---
 
-## Record
+## 2. Blind cross-model review and verification
 
-The runners' meta files, one beside each answer, are the review record.
+### 2.1 Packet preparation and runner isolation
 
-## Reporting
+- Give every reviewer the same frozen packet in a fresh, isolated session with memory and chat
+  search disabled where the tool has a switch (`amendments.md` #1).
+- Record exact runner configuration, flags, empty working directory, effort level, and both
+  requested and reported model identity per verdict (`amendments.md` #6, #9).
+- When blinding against commit history or authorship attribution matters, export a clean folder
+  via `git archive` at a pinned commit rather than handing reviewers a live `.git` clone.
+- Scope each frozen packet to a single theorem or module seam where practical; if a packet hits
+  context or timeout limits (which is often discovered only empirically), split it along module
+  boundaries and re-issue cleanly.
 
-A packet selected because the models visibly disagreed belongs in the qualitative case history.
+### 2.2 Split static spec audits from sandboxed execution replays
 
-## Sources, pinned
+Separate two complementary review modes rather than collapsing them:
+
+- **Static specification, scope, and reading audit:** Fast read-only review checking statement
+  faithfulness, unfolded type/hypothesis pinning (remembering that `#print axioms` does not detect
+  hypothesis binders), unconditional vs. conditional scope boundaries, and citation/attribution
+  accuracy.
+- **Sandboxed execution replay:** Read-only execution against the frozen commit/export—re-elaborating
+  Lean files from source, checking preserved definitions by `rfl` against the base commit,
+  instantiating headline theorems on concrete witnesses, running `leanchecker`, and executing
+  zero-float Python/C++ verifiers with assertions enabled (never `-O` or `-DNDEBUG`).
+
+Encapsulate recurring verification, build, and audit checks as **reusable skills** so neither the
+coordinator nor reviewers reconstruct boilerplate procedures from scratch on every run.
+
+### 2.3 Record and reporting
+
+- The runners' meta files, one beside each answer, are the review record.
+- Record **tool-access failures** (a reviewer could not open a file or run a build tool) in their
+  own category, separate from timeouts and mathematical verdicts (`amendments.md` #4).
+- Report small paired reviewer outcomes as **counts**, not rates (`amendments.md` #5).
+- A packet selected because models visibly disagreed belongs in the qualitative case history.
+
+---
+
+## 3. Publication and release hygiene
+
+Keep coordinator and multi-model workshop repositories private while research and audits are active.
+When a result graduates to public release (arXiv, ProofXiv, GitHub, Zenodo):
+
+1. **Clean standalone release repo:** Extract a dedicated public repository containing only the
+   finished paper, standalone Lean/mathlib configuration (no local `packagesDir` shortcuts),
+   pure-stdlib zero-float verifiers, license, and green clean-room GitHub Actions CI.
+2. **Compiler-in-the-loop manuscript check:** Compile every `.tex` / Markdown manuscript to PDF
+   (e.g., `pdflatex` or `pandoc`) before release and verify zero errors, undefined references, or
+   overfull layout defects; static text linting alone is insufficient.
+3. **Explicit epistemic boundaries & AI disclosure:** Clearly separate machine-checked,
+   exact-certificate, conditional, and open claims, and include a dedicated **AI Contributions and
+   Workflow** section near the end naming exact models, roles, methodology, and pending human peer
+   review.
+4. **Re-run Gate B prior-art check (§0.1)** right before submission.
+
+---
+
+## Sources, pinned (Stacks fidelity baseline)
 
 - Lean library: `AxiomMath/Stacks` at commit `f56a316ddf7a930906d88b78d6f9a2668cffd0cf`
   (Apache 2.0). 445 Lean files in `StacksCore` (human-reviewed), 63,768 in `StacksFrontier`
@@ -80,16 +165,15 @@ A packet selected because the models visibly disagreed belongs in the qualitativ
 
 ## Known limits
 
-From the retired pre-registration. Three limits that concerned only its abandoned draw were left
-there.
+From the retired pre-registration (three limits concerning only its abandoned draw remain there):
 
 - The author of Frontier is AxiomProver, so there is no "reviewer from the proposing model".
 - Naming style may reveal machine authorship to a reviewer who is looking for it.
 - Meanings of Mathlib identifiers are left to the reviewer. Project definitions more than one
   import away are not supplied.
 - The session that builds a packet has seen its role and cannot serve as a reviewer of it. Blind
-  runs need fresh sessions with chat search and memory off (amendment 1), and without network
-  access, since the library is public and a path reveals the tier.
+  runs need fresh sessions with chat search and memory off, and without network access where paths
+  or public history would leak the answer.
 
 ## Adjudication
 
@@ -97,6 +181,7 @@ Decided by Justin on 25 November 2026. Justin cannot read all of the mathematics
 to. He reads a sample: so far, pages on the Stacks site and results in this repository.
 Adjudication of mathematical claims is delegated to the supervisor model or to another top-level
 model. Each adjudication is recorded as the adjudicator's own, with a status from
-`packets/fidelity-v1/CONVENTIONS.md`. A machine check, where one exists, outranks any adjudicator.
-Justin decides anything that leaves the repository, and any item the adjudicator could not settle
-is brought to him as a framed question.
+`packets/fidelity-v1/CONVENTIONS.md`. A machine check, where one exists, outranks any adjudicator
+(`amendments.md` #2). Justin decides anything that leaves the repository (PR merges, public
+releases, arXiv/ProofXiv submissions), and any item the adjudicator could not settle is brought to
+him as a framed question.
