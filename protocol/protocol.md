@@ -23,7 +23,10 @@ check at two mandatory gates:
 - **Gate A (Pre-start):** Before committing substantial search compute or formalization effort,
   check primary sources relevant to the domain (e.g., arXiv including recent months, ProofXiv
   `/precheck`, Tao's optimization-problems constants table, `formal-papers` / `formal-conjectures`,
-  Erdős problems, MathOverflow, GitHub). Record exact URLs, versions/dates, and the confirmed gap.
+  Erdős problems, MathOverflow, GitHub). Record exact URLs, versions/dates, the confirmed gap, the
+  **exact domain/variant** (e.g., finite abelian groups vs. $\mathbb{R}/\mathbb{Z}$, entropic-valid
+  vs. linear-rank-only), and—where available—the **best-known explicit extremizer or benchmark
+  construction**, bundling that benchmark directly into the frozen `PROBLEM_BRIEF.md` before Round 1.
   Per `CONVENTIONS.md` §2, a negative search is recorded as *"searched, not found"* (with what was
   searched), never *"there is none"*.
 - **Gate B (Pre-publish):** Re-run the sweep immediately before arXiv, ProofXiv, or public repo
@@ -44,21 +47,30 @@ Do not guess upfront whether a problem needs heavy multi-vendor fan-out:
 
 ## 1. Collect independent proposals (Tier 2 fan-out)
 
-Freeze a problem brief with the precise target, allowed facts, any known `BARRIERS.md` (§1.2), and
-a budget for time, model usage, and tools. Give each proposer the identical brief in a fresh
-session. Withhold the route history, earlier verdicts, and competing proposals until submissions
-are locked. Record any prior exposure you know about. A bare prompt on a familiar public problem
-cannot guarantee the model has never seen the problem.
+Freeze a problem brief with the precise target, exact domain/variant, allowed facts, any Gate A
+benchmark extremizer, any known `BARRIERS.md` (§1.2), and a budget for time, model usage, and
+tools. Give each proposer the identical brief in a fresh session. Provide **symmetric sandboxed
+Python scratch access** across all blind proposers (isolated from outside files, network, and other
+proposers) so every model can offload finite checks and spot combinatorial blowups rather than
+working paper-only while another runs code; the orchestrator still independently replays every
+computational claim. Withhold the route history, earlier verdicts, and competing proposals until
+submissions are locked. Record any prior exposure you know about. A bare prompt on a familiar
+public problem cannot guarantee the model has never seen the problem.
 
 Give each proposer this instruction:
 
 > Give your most promising construction, its first indispensable lemma, and the cheapest
 > calculation or counterexample that could make you abandon it. State what would still be missing
-> if the lemma held.
+> if the lemma held. Label any relaxation or diagnostic cut (e.g., linear-rank-only) separately
+> from proof steps valid in the target domain.
 
 Assign a route label before revealing authorship. Use the indispensable lemma to identify
 duplicates. Keep a proposal that uses familiar mathematics if its first decisive test differs.
 Execute the cheapest falsifying calculations first before investing in full proof or formalization.
+Every empirical sanity or falsifier test must include a **nontriviality / regime-entry check**:
+explicitly verify that the tested instances enter the regime not already implied by trivial or
+previously known bounds (and evaluate on the Gate A benchmark extremizer whenever one exists), so
+passing thousands of sub-threshold cases is never mistaken for evidence.
 
 ### 1.1 Pair a proof attempt with a counterexample search
 
