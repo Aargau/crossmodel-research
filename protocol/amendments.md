@@ -27,3 +27,59 @@ Historical v1 amendment log:
 9. **A runner's configuration is part of what the reviewer sees.** Enforced by the runners: no
    user configuration, a new empty working folder, effort set explicitly, flags recorded. *(Now in
    v2 §2.1.)*
+
+---
+
+## Operational amendments (accepted 8 December 2026)
+
+Accepted by Justin Bronder on 8 December 2026 (adapted for scouting, parallel workers, and informal briefs; implementation in `dec2026-bounds/SCOUTING_PROTOCOL.md` and `dec2026-bounds/section63_radar/scout_checkpoint.py`):
+
+10. **Hard step budget + write-ahead disk checkpointing.** Every worker gets an explicit tool/search
+   budget (default `8–12` steps for scouts) and, when write-capable, a per-worker JSONL checkpoint
+   file updated after every verified finding or at least every 3 steps (`fsync`ed). On step `N - 1`,
+   stop exploring and log `partial_budget_cap` or `complete` plus remaining gaps. A worker that
+   never returns, stalls, or is cancelled still leaves its partial verified findings on disk.
+11. **Straggler cancellation + max-1 follow-up pass.** Harvest worker checkpoints as they arrive.
+   Once the majority of parallel tracks complete, cancel any straggler with no checkpoint heartbeat
+   for `> 5 minutes` (or `> 2x` median peer time), harvest its partial log, and allow at most one
+   targeted follow-up pass for material gaps.
+12. **Mandatory `Unresolved` block on sweeps and briefs.** Every informal sweep or research brief
+    opens with a 2-sentence top-line summary and ends with an `## Unresolved` section listing
+    conflicting sources, missing primary data, and any stalled/budget-capped tracks with their
+    checkpoint paths.
+
+
+---
+
+## Preprint review, rendering, and arXiv release amendments (accepted 9 December 2026)
+
+Accepted by Justin Bronder on 9 December 2026 following the multi-vendor review, hardening, and arXiv submission of *The Marcinkiewicz Conjecture for Expected Signatures* (full specification in `dec2026-bounds/PREPRINT_RELEASE_PROTOCOL.md`; automated checker in `dec2026-bounds/section63_radar/preprint_preflight.py` and global skill `~/.gemini/config/skills/preprint-release/SKILL.md`):
+
+13. **Single authoritative manuscript source.** Once `paper/<stem>.tex` exists, remove or archive
+    any working `<stem>.md` draft outside `paper/`. Public repos and review packets ship only
+    `<stem>.tex` and `<stem>.pdf` so theorem numbering, formulas, and bibliographies cannot drift
+    across parallel formats.
+14. **Role-separated three-pass pre-submission review (`BLIND_REVIEW=1`).** Run three distinct passes
+    before arXiv release: (A) verifier mutation testing (`4–6` injected mutants must fail) plus
+    quotient/projection arrow audit ($G \twoheadrightarrow H$ obstructions pull back, not push
+    forward); (B) hostile specialist break-test on any multi-step analytic proof not backed by Lean
+    or an exact/interval certificate (checking $\varepsilon = 0$ prefactors, threshold-boundary
+    strict vs. weak inequalities, topological domain restrictions, and 40+ digit numerical spot
+    checks); and (C) cold-reader readability and symbol-collision pass on the rendered `.pdf`
+    (searchable title without unqualified "counterexample" overclaims, `< 200`-word abstract map,
+    §1.1 reader's guide before preliminaries, inline definitions at first use, and 1-interval-per-row
+    summary tables).
+15. **Zero-warning LaTeX `.log` + visual `pdftoppm` page inspection.** Require 3 passes of `pdflatex`
+    with zero warnings/overfulls, `\email{bronder@corabo.com}`, `\textup{\texttt{...}}` inside italic
+    theorem environments (preventing `amsart` letter-spacing), `\texttt{-{}-flag}` for double-hyphen
+    CLI flags (preventing `T1 lmodern` en-dash ligatures), `\texorpdfstring` in headings, and visual
+    PNG inspection via `pdftoppm -png -r 150` of Page 1, all tables, theorems with monospace text,
+    and reproducibility/bibliography pages.
+16. **Same-day live-literature & concurrent-dossier check.** Search arXiv, GitHub repos/issues, and
+    open-problem trackers on the target paper ID and problem keywords immediately prior to release
+    so same-week concurrent dossiers or partial results are cited transparently upfront.
+17. **arXiv `anc/` bundle, web-abstract sanitizer, and HTML preview check.** Package `<stem>.tex`
+    with `anc/*` verifiers and `anc/README.txt` in `.tar.gz`; expand all custom preamble macros and
+    verify raw abstract length `<= 1,880` chars (`< 1,920` arXiv cap) before pasting into Metadata;
+    inspect both arXiv's `View PDF` and `View HTML` (`LaTeXML`) outputs on `/preview` before human
+    sign-off; and delete incomplete test drafts on `/user/` after submission.
