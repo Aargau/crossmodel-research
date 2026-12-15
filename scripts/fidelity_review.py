@@ -28,7 +28,7 @@ import tempfile
 FRAME = ("Answer the question in the packet below. Do not use tools or run commands; "
          "everything you are given is in the packet.\n\n")
 EFFORT = "high"
-MODELS = {"claude": "claude-mythos-5-2", "astra": "gpt-6.2-astra"}
+MODELS = {"claude": "claude-mythos-5-2", "astra": "gpt-6.3-astra"}
 CODEX_OFF = ["memories", "shell_tool", "apps", "plugins", "hooks", "skill_search", "tool_suggest",
              "browser_use", "browser_use_external", "computer_use", "image_generation",
              "view_image", "multi_agent", "goals", "sleep_tool"]
