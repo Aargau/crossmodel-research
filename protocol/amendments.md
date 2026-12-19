@@ -83,3 +83,14 @@ Accepted by Justin Bronder on 9 December 2026 following the multi-vendor review,
     verify raw abstract length `<= 1,880` chars (`< 1,920` arXiv cap) before pasting into Metadata;
     inspect both arXiv's `View PDF` and `View HTML` (`LaTeXML`) outputs on `/preview` before human
     sign-off; and delete incomplete test drafts on `/user/` after submission.
+
+### Proposed 18 December 2026
+
+18. **Review the direction during success.** Record the intended next action, connect the
+    current measure to the target, and try a discriminating test before committing more
+    resources. Distinguish strategic redirection from reactive repair in the outcome.
+19. **Reopen a specific rejection.** Retrieve its evidence, identify a changed assumption
+    and preserve the original scope. Record the outcome in the directions ledger.
+20. **Bind the reviewed version.** Check the received bytes against a separately pinned
+    manifest. Separate errors in transit, statement correspondence, replay and negative
+    controls. See the [field guide](strategy.md).
