@@ -17,7 +17,7 @@ git history. Reviewers receive isolated frozen packets only.
 | `scripts/` | Reproducible checks. Python 3 with `mpmath` |
 | `notes/` | The framework note, exported from the Claude doc |
 
-[Working protocol v2.1](protocol/protocol.md) · [Reviewing direction and checking handoffs](protocol/strategy.md)
+[Working protocol v2.2](protocol/protocol.md) · [Reviewing direction and checking handoffs](protocol/strategy.md)
 
 ## Status vocabulary
 
