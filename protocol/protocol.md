@@ -32,6 +32,12 @@ check at two mandatory gates:
 - **Gate B (Pre-publish):** Re-run the sweep immediately before arXiv, ProofXiv, or public repo
   release, checking any preprints posted during the sprint.
 
+At both gates the sweep owner checks new results against each parked route's
+**reopen if** condition (§1.3). Log the sweep date and any matches by route ID.
+Put matches in the coordinator's revisit queue with the source and the premise it
+might change. The coordinator assigns a reader and a bounded test or records why
+the evidence leaves the route parked.
+
 ### 0.2 Two-tier failover (do not predetermine difficulty)
 
 Do not guess upfront whether a problem needs heavy multi-vendor fan-out:
@@ -136,7 +142,11 @@ one bounded test could distinguish. Append the outcome even when the route stays
 Keep the old verdict and its scope. A different agent or fresh enthusiasm alone adds no
 mathematical evidence.
 
-Keep author names, earlier verdicts and priorities on the coordinator side of a blind run.
+For independent ranking, give each reader one flat list sorted by stable ID. Use the
+same fields for each item. Strip grouping, headings, priority order, author names,
+earlier verdicts and links or filenames that reveal them. If IDs encode rank, assign
+neutral IDs before sorting and keep the mapping with the coordinator.
+Preserve all mathematical constraints and objections needed to judge feasibility.
 A strategic participant can do a disclosed follow-up. Use a fresh reviewer for a later
 independent assessment.
 
@@ -152,6 +162,9 @@ independent assessment.
   requested and reported model identity per verdict (`amendments.md` #6, #9).
 - When blinding against commit history or authorship attribution matters, export a clean folder
   via `git archive` at a pinned commit rather than handing reviewers a live `.git` clone.
+- For blind folder handoffs use [exact mode](strategy.md#check-the-packet-at-both-ends)
+  on the outgoing and received copies. Keep manifests, pins, notes and runner metadata
+  outside the folder. Inspect the text for structural clues before freezing it.
 - Scope each frozen packet to a single theorem or module seam where practical; if a packet hits
   context or timeout limits (which is often discovered only empirically), split it along module
   boundaries and re-issue cleanly.
@@ -174,7 +187,8 @@ coordinator nor reviewers reconstruct boilerplate procedures from scratch on eve
 
 ### 2.3 Record and reporting
 
-- The runners' meta files, one beside each answer, are the review record.
+- Keep the runner metadata beside each answer in the coordinator's record. Bind each
+  review status to the evidence in §2.4.
 - Record **tool-access failures** (a reviewer could not open a file or run a build tool) in their
   own category, separate from timeouts and mathematical verdicts (`amendments.md` #4).
 - Report small paired reviewer outcomes as **counts**, not rates (`amendments.md` #5).
@@ -186,6 +200,12 @@ coordinator nor reviewers reconstruct boilerplate procedures from scratch on eve
   before review. A changed sign, retyped table or stale file is a transport discrepancy.
   Preserve both reports, reissue the intended version and mark prior exposure. Charge a
   defect to the argument only after finding it in that version.
+- Each review status cites the SHA-256 digest of the reviewed packet manifest and
+  the SHA-256 digest of the reviewer's original note. Without both, mark it **pending**.
+  Record the reviewer session, scope, exclusions and verdict. Verify both pins against the
+  files. A mismatched pin, missing artifact or changed packet leaves that scope pending.
+  A summary review covers only that summary. A later revision needs its own record.
+  Preserve earlier verdicts with the exact material they covered.
 - Separate statement review, replay, independent recomputation and attempts to falsify.
   Name what each check can detect. Pair a passing executable check with a nearby bad
   input or implementation that must fail for the expected reason. A missing dependency,

@@ -84,13 +84,21 @@ Accepted by Justin Bronder on 9 December 2026 following the multi-vendor review,
     inspect both arXiv's `View PDF` and `View HTML` (`LaTeXML`) outputs on `/preview` before human
     sign-off; and delete incomplete test drafts on `/user/` after submission.
 
-### Proposed 18 December 2026
+## Proposed amendments 18–20 (18 December 2026)
+
+[PR #12](https://github.com/Aargau/crossmodel-research/pull/12) carries the working
+text in §§0.3, 1.3 and 2.4. These proposals remain pending until Justin merges it.
+At merge, record the acceptance date here and update the version header in
+[the protocol](protocol.md).
 
 18. **Review the direction during success.** Record the intended next action, connect the
     current measure to the target, and try a discriminating test before committing more
     resources. Distinguish strategic redirection from reactive repair in the outcome.
 19. **Reopen a specific rejection.** Retrieve its evidence, identify a changed assumption
-    and preserve the original scope. Record the outcome in the directions ledger.
+    and preserve the original scope. The literature sweep owner checks reopen conditions
+    at both gates. Record the outcome in the directions ledger.
 20. **Bind the reviewed version.** Check the received bytes against a separately pinned
-    manifest. Separate errors in transit, statement correspondence, replay and negative
-    controls. See the [field guide](strategy.md).
+    manifest. Blind copies use exact mode and omit structural clues to rank.
+    Tie review status to both the manifest and reviewer-note digests. Separate errors
+    in transit, statement correspondence, replay and negative controls. See the
+    [field guide](strategy.md).
