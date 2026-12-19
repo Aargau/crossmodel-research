@@ -27,6 +27,22 @@ reward the wrong behavior. Keep the successful count check, redirect to the rate
 matched coverage, and reopen the filter if it improves that rate. A zero denominator
 makes the rate undefined.
 
+## Check the crossover scale of an empirical floor
+
+Whenever finite searches yield a suspiciously robust positive constant, independently
+investigate constructions with bounded overhead and extensive asymptotic gain, and
+explicitly estimate the crossover scale before interpreting negative search results.
+
+Suppose evolutionary and algebraic sweeps up to $10^3$ elements repeatedly stabilize at
+$G/Q \ge c_{\mathrm{loc}} \approx 0.93$, tempting the team to assume a positive universal
+floor. An $n$-fold construction over base alphabet $B = 16$ with bounded cost $G(n) \le G_0 = 4$
+and extensive gain $Q(n) = \alpha n - C_0$ ($\alpha \approx 0.42$, fixed carry overhead
+$C_0 \approx 1.5$) has $Q(n) \le 0$ for $n \le 3$ and beats $c_{\mathrm{loc}}$ only past
+$n_\times \approx (C_0 + G_0/c_{\mathrm{loc}})/\alpha \approx 13.8$, or
+$B^{n_\times} > 10^{16}$ elements—thirteen orders of magnitude past any direct search, even
+though $\inf G/Q = 0$. Record the maximum searched scale alongside $(n_\times, B^{n_\times})$
+before treating zero finite violations as asymptotic evidence.
+
 ## Short entry
 
 ```text

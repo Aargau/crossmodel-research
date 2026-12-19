@@ -1,7 +1,11 @@
-# Cross-model research protocol (v2.1 working revision)
+# Cross-model research protocol (v2.2 working revision)
 
-**18 December 2026.** Sections 0.3, 1.3 and 2.4 are proposed operational changes to v2.
-See the [short field guide](strategy.md) for a worked example and an optional handoff check.
+**19 December 2026.** The crossover-scale check in Section 1.1 (`amendments.md` #21) is a
+proposed operational addition to Version 2.1. See the [short field guide](strategy.md) for
+worked examples and an optional handoff check.
+
+**Version 2.1, 18 December 2026.** Adds Sections 0.3, 1.3 and 2.4 (`amendments.md` #18–20,
+[PR #12](https://github.com/Aargau/crossmodel-research/pull/12)).
 
 **Version 2, 6 December 2026.** Consolidates Version 1 (20 November 2026, accepted and cut down
 25 November 2026), Section 1.1 (25 November 2026), the accepted items of `protocol/amendments.md`,
@@ -107,6 +111,16 @@ definitions. Assign one role to each in separate sessions.
   input has a solution," give one input, verify every hypothesis, and show why no allowed solution
   works for it. If the search is inconclusive, report the strongest candidate or obstruction you
   found and what you checked.
+
+Whenever finite searches yield a suspiciously robust positive constant $c_{\mathrm{loc}} > 0$
+(for example, for a ratio $G/Q$ or normalized slack), independently investigate constructions
+with bounded overhead and extensive asymptotic gain, and explicitly estimate the crossover scale
+before interpreting negative search results (`amendments.md` #21). A family with bounded cost
+$G(n) \le G_0$ and extensive gain $Q(n) = \alpha n - C_0$ past startup overhead $C_0 > 0$ stays
+non-positive below $n \le C_0/\alpha$ and undercuts $c_{\mathrm{loc}}$ only past
+$n_\times \approx (C_0 + G_0/c_{\mathrm{loc}})/\alpha$ (size $\sim B^{n_\times}$). Report the
+maximum searched size beside any estimated $(n_\times, B^{n_\times})$ so zero finite violations
+below crossover are never read as asymptotic evidence.
 
 Freeze both attempts and their supporting files as separate packets, even if incomplete. Record
 both packet revisions or content hashes before either model sees the other's work. Then exchange

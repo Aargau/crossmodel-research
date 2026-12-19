@@ -84,12 +84,11 @@ Accepted by Justin Bronder on 9 December 2026 following the multi-vendor review,
     inspect both arXiv's `View PDF` and `View HTML` (`LaTeXML`) outputs on `/preview` before human
     sign-off; and delete incomplete test drafts on `/user/` after submission.
 
-## Proposed amendments 18–20 (18 December 2026)
+---
 
-[PR #12](https://github.com/Aargau/crossmodel-research/pull/12) carries the working
-text in §§0.3, 1.3 and 2.4. These proposals remain pending until Justin merges it.
-At merge, record the acceptance date here and update the version header in
-[the protocol](protocol.md).
+## Strategic-review and handoff amendments (accepted 18 December 2026)
+
+Accepted by Justin Bronder on 18 December 2026 ([PR #12](https://github.com/Aargau/crossmodel-research/pull/12); consolidated into `protocol/protocol.md` §§0.3, 1.3 and 2.4, `protocol/strategy.md`, and `scripts/check_handoff.py`):
 
 18. **Review the direction during success.** Record the intended next action, connect the
     current measure to the target, and try a discriminating test before committing more
@@ -102,3 +101,22 @@ At merge, record the acceptance date here and update the version header in
     Tie review status to both the manifest and reviewer-note digests. Separate errors
     in transit, statement correspondence, replay and negative controls. See the
     [field guide](strategy.md).
+
+---
+
+## Proposed amendment 21 (19 December 2026)
+
+Proposed by Justin Bronder on 19 December 2026; working text in `protocol/protocol.md` §1.1
+and `protocol/strategy.md`. Pending until Justin merges the pull request; at merge, record
+the acceptance date here and update the version header in [the protocol](protocol.md).
+
+21. **Estimate the crossover scale behind an empirical floor.** Whenever finite searches yield
+    a suspiciously robust positive constant, independently investigate constructions with
+    bounded overhead and extensive asymptotic gain. Explicitly estimate the crossover scale
+    before interpreting negative search results. Specifically, if a candidate family has bounded
+    numerator $G(n) \le G_0$ and extensive denominator $Q(n) = \alpha n - C_0$ past a fixed
+    startup overhead $C_0 > 0$ (such as carry, boundary, or gadget bits), it satisfies
+    $Q(n) \le 0$ for $n \le C_0/\alpha$ and beats an empirical local floor $c_{\mathrm{loc}} > 0$
+    only past $n_\times \approx (C_0 + G_0/c_{\mathrm{loc}})/\alpha$ (instance size
+    $|E_\times| \sim B^{n_\times}$). Finite sweeps below $|E_\times|$ cannot distinguish
+    $\inf G/Q = c_{\mathrm{loc}}$ from $\inf G/Q = 0$.
