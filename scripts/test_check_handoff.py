@@ -78,6 +78,16 @@ class Handoff(unittest.TestCase):
                 else:
                     extra.unlink()
 
+    def test_exact_checks_root_before_punctuation_names(self):
+        child = self.root / "!proof"
+        child.mkdir()
+        (child / "b.md").write_bytes(b"b")
+        files = ["a.md", "!proof/b.md"]
+        pin = self.call("freeze", "--exact", *files)
+        (self.root / "extra").touch()
+        (child / "extra").touch()
+        self.reject_exact(pin, *files, error="unexpected entry in .: 'extra'")
+
     def test_exact_spelling(self):
         (self.root / "Sub").mkdir()
         (self.root / "Sub/b.md").write_bytes(b"b")

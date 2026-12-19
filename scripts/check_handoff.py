@@ -53,7 +53,8 @@ def check_entries(root, names):
             children.setdefault(path.parent, set()).add(path.name)
             path = path.parent
     # Check parent listings before opening any of their listed subdirectories.
-    for directory, wanted in sorted(children.items()):
+    for directory in sorted(children, key=lambda path: path.parts):
+        wanted = children[directory]
         found = set(os.listdir(checked(root / directory, directory=True)))
         if found - wanted:
             raise ValueError(f"unexpected entry in {directory}: {min(found - wanted)!r}")
