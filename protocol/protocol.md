@@ -1,4 +1,7 @@
-# Cross-model research protocol (v2)
+# Cross-model research protocol (v2.1 working revision)
+
+**18 December 2026.** Sections 0.3, 1.3 and 2.4 are proposed operational changes to v2.
+See the [short field guide](strategy.md) for a worked example and an optional handoff check.
 
 **Version 2, 6 December 2026.** Consolidates Version 1 (20 November 2026, accepted and cut down
 25 November 2026), Section 1.1 (25 November 2026), the accepted items of `protocol/amendments.md`,
@@ -29,6 +32,12 @@ check at two mandatory gates:
 - **Gate B (Pre-publish):** Re-run the sweep immediately before arXiv, ProofXiv, or public repo
   release, checking any preprints posted during the sprint.
 
+At both gates the sweep owner checks new results against each parked route's
+**reopen if** condition (§1.3). Log the sweep date and any matches by route ID.
+Put matches in the coordinator's revisit queue with the source and the premise it
+might change. The coordinator assigns a reader and a bounded test or records why
+the evidence leaves the route parked.
+
 ### 0.2 Two-tier failover (do not predetermine difficulty)
 
 Do not guess upfront whether a problem needs heavy multi-vendor fan-out:
@@ -39,6 +48,32 @@ Do not guess upfront whether a problem needs heavy multi-vendor fan-out:
 - **Tier 2 (Multi-model fan-out failover):** Escalate automatically to §1 (independent
   multi-vendor proposals) and §1.1 (paired prover/counterexample seeker) whenever Tier 1 hits a
   structural barrier, an exact no-go witness, or repeated stalls.
+
+### 0.3 Review progress before increasing commitment
+
+A route can pass every local check and still move the original objective the wrong way.
+At an existing checkpoint, write down the next action **before** discussing alternatives.
+Keep the original question, constraints and human observation in view. Use two triggers.
+
+- **Reactive unsticking.** Progress has stalled. Name the first obstruction, the missing fact
+  and a cheap test that separates a repair from another pass over the same cases.
+- **Strategic unsticking.** Work is succeeding. Before both sides inherit one reduction,
+  a material increase in cost, or promotion of a surprising result, state what improves,
+  why it advances the target, and how that implication could fail. Compare with one
+  alternative under the same domain, evidence and budget. A change of metric needs a reason.
+
+For a consequential choice, collect short independent readings before sharing the favored
+explanation. Ask each reader for a plan, its strongest objection and one distinguishing test.
+Record missing perspectives and known exposure. Keep blind reviewers out of the discussion.
+One family can explore several routes. Cross-family agreement requires distinct families.
+
+After the cheapest test, record **continue**, **redirect** or **park**, the owner, remaining
+budget, dissent and what would reverse the decision. Record what actually changed later.
+A strategic review can keep a successful route. Use the existing scout checkpoint where
+possible. The [decision template and optional checker](strategy.md) also work offline.
+
+The human lead decides priorities, changes in scope, and releases. Routine work within the existing
+scope continues while a decision is pending. A vote changes priorities, never proof status.
 
 ---
 
@@ -94,6 +129,27 @@ limit** (for example, an exact zero-Ingleton witness ruling out single-page cuts
 witnesses showing local five-cycle inequalities cannot reach a global bound). Attach `BARRIERS.md`
 to Round $k+1$ proposer briefs so fresh forks do not waste compute re-discovering proved walls.
 
+### 1.3 Revisit discarded leads
+
+Use a directions ledger with stable route IDs and dated priority changes. Keep it separate
+from proven barriers. A red team challenges a live claim. A **grave digger** checks whether
+rejection of one argument also buried a viable question. A strategic reviewer can challenge
+the goal of a line that is still productive. These are functions that can rotate.
+
+On a changed premise, new lemma or stronger test, retrieve the precise rejected statement
+and its evidence. State which assumption changed, what survives the objection and what
+one bounded test could distinguish. Append the outcome even when the route stays parked.
+Keep the old verdict and its scope. A different agent or fresh enthusiasm alone adds no
+mathematical evidence.
+
+For independent ranking, give each reader one flat list sorted by stable ID. Use the
+same fields for each item. Strip grouping, headings, priority order, author names,
+earlier verdicts and links or filenames that reveal them. If IDs encode rank, assign
+neutral IDs before sorting and keep the mapping with the coordinator.
+Preserve all mathematical constraints and objections needed to judge feasibility.
+A strategic participant can do a disclosed follow-up. Use a fresh reviewer for a later
+independent assessment.
+
 ---
 
 ## 2. Blind cross-model review and verification
@@ -106,6 +162,9 @@ to Round $k+1$ proposer briefs so fresh forks do not waste compute re-discoverin
   requested and reported model identity per verdict (`amendments.md` #6, #9).
 - When blinding against commit history or authorship attribution matters, export a clean folder
   via `git archive` at a pinned commit rather than handing reviewers a live `.git` clone.
+- For blind folder handoffs use [exact mode](strategy.md#check-the-packet-at-both-ends)
+  on the outgoing and received copies. Keep manifests, pins, notes and runner metadata
+  outside the folder. Inspect the text for structural clues before freezing it.
 - Scope each frozen packet to a single theorem or module seam where practical; if a packet hits
   context or timeout limits (which is often discovered only empirically), split it along module
   boundaries and re-issue cleanly.
@@ -128,11 +187,36 @@ coordinator nor reviewers reconstruct boilerplate procedures from scratch on eve
 
 ### 2.3 Record and reporting
 
-- The runners' meta files, one beside each answer, are the review record.
+- Keep the runner metadata beside each answer in the coordinator's record. Bind each
+  review status to the evidence in §2.4.
 - Record **tool-access failures** (a reviewer could not open a file or run a build tool) in their
   own category, separate from timeouts and mathematical verdicts (`amendments.md` #4).
 - Report small paired reviewer outcomes as **counts**, not rates (`amendments.md` #5).
 - A packet selected because models visibly disagreed belongs in the qualitative case history.
+
+### 2.4 Check the handoff and the verification boundary
+
+- Bind the **delivered** text, inputs and verifier to the frozen revision. Compare bytes
+  before review. A changed sign, retyped table or stale file is a transport discrepancy.
+  Preserve both reports, reissue the intended version and mark prior exposure. Charge a
+  defect to the argument only after finding it in that version.
+- Each review status cites the SHA-256 digest of the reviewed packet manifest and
+  the SHA-256 digest of the reviewer's original note. Without both, mark it **pending**.
+  Record the reviewer session, scope, exclusions and verdict. Verify both pins against the
+  files. A mismatched pin, missing artifact or changed packet leaves that scope pending.
+  A summary review covers only that summary. A later revision needs its own record.
+  Preserve earlier verdicts with the exact material they covered.
+- Separate statement review, replay, independent recomputation and attempts to falsify.
+  Name what each check can detect. Pair a passing executable check with a nearby bad
+  input or implementation that must fail for the expected reason. A missing dependency,
+  parse failure or timeout cannot serve as a successful negative control.
+- For a proof-carrying program, record the source revision, compiler stage, build flags,
+  checked contract, assumptions, proof result and observed output separately. For example,
+  an AnTT check of a reference definition, a Rattle build proving a function contract,
+  and a match against independently computed values answer different questions.
+  A compiler smoke test carries no claim about the final bootstrap or an unbounded theorem.
+- A retrieved note may describe a check. Consult the cited revision and record the
+  actual outcome before promoting the claim. Recheck after edits affecting the claim.
 
 ---
 
