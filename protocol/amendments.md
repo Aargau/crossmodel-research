@@ -104,11 +104,9 @@ Accepted by Justin Bronder on 18 December 2026 ([PR #12](https://github.com/Aarg
 
 ---
 
-## Proposed amendment 21 (19 December 2026)
+## Crossover-scale amendment (accepted 19 December 2026)
 
-Proposed by Justin Bronder on 19 December 2026; working text in `protocol/protocol.md` §1.1
-and `protocol/strategy.md`. Pending until Justin merges the pull request; at merge, record
-the acceptance date here and update the version header in [the protocol](protocol.md).
+Accepted by Justin Bronder on 19 December 2026 ([PR #13](https://github.com/Aargau/crossmodel-research/pull/13); consolidated into `protocol/protocol.md` §1.1 and `protocol/strategy.md`):
 
 21. **Estimate the crossover scale behind an empirical floor.** Whenever finite searches yield
     a suspiciously robust positive constant, independently investigate constructions with
@@ -120,3 +118,22 @@ the acceptance date here and update the version header in [the protocol](protoco
     only past $n_\times \approx (C_0 + G_0/c_{\mathrm{loc}})/\alpha$ (instance size
     $|E_\times| \sim B^{n_\times}$). Finite sweeps below $|E_\times|$ cannot distinguish
     $\inf G/Q = c_{\mathrm{loc}}$ from $\inf G/Q = 0$.
+
+---
+
+## Proposed amendment 22 (21 December 2026)
+
+Proposed on 21 December 2026 following the completion of the four-slope Katz–Tao (`C_3c`) v1.1
+campaign and nomination of the parent Arithmetic Kakeya conjecture (`C_AK = 1`); working text in
+`protocol/protocol.md` §0.3. Pending until Justin merges the pull request.
+
+22. **Decouple target-scope nomination from single-horizon completion scoring.** Stale feasibility
+    priors combined with binary single-run completion scoring bias undirected models toward
+    explicit-constant, short-proof, bounded-search problems—creating a selection loop where
+    autonomous completions cluster on one-horizon targets while parent conjectures are never
+    nominated unprompted. Separate problem-selection scope from single-horizon completion:
+    (a) when soliciting problem or direction nominations, explicitly ask models which parent or
+    long-horizon conjecture they would attack once pre-cutoff feasibility priors are discounted;
+    and (b) score machine-verified structural reductions, quantitative equivalences, exact barrier
+    or linear-rank obstructions (`BARRIERS.md`), and crossover-scale refutations (#21) as
+    first-class verified milestones rather than failed one-shot closures.

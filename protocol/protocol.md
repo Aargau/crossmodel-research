@@ -1,8 +1,11 @@
-# Cross-model research protocol (v2.2 working revision)
+# Cross-model research protocol (v2.2)
 
-**19 December 2026.** The crossover-scale check in Section 1.1 (`amendments.md` #21) is a
-proposed operational addition to Version 2.1. See the [short field guide](strategy.md) for
-worked examples and an optional handoff check.
+**21 December 2026.** Scope-nomination and intermediate-milestone scoring in Section 0.3
+(`amendments.md` #22) is a proposed operational addition to Version 2.2.
+
+**Version 2.2, 19 December 2026.** Adds the crossover-scale check in Section 1.1
+(`amendments.md` #21, [PR #13](https://github.com/Aargau/crossmodel-research/pull/13)). See the
+[short field guide](strategy.md) for worked examples and an optional handoff check.
 
 **Version 2.1, 18 December 2026.** Adds Sections 0.3, 1.3 and 2.4 (`amendments.md` #18–20,
 [PR #12](https://github.com/Aargau/crossmodel-research/pull/12)).
@@ -78,6 +81,13 @@ possible. The [decision template and optional checker](strategy.md) also work of
 
 The human lead decides priorities, changes in scope, and releases. Routine work within the existing
 scope continues while a decision is pending. A vote changes priorities, never proof status.
+
+When nominating targets or reviewing campaign scope (`amendments.md` #22), separate problem-selection
+ambition from single-run completion: elicit which parent or long-horizon conjecture each model would
+nominate once conservative feasibility priors are discounted, and evaluate verified structural
+reductions, quantitative equivalences, exact barrier witnesses (§1.2), and crossover-scale
+refutations (§1.1) as first-class milestones rather than binary failures to close the full conjecture
+in one run.
 
 ---
 
