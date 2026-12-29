@@ -1,7 +1,12 @@
-# Cross-model research protocol (v2.2)
+# Cross-model research protocol (v2.3)
+
+**Version 2.3, 28 December 2026.** Adds cross-vocabulary `zbMATH` priority translation in Section 0.1,
+separates tool-equipped live math discovery/falsification from tool-off blind evaluation packets in
+Section 2, and preserves the three-part campaign record (rigorous proof, prospective discovery
+history, retrospective motivated explanation) in Section 3 (`amendments.md` #23).
 
 **21 December 2026.** Scope-nomination and intermediate-milestone scoring in Section 0.3
-(`amendments.md` #22) is a proposed operational addition to Version 2.2.
+(`amendments.md` #22, [PR #14](https://github.com/Aargau/crossmodel-research/pull/14)).
 
 **Version 2.2, 19 December 2026.** Adds the crossover-scale check in Section 1.1
 (`amendments.md` #21, [PR #13](https://github.com/Aargau/crossmodel-research/pull/13)). See the
@@ -31,11 +36,13 @@ checked—and fast-moving areas shift week-to-week during a sprint. Run a struct
 check at two mandatory gates:
 
 - **Gate A (Pre-start):** Before committing substantial search compute or formalization effort,
-  check primary sources relevant to the domain (e.g., arXiv including recent months, ProofXiv
-  `/precheck`, Tao's optimization-problems constants table, `formal-papers` / `formal-conjectures`,
-  Erdős problems, MathOverflow, GitHub). Record exact URLs, versions/dates, and the confirmed gap.
-  Per `CONVENTIONS.md` §2, a negative search is recorded as *"searched, not found"* (with what was
-  searched), never *"there is none"*.
+  translate the target problem into its equivalent dual, graph-spectral, and geometric vocabularies
+  (never inherit a preprint's "open" claim unchecked) and query `zbMATH Open`
+  (`python -I -B scripts/priority_sweep.py "<primal>" "<dual>" "<spectral/graph>"`), PhD theses,
+  arXiv including recent months, ProofXiv `/precheck`, Tao's optimization-problems constants table,
+  `formal-papers` / `formal-conjectures`, Erdős problems, MathOverflow, and GitHub. Record exact
+  URLs, versions/dates, and the confirmed gap. Per `CONVENTIONS.md` §2, a negative search is
+  recorded as *"searched, not found"* (with what was searched), never *"there is none"*.
 - **Gate B (Pre-publish):** Re-run the sweep immediately before arXiv, ProofXiv, or public repo
   release, checking any preprints posted during the sprint.
 
@@ -178,6 +185,17 @@ independent assessment.
 
 ## 2. Blind cross-model review and verification
 
+**Live mathematical discovery vs. controlled blind trials (`amendments.md` #23).** Do not Goodhart
+on control-plane ceremony during active mathematics:
+- For **live math discovery, priority destruction, and falsification**, keep peer models
+  tool-equipped (Python + search enabled) on concise (`< 2 KB`) mathematical claims or bottleneck
+  lemmas; execute a direct `python -c` check on every finite claim, witness, or algebraic encoding
+  before stating it in prose or steering subagents; and formalize the actual mathematical theorem
+  rather than `by decide` arithmetic shadows.
+- Reserve **tool-off frozen packets and manifest digests (§§2.1, 2.4)** for controlled blind
+  referee or model-behavior evaluation runs where tool/network reach or repository history would
+  contaminate the experimental comparison.
+
 ### 2.1 Packet preparation and runner isolation
 
 - Give every reviewer the same frozen packet in a fresh, isolated session with memory and chat
@@ -260,6 +278,11 @@ When a result graduates to public release (arXiv, ProofXiv, GitHub, Zenodo):
    Workflow** section near the end naming exact models, roles, methodology, and pending human peer
    review.
 4. **Re-run Gate B prior-art check (§0.1)** right before submission.
+5. **Preserve three complementary campaign outputs:** For substantive mathematical results, preserve
+   (a) the rigorous proof and exact verifiers, (b) the prospective discovery history (actual forks,
+   failed hypotheses, and barriers recorded as they happened), and (c) a concise retrospective
+   motivated explanation (why the final representation/definition is natural in hindsight, and
+   where it diverges from the actual search path).
 
 ---
 
