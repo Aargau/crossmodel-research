@@ -121,11 +121,11 @@ Accepted by Justin Bronder on 19 December 2026 ([PR #13](https://github.com/Aarg
 
 ---
 
-## Proposed amendment 22 (21 December 2026)
+## Scope-nomination and milestone amendment (accepted 21 December 2026)
 
-Proposed on 21 December 2026 following the completion of the four-slope Katz–Tao (`C_3c`) v1.1
-campaign and nomination of the parent Arithmetic Kakeya conjecture (`C_AK = 1`); working text in
-`protocol/protocol.md` §0.3. Pending until Justin merges the pull request.
+Accepted by Justin Bronder on 21 December 2026 ([PR #14](https://github.com/Aargau/crossmodel-research/pull/14);
+consolidated into `protocol/protocol.md` §0.3) following the four-slope Katz–Tao (`C_3c`) v1.1
+campaign and nomination of the parent Arithmetic Kakeya conjecture (`C_AK = 1`).
 
 22. **Decouple target-scope nomination from single-horizon completion scoring.** Stale feasibility
     priors combined with binary single-run completion scoring bias undirected models toward
@@ -137,3 +137,23 @@ campaign and nomination of the parent Arithmetic Kakeya conjecture (`C_AK = 1`);
     and (b) score machine-verified structural reductions, quantitative equivalences, exact barrier
     or linear-rank obstructions (`BARRIERS.md`), and crossover-scale refutations (#21) as
     first-class verified milestones rather than failed one-shot closures.
+
+---
+
+## Proportional discovery and cross-vocabulary priority amendment (28 December 2026)
+
+Consolidated into `protocol/protocol.md` §§0.1, 2 and 3, `scripts/priority_sweep.py`, and
+`protocol/FORMAL_AGENTS.md` following the December 28 finite-field Kakeya and Tao
+motivated-explanation reviews:
+
+23. **Prioritize mathematical contact over control-plane ceremony.**
+    (a) *Cross-vocabulary Gate A sweep:* Translate problems into dual, graph-spectral, and
+    geometric vocabularies and query `zbMATH Open` (`scripts/priority_sweep.py`) alongside arXiv,
+    OpenAlex, and PhD theses so zero-citation or cross-subfield theorems are caught upfront.
+    (b) *Tool-equipped peers & executed finite claims:* Keep peer models tool-equipped (Python +
+    search) on concise (`< 2 KB`) math prompts during active discovery and falsification rather
+    than locking off tools in monolithic packets; execute `python -c` on every finite witness or
+    encoding before stating it; and formalize the actual mathematical object rather than `by decide`
+    arithmetic shadows.
+    (c) *Three-part campaign output:* Preserve the rigorous proof, the prospective discovery
+    history, and the retrospective motivated explanation as distinct scientific artifacts.
